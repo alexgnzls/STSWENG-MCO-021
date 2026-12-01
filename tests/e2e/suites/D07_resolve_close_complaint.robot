@@ -11,7 +11,7 @@ ${ASSIGNEE}      xpath://aside//header//span[contains(normalize-space(), ', assi
 
 *** Test Cases ***
 TC-D07-01 Starting Review Assigns An Unassigned Case To The Admin
-    [Tags]    positive
+    [Tags]    positive    fresh-open-ticket
     ${id}=    Set Variable    %{D07_UNASSIGNED_CASE_ID=}
     Open QA Case    ${id}    Open
     Element Should Contain    ${ASSIGNEE}    Unassigned
@@ -34,7 +34,7 @@ TC-D07-02 A Case Cannot Be Resolved Without A Resolution
     Element Should Be Enabled    ${button}
 
 TC-D07-03 A Case Can Be Resolved And Closed With A Documented Resolution
-    [Tags]    positive
+    [Tags]    positive    fresh-open-ticket
     ${id}=    Set Variable    %{D07_LIFECYCLE_CASE_ID=}
     Should Not Be Equal    ${id}    %{D07_UNASSIGNED_CASE_ID=}    msg=Use separate tickets for TC-D07-01 and TC-D07-03.
     ${text}=    Set Variable    QA D07 resolution recorded after verifying the complaint.

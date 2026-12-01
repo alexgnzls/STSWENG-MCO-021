@@ -26,15 +26,14 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: web-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
   validate:
     name: Validate React Web App
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: web-validate-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
 
     steps:
       - name: Checkout repository
@@ -83,23 +82,35 @@ jobs:
           if-no-files-found: error
           retention-days: 7
   
-  # QA Automation Portion
+  robot-dry-run:
+    name: Check all Robot suites
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r tests/e2e/requirements.txt
+      - name: Validate suite imports and keywords
+        run: python -m robot --dryrun --output NONE --log NONE --report NONE tests/e2e/suites
+
   e2e:
     name: Robot Framework E2E
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    # Start with trusted pushes/manual runs.
-    # Enable PR execution after validating secret access.
     if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Let D06 finish restoring the assignee before another run uses that ticket.
+    concurrency:
+      group: robot-e2e-${{ (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') && 'shared-qa-tickets' || github.ref }}
+      cancel-in-progress: false
 
     env:
-     QA_USERNAME: ${{ secrets.QA_USERNAME }}
-     QA_PASSWORD: ${{ secrets.QA_PASSWORD }}
-     QA_DISPLAY_NAME: ${{ vars.QA_DISPLAY_NAME }}
-    
-     VITE_SUPABASE_URL: ${{ secrets.QA_SUPABASE_URL }}
-     VITE_SUPABASE_ANON_KEY: ${{ secrets.QA_SUPABASE_ANON_KEY }}
+      QA_USERNAME: ${{ secrets.QA_USERNAME }}
+      QA_PASSWORD: ${{ secrets.QA_PASSWORD }}
+      QA_DISPLAY_NAME: ${{ vars.QA_DISPLAY_NAME }}
+      VITE_SUPABASE_URL: ${{ secrets.QA_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.QA_SUPABASE_ANON_KEY }}
 
     steps:
       - name: Checkout repository
@@ -124,8 +135,7 @@ jobs:
 
       - name: Start frontend
         run: |
-          npm run dev -- --host 127.0.0.1 > /tmp/vite.log 2>&1 &
-          echo $! > /tmp/vite.pid
+          npm run dev -- --host 127.0.0.1 --strictPort > /tmp/vite.log 2>&1 &
 
       - name: Wait for frontend
         run: |
@@ -138,13 +148,50 @@ jobs:
           cat /tmp/vite.log
           exit 1
 
-      - name: Run D01 login tests
+      - name: Run QA browser tests
+        env:
+          D05_CASE_ID: ${{ vars.D05_CASE_ID }}
+          D06_CASE_ID: ${{ vars.D06_CASE_ID }}
+          D06_START_ASSIGNEE: ${{ vars.D06_START_ASSIGNEE }}
+          D06_TARGET_ASSIGNEE: ${{ vars.D06_TARGET_ASSIGNEE }}
+          D07_IN_REVIEW_CASE_ID: ${{ vars.D07_IN_REVIEW_CASE_ID }}
+          D07_CLOSED_CASE_ID: ${{ vars.D07_CLOSED_CASE_ID }}
+          D07_UNASSIGNED_CASE_ID: ${{ vars.D07_UNASSIGNED_CASE_ID }}
+          D07_LIFECYCLE_CASE_ID: ${{ vars.D07_LIFECYCLE_CASE_ID }}
+        shell: bash
         run: |
-          mkdir -p tests/e2e/results
-          python -m robot \
+          case "$GITHUB_REF" in
+            refs/heads/test/d07-lifecycle)
+              # QA prepares two fresh Open tickets before triggering a full run.
+              for id in "$D07_UNASSIGNED_CASE_ID" "$D07_LIFECYCLE_CASE_ID"; do
+                if [[ ! "$id" =~ ^(TKT-[0-9]+-[0-9]{8}|[[:xdigit:]]{8})$ ]]; then
+                  echo "::error::Set both D07 Open ticket IDs to valid QA case codes."
+                  exit 1
+                fi
+                for reusable in "$D05_CASE_ID" "$D06_CASE_ID" "$D07_IN_REVIEW_CASE_ID" "$D07_CLOSED_CASE_ID"; do
+                  if [[ "$id" == "$reusable" ]]; then
+                    echo "::error::D07 Open tickets must be separate from reusable QA tickets."
+                    exit 1
+                  fi
+                done
+              done
+              if [[ "$D07_UNASSIGNED_CASE_ID" == "$D07_LIFECYCLE_CASE_ID" ]]; then
+                echo "::error::The two D07 Open ticket IDs must be distinct."
+                exit 1
+              fi
+              selection=()
+              ;;
+            refs/heads/dev-web)
+              selection=(--exclude fresh-open-ticket)
+              ;;
+            *)
+              selection=(--include D01 --include D04)
+              ;;
+          esac
+          python -m robot "${selection[@]}" \
             --variablefile tests/e2e/ci_variables.py \
-            --outputdir tests/e2e/results \
-            tests/e2e/suites/D01_login.robot
+            --outputdir "$RUNNER_TEMP/robot-results" \
+            tests/e2e/suites
 
       - name: Upload Robot test reports
         if: always()
@@ -152,8 +199,8 @@ jobs:
         with:
           name: robot-e2e-results
           path: |
-            tests/e2e/results/output.xml
-            tests/e2e/results/log.html
-            tests/e2e/results/report.html
+            ${{ runner.temp }}/robot-results/output.xml
+            ${{ runner.temp }}/robot-results/log.html
+            ${{ runner.temp }}/robot-results/report.html
           if-no-files-found: warn
           retention-days: 7
