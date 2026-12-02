@@ -50,10 +50,12 @@ export default function SupportPage() {
 
     //Update a case in the state when changes are made in the CaseDrawer
     const patchCase = (id, updates) => {
-        setCases ((cases) =>
-            cases.map((caseSelected) =>
-                cases.id === id ? { ...caseSelected, ...updates } : caseSelected))
-    }
+        setCases((prevCases) =>
+            prevCases.map((caseSelected) =>
+                caseSelected.id === id ? { ...caseSelected, ...updates } : caseSelected
+            )
+        );
+    };
 
     const shown = filter === 'All' ? cases : cases.filter((caseSelected) => caseSelected.status === filter);
     const selected = cases.find((caseSelected) => caseSelected.id === openId);
@@ -93,21 +95,19 @@ export default function SupportPage() {
                                                 {caseSelected.code}
                                             </div>
                                             <div className="mt-1">
-                                                <span
-                                                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ${
-                                                        caseSelected.reporterType === 'Aide'
-                                                            ? 'bg-amber-50 text-amber-800 border border-amber-200'
-                                                            : 'bg-sky-50 text-sky-700 border border-sky-200'
-                                                    }`}
-                                                >
-                                                  {caseSelected.reporterType}
-                                                </span>
+                                                <Badge value={caseSelected.reporterType} />
                                             </div>
                                         </td>
                                         <td className={TD}>{caseSelected.resident.split(',')[0]}</td>
                                         <td className={TD}>{caseSelected.category}</td>
                                         <td className={cx(TD, 'whitespace-nowrap')}>{caseSelected.booking}</td>
-                                        <td className={TD}><Badge value={caseSelected.status} /></td>
+                                        {/* Status column (Status badge + Implemented badge underneath) */}
+                                        <td className="px-4 py-3 whitespace-nowrap">
+                                            <div className="flex flex-col items-start gap-1">
+                                                <Badge value={caseSelected.status} />
+                                                {caseSelected.isImplemented && <Badge value="Implemented" />}
+                                            </div>
+                                        </td>
                                         <td className={cx(TD, caseSelected.assignee === 'Unassigned' && 'text-ink/40')}>{caseSelected.assignee}</td>
                                         <td className={cx(TD, 'text-ink/60')}>{caseSelected.created}</td>
                                     </tr>

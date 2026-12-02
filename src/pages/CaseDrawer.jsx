@@ -6,7 +6,7 @@ import {
     resolveTicket,
     closeTicket,
     fetchActiveEmployees,
-    assignTicket
+    assignTicket, setTicketImplemented
 } from "../lib/supportApi.js";
 import {cx, BTN, INPUT} from '../lib/utils'
 import Badge from "../components/Badge.jsx";
@@ -193,6 +193,7 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
                         <div className="flex items-center gap-2">
                             <h2 className="text-lg font-semibold">{caseSelected.code}</h2>
                             <Badge value={caseSelected.status} />
+                            {caseSelected.isImplemented && <Badge value="Implemented" />}
                         </div>
 
                         <div className="relative mt-1 flex items-center gap-1.5 text-sm text-ink/60" ref={dropdownRef}>
@@ -336,6 +337,42 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
                         </section>
                     )}
                 </div>
+
+                {(caseSelected.status === 'Resolved' || caseSelected.status === 'Closed' || caseSelected.isImplemented) && (
+                    <div className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-3.5">
+                        <div className="flex items-center justify-between gap-3">
+                            <div>
+                                {caseSelected.isImplemented && (
+                                    <p className="mt-1 text-xs text-emerald-700">
+                                        Implemented{caseSelected.implementedBy ? ` by ${caseSelected.implementedBy}` : ''}
+                                        {caseSelected.implementedAt ? ` on ${caseSelected.implementedAt}` : ''}
+                                    </p>
+                                )}
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={async () => {
+                                    const nextVal = !caseSelected.isImplemented;
+                                    try {
+                                        const userId = await getCurrentUserId();
+                                        const updated = await setTicketImplemented(caseSelected.id, nextVal, userId);
+                                        onPatch(caseSelected.id, { ...caseSelected, ...updated });
+                                    } catch (error) {
+                                        console.error('Error updating implementation status:', error);
+                                    }
+                                }}
+                                className={`px-3 py-1.5 rounded-md text-xs font-medium border transition ${
+                                    caseSelected.isImplemented
+                                        ? 'bg-white text-gray-700 border-gray-300 hover:bg-gray-100'
+                                        : 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'
+                                }`}
+                            >
+                                {caseSelected.isImplemented ? 'Undo Implemented' : 'Mark as Implemented'}
+                            </button>
+                        </div>
+                    </div>
+                )}
 
                 <footer className="border-t border-ink/10 p-4">
                     {caseSelected.status === 'Open' && (

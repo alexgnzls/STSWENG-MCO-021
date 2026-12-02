@@ -111,6 +111,9 @@ function formatRowTicket (row) {
         residentId: row.resident_id || null,
         payment: primaryPayment,
         refund: activeRefund,
+        isImplemented: Boolean(row.is_implemented),
+        implementedAt: formatDate(row.implemented_at),
+        implementedBy: row.implemented_employee?.employee_name || null,
     }
 }
 
@@ -123,12 +126,35 @@ export async function fetchCases() {
     const { data, error } = await supabase
         .from('adm_tickets')
         .select(`
-            *,
+            ticket_id,
+            ticket_code,
+            ticket_category,
+            ticket_status,
+            ticket_user_type,
+            ticket_description,
+            ticket_remarks,
+            receive_date,
+            resolve_date,
+            close_date,
+            resident_id,
+            aide_id,
+            booking_id,
+            assigned_employee_id,
+            is_implemented,
+            implemented_at,
+            implemented_by,
+            action_needed,
+            action_amount,
+            is_urgent,
             assigned_employee:adm_employees!adm_tickets_assigned_employee_id_fkey(employee_id, employee_name),
-            resident:usr_residents(*),
-            aide:aide_aides(*),
+            implemented_employee:adm_employees!adm_tickets_implemented_by_fkey(employee_id, employee_name),
+            resident:usr_residents(resident_id, full_name),
+            aide:aide_aides(id, first_name, middle_name, last_name, suffix),
             booking:usr_bookings(
-                *,
+                booking_id,
+                booking_code,
+                payment_method,
+                agreed_price,
                 address:usr_resident_addresses!usr_bookings_address_fk(
                     tower,
                     unit_number,
@@ -139,9 +165,7 @@ export async function fetchCases() {
                     payment_status,
                     payment_method,
                     amount,
-                    reference_number,
-                    paid_at,
-                    created_at
+                    reference_number
                 )
             ),
             refunds:adm_refunds(
@@ -150,9 +174,6 @@ export async function fetchCases() {
                 refund_status,
                 refund_amount,
                 refund_reference_number,
-                refund_reason,
-                creation_date,
-                processed_date,
                 deletion_date
             ),
             notes:adm_ticket_notes(
@@ -334,4 +355,45 @@ export async function assignTicket(ticketId, employeeId) {
     }
 
     return employee
+}
+
+/*
+ *
+ *
+ *
+ */
+export async function setTicketImplemented(ticketId, isImplemented, adminId) {
+    const payload = isImplemented
+    ?  {
+            is_implemented: true,
+            implemented_at: new Date().toISOString(),
+            implemented_by: adminId
+        }
+    :   {
+            is_implemented: false,
+            implemented_at: null,
+            implemented_by: null
+        }
+
+        const { data, error } = await supabase
+            .from('adm_tickets')
+            .update(payload)
+            .eq('ticket_id', ticketId)
+            .select(`
+                is_implemented,
+                implemented_at,
+                implemented_employee:adm_employees!adm_tickets_implemented_by_fkey(employee_id, employee_name)
+            `)
+        .single();
+
+    if (error) {
+        console.error('Error updating ticket implementation status:', error);
+        throw error;
+    }
+
+    return {
+        isImplemented: data.is_implemented,
+        implementedAt: formatDate(data.implemented_at),
+        implementedBy: data.implemented_employee?.employee_name || null
+    }
 }
