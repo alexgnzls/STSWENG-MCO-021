@@ -63,6 +63,19 @@ function formatRowTicket (row) {
         .filter(Boolean)
         .join(' ');
 
+    const payments  = Array.isArray(row.booking?.payments) ? row.booking.payments : [];
+    const primaryPayment =
+        payments.find((p) => String(p.payment_status).toLowerCase() === 'paid') ||
+        payments[0] ||
+        null;
+
+    const paymentMethod = String(
+        primaryPayment?.payment_method || row.booking?.payment_method || ''
+    ).toUpperCase();
+
+    const refunds = Array.isArray(row.booking?.refunds) ? row.booking.refunds : [];
+    const activeRefund = refunds.find((r) => !r.deletion_date) || null;
+
     return {
         id: row.ticket_id,
         code: row.ticket_code || 'N/A',
@@ -87,6 +100,10 @@ function formatRowTicket (row) {
             text: n.note || '',
         })),
         resolution: row.ticket_remarks || '',
+        bookingId: row.booking_id || null,
+        residentId: row.resident_id || null,
+        payment: primaryPayment,
+        refund: activeRefund,
     }
 }
 
@@ -109,7 +126,27 @@ export async function fetchCases() {
                     tower,
                     unit_number,
                     condo:usr_condominiums(name)
+                ),
+                payments:usr_payments(
+                    payment_id,
+                    payment_status,
+                    payment_method,
+                    amount,
+                    reference_number,
+                    paid_at,
+                    created_at
                 )
+            ),
+            refunds:adm_refunds(
+                refund_id,
+                refund_code,
+                refund_status,
+                refund_amount,
+                refund_reference_number,
+                refund_reason,
+                creation_date,
+                processed_date,
+                deletion_date
             ),
             notes:adm_ticket_notes(
                 note_id,
@@ -118,8 +155,10 @@ export async function fetchCases() {
                 author:adm_employees!adm_ticket_notes_employee_id_fkey(employee_name)
             )
         `)
+        .is('deletion_date', null)
         .order('receive_date', { ascending: false })
         .order('creation_date', { referencedTable: 'notes', ascending: true });
+
     if (error) {
         console.error('Error fetching cases:', error);
         throw error;
