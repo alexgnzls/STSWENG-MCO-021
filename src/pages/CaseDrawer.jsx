@@ -196,25 +196,32 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
                         </div>
 
                         <div className="relative mt-1 flex items-center gap-1.5 text-sm text-ink/60" ref={dropdownRef}>
-                            <span>{caseSelected.category}, assigned to</span>
-                            <button
-                                type="button"
-                                disabled={caseSelected.status === 'Closed' || saving}
-                                onClick={() => {
-                                    setAssignOpen((prev) => !prev);
-                                    setSearchQuery('');
-                                    setAssignError('');
-                                }}
-                                className={cx(
-                                    'inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-colors',
-                                    caseSelected.status === 'Closed'
-                                        ? 'cursor-default text-ink/70'
-                                        : 'bg-ink/5 text-ink hover:bg-brand/30 cursor-pointer'
-                                )}
-                            >
-                                {caseSelected.assignee}
-                                {caseSelected.status !== 'Closed' && <span className="text-xs opacity-60">▾</span>}
-                            </button>
+                            <div>
+                                <div className="flex items-center gap-1.5">
+                                    <span>{caseSelected.category}, assigned to</span>
+                                    <button
+                                        type="button"
+                                        disabled={caseSelected.status === 'Closed' || saving}
+                                        onClick={() => {
+                                            setAssignOpen((prev) => !prev);
+                                            setSearchQuery('');
+                                            setAssignError('');
+                                        }}
+                                        className={cx(
+                                            'inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-colors',
+                                            caseSelected.status === 'Closed'
+                                                ? 'cursor-default text-ink/70'
+                                                : 'bg-ink/5 text-ink hover:bg-brand/30 cursor-pointer'
+                                        )}
+                                    >
+                                        {caseSelected.assignee}
+                                        {caseSelected.status !== 'Closed' && <span className="text-xs opacity-60">▾</span>}
+                                    </button>
+                                </div>
+                                <span>
+                                    Filed by <strong>{caseSelected.reporterType}</strong>
+                                </span>
+                            </div>
 
                             {assignOpen && (
                                 <div className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-xl border border-ink/15 bg-white p-2 shadow-xl">

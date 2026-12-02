@@ -76,13 +76,20 @@ function formatRowTicket (row) {
     const refunds = Array.isArray(row.booking?.refunds) ? row.booking.refunds : [];
     const activeRefund = refunds.find((r) => !r.deletion_date) || null;
 
+    const residentName = row.resident?.full_name || 'N/A';
+    const reporterType = row.ticket_user_type === 'aide' ? 'Aide' : 'Resident';
+    const reporterName =
+        row.ticket_user_type === 'aide' ? (aideName || 'N/A') : residentName;
+
     return {
         id: row.ticket_id,
         code: row.ticket_code || 'N/A',
         category: formatCategory(row.ticket_category),
         status: convertDB2UI[row.ticket_status] || 'Open',
         created: formatDate(row.receive_date),
-        resident: row.resident?.full_name || 'N/A',
+        reporterType,
+        reporterName,
+        resident: residentName,
         aide: aideName || 'N/A',
         property: condoName
             ? unitDetails

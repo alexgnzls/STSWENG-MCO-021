@@ -88,7 +88,22 @@ export default function SupportPage() {
                                 {shown.map((caseSelected) => (
                                     <tr key={caseSelected.id} tabIndex={0} onClick={() => setOpenId(caseSelected.id)} onKeyDown={(e) => e.key === 'Enter' && setOpenId(caseSelected.id)}
                                         className="cursor-pointer hover:bg-brand/10">
-                                        <td className={cx(TD, 'font-semibold whitespace-nowrap')}>{caseSelected.code}</td>
+                                        <td className="px-4 py-3 whitespace-nowrap">
+                                            <div className="font-mono text-sm font-medium text-gray-900">
+                                                {caseSelected.code}
+                                            </div>
+                                            <div className="mt-1">
+                                                <span
+                                                    className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                                                        caseSelected.reporterType === 'Aide'
+                                                            ? 'bg-amber-50 text-amber-800 border border-amber-200'
+                                                            : 'bg-sky-50 text-sky-700 border border-sky-200'
+                                                    }`}
+                                                >
+                                                  {caseSelected.reporterType}
+                                                </span>
+                                            </div>
+                                        </td>
                                         <td className={TD}>{caseSelected.resident.split(',')[0]}</td>
                                         <td className={TD}>{caseSelected.category}</td>
                                         <td className={cx(TD, 'whitespace-nowrap')}>{caseSelected.booking}</td>
