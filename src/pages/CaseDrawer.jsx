@@ -6,7 +6,10 @@ import {
     resolveTicket,
     closeTicket,
     fetchActiveEmployees,
-    assignTicket, setTicketImplemented
+    assignTicket,
+    setTicketImplemented,
+    TICKET_ACTIONS,
+    updateTicketAction
 } from "../lib/supportApi.js";
 import {cx, BTN, INPUT} from '../lib/utils'
 import Badge from "../components/Badge.jsx";
@@ -27,6 +30,25 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
     const [searchQuery, setSearchQuery] = useState('');
     const [assignError, setAssignError] = useState(null);
     const dropdownRef = useRef(null);
+    const [actionDropdownOpen, setActionDropdownOpen] = useState(false);
+    const actionDropdownRef = useRef(null);
+
+    const [actionCode, setActionCode] = useState(caseSelected.actionCode || 'none');
+    const [savingAction, setSavingAction] = useState(false);
+    const [actionAmount, setActionAmount] = useState(
+        caseSelected.actionAmount !== null && caseSelected.actionAmount !== undefined
+            ? String(caseSelected.actionAmount)
+            : ''
+    );
+
+    const selectedActionMeta =
+        TICKET_ACTIONS.find((a) => a.code === actionCode) || TICKET_ACTIONS[0];
+
+    const isActionDirty =
+        actionCode !== (caseSelected.actionCode || 'none') ||
+        (selectedActionMeta.requiresAmount
+            ? Number(actionAmount || 0) !== Number(caseSelected.actionAmount || 0)
+            : false);
 
     //Load active employees for assignment dropdown
     useEffect(() => {
@@ -53,6 +75,20 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setAssignOpen(false);
+                setAssignError('');
+            }
+            if (actionDropdownRef.current && !actionDropdownRef.current.contains(event.target)) {
+                setActionDropdownOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
 
     const getCurrentUserId = async () => {
         const { data: { user }, error } = await supabase.auth.getUser();
@@ -318,6 +354,128 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
                                 />
                                 <button className={BTN.dark} onClick={handleAddNote} disabled={!note.trim() || saving}>
                                     Add note
+                                </button>
+                            </div>
+                        )}
+                    </section>
+
+                    <section className="rounded-xl border border-ink/10 bg-white p-3.5">
+                        <div className="flex items-center justify-between">
+                            <h3 className="text-sm font-semibold text-ink">Action needed</h3>
+                            {caseSelected.actionCode && caseSelected.actionCode !== 'none' && !isActionDirty && (
+                                <span className="text-xs font-medium text-emerald-700">Saved</span>
+                            )}
+                        </div>
+
+                        <div className="relative mt-2" ref={actionDropdownRef}>
+                            <button
+                                type="button"
+                                disabled={caseSelected.status === 'Closed' || savingAction}
+                                onClick={() => setActionDropdownOpen((prev) => !prev)}
+                                className={cx(
+                                    'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors',
+                                    caseSelected.status === 'Closed'
+                                        ? 'cursor-default bg-ink/5 text-ink/70'
+                                        : 'bg-ink/5 text-ink hover:bg-brand/30 cursor-pointer'
+                                )}
+                            >
+                                <span className="truncate">{selectedActionMeta.label}</span>
+                                {caseSelected.status !== 'Closed' && (
+                                    <span className="text-xs opacity-60">▴</span>
+                                )}
+                            </button>
+
+                            {actionDropdownOpen && (
+                                <div className="absolute bottom-full left-0 right-0 z-50 mb-1.5 rounded-xl border border-ink/15 bg-white p-2 shadow-xl">
+                                    <ul className="max-h-56 overflow-y-auto divide-y divide-ink/5 text-sm">
+                                        {TICKET_ACTIONS.map((act) => {
+                                            const isSelected = act.code === actionCode;
+                                            return (
+                                                <li key={act.code}>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setActionCode(act.code);
+                                                            setActionError('');
+                                                            setActionDropdownOpen(false);
+                                                            if (!act.requiresAmount) {
+                                                                setActionAmount('');
+                                                            }
+                                                        }}
+                                                        className={cx(
+                                                            'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-brand/20',
+                                                            isSelected && 'bg-brand/25'
+                                                        )}
+                                                    >
+                                                        <span className="font-medium text-ink">{act.label}</span>
+                                                        {act.requiresAmount && (
+                                                            <span className="shrink-0 text-xs text-ink/50">PHP</span>
+                                                        )}
+                                                    </button>
+                                                </li>
+                                            );
+                                        })}
+                                    </ul>
+                                </div>
+                            )}
+                        </div>
+
+                        {selectedActionMeta.requiresAmount && (
+                            <div className="mt-3">
+                                <label className="block text-xs font-medium text-ink/70">
+                                    Adjustment amount (PHP)
+                                </label>
+                                <div className="relative mt-1">
+                                    <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-ink/50">
+                                        ₱
+                                    </span>
+                                    <input
+                                        type="number"
+                                        min="0.01"
+                                        step="0.01"
+                                        placeholder="0.00"
+                                        disabled={caseSelected.status === 'Closed' || savingAction}
+                                        value={actionAmount}
+                                        onChange={(e) => {
+                                            setActionAmount(e.target.value);
+                                            setActionError('');
+                                        }}
+                                        className={cx(INPUT, 'pl-7')}
+                                    />
+                                </div>
+                            </div>
+                        )}
+
+                        {selectedActionMeta.hint && (
+                            <p className="mt-2.5 rounded-lg bg-cream px-3 py-2 text-xs leading-relaxed text-ink/80">
+                                {selectedActionMeta.hint}
+                            </p>
+                        )}
+
+                        {isActionDirty && (
+                            <div className="mt-3 flex justify-end">
+                                <button
+                                    type="button"
+                                    disabled={savingAction}
+                                    onClick={async () => {
+                                        try {
+                                            setSavingAction(true);
+                                            setActionError('');
+                                            const updated = await updateTicketAction(
+                                                caseSelected.id,
+                                                actionCode,
+                                                actionAmount
+                                            );
+                                            onPatch(caseSelected.id, updated);
+                                        } catch (err) {
+                                            setActionError(err.message || 'Failed to save action.');
+                                        } finally {
+                                            setSavingAction(false);
+                                        }
+                                    }}
+                                    className={BTN.dark}
+                                >
+                                    {savingAction ? 'Saving...' : 'Save action'}
                                 </button>
                             </div>
                         )}

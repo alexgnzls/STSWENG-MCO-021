@@ -14,6 +14,67 @@ const convertDB2UI = {
     "closed": "Closed"
 }
 
+export const TICKET_ACTIONS = [
+    {
+        code: 'none',
+        label: 'No Financial / Account Action',
+        shortLabel: null,
+        requiresAmount: false,
+        hint: null,
+    },
+    {
+        code: 'refund_resident_deduct_aide',
+        label: 'Overcharged: Refund Resident & Deduct from Aide',
+        shortLabel: 'Refund Resident · Deduct Aide',
+        requiresAmount: true,
+        hint: 'Refund the overcharged amount to the resident and apply a negative adjustment fee to the aide’s disbursement.',
+    },
+    {
+        code: 'charge_resident_pay_aide',
+        label: 'Underpaid: Deduct from Resident & Pay Aide',
+        shortLabel: 'Charge Resident · Pay Aide',
+        requiresAmount: true,
+        hint: 'Collect the lacking balance from the resident and credit a positive adjustment fee to the aide’s payout.',
+    },
+    {
+        code: 'refund_resident_only',
+        label: 'Refund Resident Only',
+        shortLabel: 'Refund Resident',
+        requiresAmount: true,
+        hint: 'Issue a refund to the resident without deducting from the aide’s payout.',
+    },
+    {
+        code: 'pay_aide_only',
+        label: 'Pay / Compensate Aide Only',
+        shortLabel: 'Pay Aide',
+        requiresAmount: true,
+        hint: 'Credit an additional compensation or reimbursement adjustment to the aide.',
+    },
+    {
+        code: 'issue_hit_aide',
+        label: 'Issue Verified Hit to Aide',
+        shortLabel: 'Hit: Aide',
+        requiresAmount: false,
+        hint: 'Log a verified demerit violation against the aide’s record.',
+    },
+    {
+        code: 'issue_hit_resident',
+        label: 'Issue Verified Hit to Resident',
+        shortLabel: 'Hit: Resident',
+        requiresAmount: false,
+        hint: 'Log a verified demerit violation against the resident’s record.',
+    },
+    {
+        code: 'rebook_service',
+        label: 'Rebook / Reschedule Service',
+        shortLabel: 'Rebook Service',
+        requiresAmount: false,
+        hint: 'Arrange a follow-up booking or schedule correction with no fee adjustment.',
+    },
+];
+
+const ACTION_MAP = Object.fromEntries(TICKET_ACTIONS.map((a) => [a.code, a]));
+
 /*
 This function formats a category string by removing the underscore and capitalizing the first letter of each word.
 If the category is null or undefined, it returns 'Other'.
@@ -81,6 +142,13 @@ function formatRowTicket (row) {
     const reporterName =
         row.ticket_user_type === 'aide' ? (aideName || 'N/A') : residentName;
 
+    const actionCode = row.action_needed || 'none';
+    const actionMeta = ACTION_MAP[actionCode] || TICKET_ACTIONS[0];
+    const actionAmount =
+        row.action_amount !== null && row.action_amount !== undefined
+            ? Number(row.action_amount)
+            : null;
+
     return {
         id: row.ticket_id,
         code: row.ticket_code || 'N/A',
@@ -114,6 +182,10 @@ function formatRowTicket (row) {
         isImplemented: Boolean(row.is_implemented),
         implementedAt: formatDate(row.implemented_at),
         implementedBy: row.implemented_employee?.employee_name || null,
+        actionCode,
+        actionLabel: row.action?.label || actionMeta.label,
+        actionShortLabel: actionMeta.shortLabel,
+        actionAmount,
     }
 }
 
@@ -358,9 +430,12 @@ export async function assignTicket(ticketId, employeeId) {
 }
 
 /*
+ * This function sets the current admin as the one who implemented the ticket
+ * if its implemented in real life
  *
- *
- *
+ * @param {string} ticket - The ID of the ticked to be assigned
+ * @param {boolean} isImplemented - The indicator whether a ticket has been executed
+ * @adminId {string} adminId - The ID of the current admin logged in
  */
 export async function setTicketImplemented(ticketId, isImplemented, adminId) {
     const payload = isImplemented
@@ -396,4 +471,51 @@ export async function setTicketImplemented(ticketId, isImplemented, adminId) {
         implementedAt: formatDate(data.implemented_at),
         implementedBy: data.implemented_employee?.employee_name || null
     }
+}
+
+/*
+ * This function updates the action needed for a ticket, including the action code and amount if applicable.
+ *
+ * @param {string} ticketId - The ID of the ticket to be updated.
+ * @param {string} actionCode - The code representing the action needed for the ticket.
+ * @param {number|null} actionAmount - The amount associated with the action, if required. Defaults to null.
+ */
+export async function updateTicketAction(ticketId, actionCode, actionAmount = null){
+    const meta = ACTION_MAP[actionCode] || TICKET_ACTIONS[0]
+    const normalizedAmount =
+        meta.requiresAmount && actionAmount !== '' && actionAmount !== null
+            ? Number(actionAmount)
+            : null;
+
+    if (meta.requiresAmount && (normalizedAmount === null || Number.isNaN(normalizedAmount) || normalizedAmount <= 0)) {
+        throw new Error('Please enter a valid peso amount greater than 0.');
+    }
+
+    const { data, error } = await supabase
+        .from('adm_tickets')
+        .update({
+            action_needed: actionCode,
+            action_amount: normalizedAmount,
+        })
+        .eq('ticket_id', ticketId)
+        .select('action_needed, action_amount')
+        .single();
+
+    if (error) {
+        console.error('Error updating ticket action: ', error);
+        throw error
+    }
+
+    const savedCode = data.action_needed || 'none';
+    const savedMeta = ACTION_MAP[savedCode] || TICKET_ACTIONS[0]
+
+    return {
+        actionCode: savedCode,
+        actionLabel: savedMeta.label,
+        actionShortLabel: savedMeta.shortLabel,
+        actionAmount:
+            data.action_amount !== null && data.action_amount !== undefined
+                ? Number(data.action_amount)
+                : null,
+    };
 }

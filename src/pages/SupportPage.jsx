@@ -99,7 +99,19 @@ export default function SupportPage() {
                                             </div>
                                         </td>
                                         <td className={TD}>{caseSelected.resident.split(',')[0]}</td>
-                                        <td className={TD}>{caseSelected.category}</td>
+                                        <td className={TD}>
+                                            <div>{caseSelected.category}</div>
+                                            {caseSelected.actionShortLabel && (
+                                                <div className="mt-1 inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 border border-amber-200">
+                                                    {caseSelected.actionShortLabel}
+                                                    {caseSelected.actionAmount !== null &&
+                                                        ` · ₱${caseSelected.actionAmount.toLocaleString('en-PH', {
+                                                            minimumFractionDigits: 2,
+                                                            maximumFractionDigits: 2,
+                                                        })}`}
+                                                </div>
+                                            )}
+                                        </td>
                                         <td className={cx(TD, 'whitespace-nowrap')}>{caseSelected.booking}</td>
                                         {/* Status column (Status badge + Implemented badge underneath) */}
                                         <td className="px-4 py-3 whitespace-nowrap">
