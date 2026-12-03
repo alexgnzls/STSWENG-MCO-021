@@ -28,6 +28,10 @@ export const BADGE = {
     Reviewed: 'bg-amber-100 text-amber-800',
     Processed: 'bg-emerald-100 text-emerald-700',
     Pending: 'bg-amber-100 text-amber-800',
+    Implemented: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+    Resident: 'bg-sky-50 text-sky-700 border border-sky-200',
+    Aide: 'bg-amber-50 text-amber-800 border border-amber-200',
+    Urgent: 'bg-red-50 text-red-700 border border-red-200',
 }
 
 /*
