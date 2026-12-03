@@ -6,12 +6,33 @@ import {cx, TD, TH} from '../lib/utils';
 import CaseDrawer from "./CaseDrawer.jsx";
 import {supabase} from "../lib/supabase.js";
 
+const STATUS_PRIORITY = {
+    Open: 1,
+    'In Review': 2,
+    Resolved: 3,
+    Closed: 4,
+};
+
 export default function SupportPage() {
     const [cases, setCases] = useState([])
     const [loading, setLoading] = useState(true)
     const [filter, setFilter] = useState('All')
     const [openId, setOpenId] = useState(null)
     const STATUSES = ['Open', 'In Review', 'Resolved', 'Closed']
+
+    function getTicketRank(ticket) {
+        const isActive = ticket.status === 'Open' || ticket.status === 'In Review';
+
+        if (isActive && ticket.isUrgent) {
+            return ticket.status === 'Open' ? 1 : 2;
+        }
+
+        if (ticket.status === 'Open') return 3;
+        if (ticket.status === 'In Review') return 4;
+        if (ticket.status === 'Resolved') return ticket.isImplemented ? 5.5 : 5;
+        if (ticket.status === 'Closed') return ticket.isImplemented ? 7 : 6;
+        return 99;
+    }
 
     // Fetch cases from Supabase on component mount
     useEffect(() => {
@@ -57,7 +78,16 @@ export default function SupportPage() {
         );
     };
 
-    const shown = filter === 'All' ? cases : cases.filter((caseSelected) => caseSelected.status === filter);
+    const shown = (filter === 'All'
+            ? cases
+            : cases.filter((caseSelected) => caseSelected.status === filter)
+    )
+        .slice()
+        .sort((a, b) => {
+            const rankDiff = getTicketRank(a) - getTicketRank(b);
+            if (rankDiff !== 0) return rankDiff;
+            return (b.receiveTimestamp || 0) - (a.receiveTimestamp || 0);
+        });
     const selected = cases.find((caseSelected) => caseSelected.id === openId);
 
     return (
@@ -117,6 +147,7 @@ export default function SupportPage() {
                                         <td className="px-4 py-3 whitespace-nowrap">
                                             <div className="flex flex-col items-start gap-1">
                                                 <Badge value={caseSelected.status} />
+                                                {caseSelected.isUrgent && <Badge value="Urgent" />}
                                                 {caseSelected.isImplemented && <Badge value="Implemented" />}
                                             </div>
                                         </td>

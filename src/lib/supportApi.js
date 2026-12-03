@@ -75,6 +75,7 @@ export const TICKET_ACTIONS = [
 
 const ACTION_MAP = Object.fromEntries(TICKET_ACTIONS.map((a) => [a.code, a]));
 
+const URGENT_UNASSIGNED_MS = 2 * 24 * 60 * 60 * 1000; // 2 days in milliseconds
 /*
 This function formats a category string by removing the underscore and capitalizing the first letter of each word.
 If the category is null or undefined, it returns 'Other'.
@@ -99,6 +100,24 @@ const formatDate = (date) => {
         minute: '2-digit',
     });
 };
+
+/*
+ * Determine if a support ticket is urgent based on its status, assignment, receive date, and manual urgency flag.
+ *
+ * @param {Object} ticket - The support ticket object.
+ * @param {string} status - The current status of the ticket (e.g., 'Open', 'Resolved', 'Closed').
+ * @param {string|null} assignedEmployeeId - The ID of the employee assigned to the ticket, or null if unassigned.
+ * @param {string|null} receiveDate - The date the ticket was received, or null if not available.
+ * @param {boolean} manualUrgent - A flag indicating if the ticket has been manually marked as urgent.
+ */
+function computeIsUrgent({ status, isUnassigned, receiveDate, manualUrgent }) {
+    if (status === 'Resolved' || status === 'Closed') return false;
+    if (manualUrgent) return true;
+    if (!isUnassigned || !receiveDate) return false;
+
+    const ageMs = Date.now() - new Date(receiveDate).getTime();
+    return ageMs >= URGENT_UNASSIGNED_MS;
+}
 
 /*
  * Format a row from the database into the format expected by the UI.
@@ -149,12 +168,16 @@ function formatRowTicket (row) {
             ? Number(row.action_amount)
             : null;
 
+    const status = convertDB2UI[row.ticket_status] || 'Open';
+    const isManualUrgent = Boolean(row.is_urgent);
+
     return {
         id: row.ticket_id,
         code: row.ticket_code || 'N/A',
         category: formatCategory(row.ticket_category),
-        status: convertDB2UI[row.ticket_status] || 'Open',
+        status,
         created: formatDate(row.receive_date),
+        receiveTimestamp: row.receive_date ? new Date(row.receive_date).getTime() : 0,
         reporterType,
         reporterName,
         resident: residentName,
@@ -167,6 +190,13 @@ function formatRowTicket (row) {
         booking: row.booking?.booking_code || 'N/A',
         txn: row.booking?.payment_method?.toUpperCase() || 'N/A',
         assignee: row.assigned_employee?.employee_name || 'Unassigned',
+        isManualUrgent,
+        isUrgent: computeIsUrgent({
+            status,
+            isUnassigned: !row.assigned_employee_id,
+            receiveDate: row.receive_date,
+            manualUrgent: isManualUrgent,
+        }),
         description: row.ticket_description || '',
         notes: (row.notes || []).map((n) => ({
             id: n.note_id,
@@ -517,5 +547,38 @@ export async function updateTicketAction(ticketId, actionCode, actionAmount = nu
             data.action_amount !== null && data.action_amount !== undefined
                 ? Number(data.action_amount)
                 : null,
+    };
+}
+
+/*
+ * This function updates the urgency status of a ticket in the database.
+ *
+ * @param {string} ticketId - The ID of the ticket to be updated.
+ * @param {boolean} isUrgent - A boolean indicating whether the ticket should be marked as urgent (true) or not urgent (false).
+ */
+export async function setTicketUrgent(ticketId, isUrgent) {
+    const { data, error } = await supabase
+        .from('adm_tickets')
+        .update({ is_urgent: isUrgent })
+        .eq('ticket_id', ticketId)
+        .select('ticket_status, assigned_employee_id, receive_date, is_urgent')
+        .single();
+
+    if (error) {
+        console.error('Error updating ticket urgency:', error);
+        throw error;
+    }
+
+    const status = convertDB2UI[data.ticket_status] || 'Open';
+    const isManualUrgent = Boolean(data.is_urgent);
+
+    return {
+        isManualUrgent,
+        isUrgent: computeIsUrgent({
+            status,
+            assignedEmployeeId: data.assigned_employee_id,
+            receiveDate: data.receive_date,
+            manualUrgent: isManualUrgent,
+        }),
     };
 }

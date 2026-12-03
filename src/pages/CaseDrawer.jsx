@@ -9,7 +9,7 @@ import {
     assignTicket,
     setTicketImplemented,
     TICKET_ACTIONS,
-    updateTicketAction
+    updateTicketAction, setTicketUrgent
 } from "../lib/supportApi.js";
 import {cx, BTN, INPUT} from '../lib/utils'
 import Badge from "../components/Badge.jsx";
@@ -110,7 +110,10 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
 
         try {
             const assigned = await assignTicket(caseSelected.id, employee.employee_id);
-            onPatch(caseSelected.id, { assignee: assigned.employee_name });
+            onPatch(caseSelected.id, {
+                assignee: assigned.employee_name,
+                isUrgent: caseSelected.isManualUrgent,
+            });
             setAssignOpen(false);
             setSearchQuery('');
         } catch (error) {
@@ -224,86 +227,123 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
     return (
         <div className="fixed inset-0 z-40 flex justify-end bg-ink/40" onClick={onClose}>
             <aside className="flex h-full w-full max-w-lg flex-col bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
-                <header className="flex items-start justify-between border-b border-ink/10 p-5">
-                    <div>
-                        <div className="flex items-center gap-2">
-                            <h2 className="text-lg font-semibold">{caseSelected.code}</h2>
-                            <Badge value={caseSelected.status} />
-                            {caseSelected.isImplemented && <Badge value="Implemented" />}
-                        </div>
-
-                        <div className="relative mt-1 flex items-center gap-1.5 text-sm text-ink/60" ref={dropdownRef}>
-                            <div>
-                                <div className="flex items-center gap-1.5">
-                                    <span>{caseSelected.category}, assigned to</span>
-                                    <button
-                                        type="button"
-                                        disabled={caseSelected.status === 'Closed' || saving}
-                                        onClick={() => {
-                                            setAssignOpen((prev) => !prev);
-                                            setSearchQuery('');
-                                            setAssignError('');
-                                        }}
-                                        className={cx(
-                                            'inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-colors',
-                                            caseSelected.status === 'Closed'
-                                                ? 'cursor-default text-ink/70'
-                                                : 'bg-ink/5 text-ink hover:bg-brand/30 cursor-pointer'
-                                        )}
-                                    >
-                                        {caseSelected.assignee}
-                                        {caseSelected.status !== 'Closed' && <span className="text-xs opacity-60">▾</span>}
-                                    </button>
-                                </div>
-                                <span>
-                                    Filed by <strong>{caseSelected.reporterType}</strong>
-                                </span>
+                <header className="border-b border-ink/10 p-5">
+                    <div className="flex items-start justify-between gap-3">
+                        <div>
+                            <div className="flex items-center gap-2">
+                                <h2 className="text-lg font-semibold">{caseSelected.code}</h2>
+                                <Badge value={caseSelected.status} />
+                                {caseSelected.isUrgent && <Badge value="Urgent" />}
+                                {caseSelected.isImplemented && <Badge value="Implemented" />}
                             </div>
 
-                            {assignOpen && (
-                                <div className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-xl border border-ink/15 bg-white p-2 shadow-xl">
-                                    <input
-                                        type="text"
-                                        autoFocus
-                                        value={searchQuery}
-                                        onChange={(e) => {
-                                            setSearchQuery(e.target.value);
-                                            setAssignError('');
-                                        }}
-                                        onKeyDown={handleSearchKeyDown}
-                                        placeholder="Type employee name..."
-                                        className={cx(INPUT, 'py-1.5 text-xs')}
-                                    />
-
-                                    {assignError && (
-                                        <p role="alert" className="mt-1.5 px-1 text-xs text-red-600">{assignError}</p>
-                                    )}
-
-                                    <ul className="mt-1.5 max-h-44 overflow-y-auto divide-y divide-ink/5 text-sm">
-                                        {filteredEmployees.map((employee) => (
-                                            <li key={employee.employee_id}>
-                                                <button
-                                                    type="button"
-                                                    disabled={saving}
-                                                    onClick={() => handleSelectAssignee(employee)}
-                                                    className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left hover:bg-brand/20"
-                                                >
-                                                    <span className="font-medium text-ink">{employee.employee_name}</span>
-                                                    <span className="text-xs capitalize text-ink/50">{employee.employee_role}</span>
-                                                </button>
-                                            </li>
-                                        ))}
-                                        {!filteredEmployees.length && (
-                                            <li className="px-2.5 py-3 text-center text-xs text-ink/50">
-                                                No matching employee found.
-                                            </li>
-                                        )}
-                                    </ul>
+                            <div className="relative mt-1 flex items-center gap-1.5 text-sm text-ink/60" ref={dropdownRef}>
+                                <div>
+                                    <div className="flex items-center gap-1.5">
+                                        <span>{caseSelected.category}, assigned to</span>
+                                        <button
+                                            type="button"
+                                            disabled={caseSelected.status === 'Closed' || saving}
+                                            onClick={() => {
+                                                setAssignOpen((prev) => !prev);
+                                                setSearchQuery('');
+                                                setAssignError('');
+                                            }}
+                                            className={cx(
+                                                'inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-medium transition-colors',
+                                                caseSelected.status === 'Closed'
+                                                    ? 'cursor-default text-ink/70'
+                                                    : 'bg-ink/5 text-ink hover:bg-brand/30 cursor-pointer'
+                                            )}
+                                        >
+                                            {caseSelected.assignee}
+                                            {caseSelected.status !== 'Closed' && <span className="text-xs opacity-60">▾</span>}
+                                        </button>
+                                    </div>
+                                    <span>
+                                        Filed by <strong>{caseSelected.reporterType}</strong>
+                                    </span>
                                 </div>
-                            )}
+
+                                {assignOpen && (
+                                    <div className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-xl border border-ink/15 bg-white p-2 shadow-xl">
+                                        <input
+                                            type="text"
+                                            autoFocus
+                                            value={searchQuery}
+                                            onChange={(e) => {
+                                                setSearchQuery(e.target.value);
+                                                setAssignError('');
+                                            }}
+                                            onKeyDown={handleSearchKeyDown}
+                                            placeholder="Type employee name..."
+                                            className={cx(INPUT, 'py-1.5 text-xs')}
+                                        />
+
+                                        {assignError && (
+                                            <p role="alert" className="mt-1.5 px-1 text-xs text-red-600">{assignError}</p>
+                                        )}
+
+                                        <ul className="mt-1.5 max-h-44 overflow-y-auto divide-y divide-ink/5 text-sm">
+                                            {filteredEmployees.map((employee) => (
+                                                <li key={employee.employee_id}>
+                                                    <button
+                                                        type="button"
+                                                        disabled={saving}
+                                                        onClick={() => handleSelectAssignee(employee)}
+                                                        className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left hover:bg-brand/20"
+                                                    >
+                                                        <span className="font-medium text-ink">{employee.employee_name}</span>
+                                                        <span className="text-xs capitalize text-ink/50">{employee.employee_role}</span>
+                                                    </button>
+                                                </li>
+                                            ))}
+                                            {!filteredEmployees.length && (
+                                                <li className="px-2.5 py-3 text-center text-xs text-ink/50">
+                                                    No matching employee found.
+                                                </li>
+                                            )}
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
                         </div>
+
+                        <button onClick={onClose} aria-label="Close case panel" className={BTN.ghost}>Close</button>
                     </div>
-                    <button onClick={onClose} aria-label="Close case panel" className={BTN.ghost}>Close</button>
+
+                    {(caseSelected.status === 'Open' || caseSelected.status === 'In Review') && (
+                        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-ink/10 bg-cream/60 px-3.5 py-2 text-xs">
+                            <span className="text-ink/70">
+                                {caseSelected.isUrgent
+                                    ? caseSelected.isManualUrgent
+                                        ? 'Manually marked as urgent.'
+                                        : 'Auto-flagged urgent (unassigned for 2+ days).'
+                                    : 'Standard priority'}
+                            </span>
+                            <button
+                                type="button"
+                                disabled={saving}
+                                onClick={async () => {
+                                    try {
+                                        setSaving(true);
+                                        const updated = await setTicketUrgent(
+                                            caseSelected.id,
+                                            !caseSelected.isManualUrgent
+                                        );
+                                        onPatch(caseSelected.id, updated);
+                                    } catch (err) {
+                                        setActionError(err.message || 'Failed to update urgency.');
+                                    } finally {
+                                        setSaving(false);
+                                    }
+                                }}
+                                className="shrink-0 whitespace-nowrap rounded-md border border-ink/15 bg-white px-2.5 py-1 font-medium text-ink hover:bg-brand/20"
+                            >
+                                {caseSelected.isManualUrgent ? 'Remove manual urgent' : 'Mark urgent'}
+                            </button>
+                        </div>
+                    )}
                 </header>
 
                 <div className="flex-1 space-y-6 overflow-y-auto p-5">
