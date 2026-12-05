@@ -22,7 +22,7 @@ ${CLOSE_DRAWER}       xpath://button[@aria-label="Close case panel"]
 # A real ticket row has 7 cells; the "Loading..." and "No cases" rows have only 1.
 ${TICKET_ROWS}        xpath://tbody/tr[count(td)=7]
 <<<<<<< HEAD
-@{LINK_LABELS}        Resident    Aide    Booking    jarvisWUCKERT.supportProperty    Transaction
+@{LINK_LABELS}        Resident    Aide    Booking    Property    Transaction
 =======
 @{LINK_LABELS}        Resident    Aide    Booking    Property    Transaction
 >>>>>>> 3d2489127c5032ccc7a71e010a9f1e9ef02f009d
