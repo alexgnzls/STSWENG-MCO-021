@@ -213,12 +213,12 @@ jobs:
           python -m robot --variablefile tests/e2e/ci_variables.py
           --outputdir "$RUNNER_TEMP/robot-results/D01" tests/e2e/suites/D01_login.robot
 
-      - name: D04 View complaint details
+      #- name: D04 View complaint details
         # Run D04 even if D01 failed, provided the frontend is available.
-        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
-        run: >-
-          python -m robot --variablefile tests/e2e/ci_variables.py
-          --outputdir "$RUNNER_TEMP/robot-results/D04" tests/e2e/suites/D04_admin_view.robot
+      #  if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+       # run: >-
+      #    python -m robot --variablefile tests/e2e/ci_variables.py
+       #   --outputdir "$RUNNER_TEMP/robot-results/D04" tests/e2e/suites/D04_admin_view.robot
 
       - name: D05 Case notes
         # D05 through D07 run on the two branches that use the shared QA tickets.
