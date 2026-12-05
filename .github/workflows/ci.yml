@@ -222,7 +222,7 @@ jobs:
 
       - name: D05 Case notes
         # D05 through D07 run on the two branches that use the shared QA tickets.
-        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') }}
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle' || github.ref == 'refs/heads/ci/qa-robot-suites') }}
         env:
           D05_CASE_ID: ${{ vars.D05_CASE_ID }} # Select the ticket for the case-note tests.
         run: >-
@@ -230,7 +230,7 @@ jobs:
           --outputdir "$RUNNER_TEMP/robot-results/D05" tests/e2e/suites/D05_case_notes.robot
 
       - name: D06 Assign complaint
-        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') }}
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle' || github.ref == 'refs/heads/ci/qa-robot-suites') }}
         env:
           # Select the complaint, the original assignee, and the assignee to switch to.
           D06_CASE_ID: ${{ vars.D06_CASE_ID }}
@@ -241,7 +241,7 @@ jobs:
           --outputdir "$RUNNER_TEMP/robot-results/D06" tests/e2e/suites/D06_assign_complaint.robot
 
       - name: D07 Resolve and close complaint
-        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') }}
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle' || github.ref == 'refs/heads/ci/qa-robot-suites') }}
         env:
           D05_CASE_ID: ${{ vars.D05_CASE_ID }}
           D06_CASE_ID: ${{ vars.D06_CASE_ID }}
