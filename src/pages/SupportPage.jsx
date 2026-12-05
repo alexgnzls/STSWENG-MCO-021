@@ -6,12 +6,33 @@ import {cx, TD, TH} from '../lib/utils';
 import CaseDrawer from "./CaseDrawer.jsx";
 import {supabase} from "../lib/supabase.js";
 
+const STATUS_PRIORITY = {
+    Open: 1,
+    'In Review': 2,
+    Resolved: 3,
+    Closed: 4,
+};
+
 export default function SupportPage() {
     const [cases, setCases] = useState([])
     const [loading, setLoading] = useState(true)
     const [filter, setFilter] = useState('All')
     const [openId, setOpenId] = useState(null)
     const STATUSES = ['Open', 'In Review', 'Resolved', 'Closed']
+
+    function getTicketRank(ticket) {
+        const isActive = ticket.status === 'Open' || ticket.status === 'In Review';
+
+        if (isActive && ticket.isUrgent) {
+            return ticket.status === 'Open' ? 1 : 2;
+        }
+
+        if (ticket.status === 'Open') return 3;
+        if (ticket.status === 'In Review') return 4;
+        if (ticket.status === 'Resolved') return ticket.isImplemented ? 5.5 : 5;
+        if (ticket.status === 'Closed') return ticket.isImplemented ? 7 : 6;
+        return 99;
+    }
 
     // Fetch cases from Supabase on component mount
     useEffect(() => {
@@ -50,12 +71,23 @@ export default function SupportPage() {
 
     //Update a case in the state when changes are made in the CaseDrawer
     const patchCase = (id, updates) => {
-        setCases ((cases) =>
-            cases.map((caseSelected) =>
-                cases.id === id ? { ...caseSelected, ...updates } : caseSelected))
-    }
+        setCases((prevCases) =>
+            prevCases.map((caseSelected) =>
+                caseSelected.id === id ? { ...caseSelected, ...updates } : caseSelected
+            )
+        );
+    };
 
-    const shown = filter === 'All' ? cases : cases.filter((caseSelected) => caseSelected.status === filter);
+    const shown = (filter === 'All'
+            ? cases
+            : cases.filter((caseSelected) => caseSelected.status === filter)
+    )
+        .slice()
+        .sort((a, b) => {
+            const rankDiff = getTicketRank(a) - getTicketRank(b);
+            if (rankDiff !== 0) return rankDiff;
+            return (b.receiveTimestamp || 0) - (a.receiveTimestamp || 0);
+        });
     const selected = cases.find((caseSelected) => caseSelected.id === openId);
 
     return (
@@ -88,11 +120,37 @@ export default function SupportPage() {
                                 {shown.map((caseSelected) => (
                                     <tr key={caseSelected.id} tabIndex={0} onClick={() => setOpenId(caseSelected.id)} onKeyDown={(e) => e.key === 'Enter' && setOpenId(caseSelected.id)}
                                         className="cursor-pointer hover:bg-brand/10">
-                                        <td className={cx(TD, 'font-semibold whitespace-nowrap')}>{caseSelected.code}</td>
+                                        <td className="px-4 py-3 whitespace-nowrap">
+                                            <div className="font-mono text-sm font-medium text-gray-900">
+                                                {caseSelected.code}
+                                            </div>
+                                            <div className="mt-1">
+                                                <Badge value={caseSelected.reporterType} />
+                                            </div>
+                                        </td>
                                         <td className={TD}>{caseSelected.resident.split(',')[0]}</td>
-                                        <td className={TD}>{caseSelected.category}</td>
+                                        <td className={TD}>
+                                            <div>{caseSelected.category}</div>
+                                            {caseSelected.actionShortLabel && (
+                                                <div className="mt-1 inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-900 border border-amber-200">
+                                                    {caseSelected.actionShortLabel}
+                                                    {caseSelected.actionAmount !== null &&
+                                                        ` · ₱${caseSelected.actionAmount.toLocaleString('en-PH', {
+                                                            minimumFractionDigits: 2,
+                                                            maximumFractionDigits: 2,
+                                                        })}`}
+                                                </div>
+                                            )}
+                                        </td>
                                         <td className={cx(TD, 'whitespace-nowrap')}>{caseSelected.booking}</td>
-                                        <td className={TD}><Badge value={caseSelected.status} /></td>
+                                        {/* Status column (Status badge + Implemented badge underneath) */}
+                                        <td className="px-4 py-3 whitespace-nowrap">
+                                            <div className="flex flex-col items-start gap-1">
+                                                <Badge value={caseSelected.status} />
+                                                {caseSelected.isUrgent && <Badge value="Urgent" />}
+                                                {caseSelected.isImplemented && <Badge value="Implemented" />}
+                                            </div>
+                                        </td>
                                         <td className={cx(TD, caseSelected.assignee === 'Unassigned' && 'text-ink/40')}>{caseSelected.assignee}</td>
                                         <td className={cx(TD, 'text-ink/60')}>{caseSelected.created}</td>
                                     </tr>
