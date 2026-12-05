@@ -21,11 +21,7 @@ ${DRAWER}             xpath://aside[.//button[@aria-label="Close case panel"]]
 ${CLOSE_DRAWER}       xpath://button[@aria-label="Close case panel"]
 # A real ticket row has 7 cells; the "Loading..." and "No cases" rows have only 1.
 ${TICKET_ROWS}        xpath://tbody/tr[count(td)=7]
-<<<<<<< HEAD
 @{LINK_LABELS}        Resident    Aide    Booking    Property    Transaction
-=======
-@{LINK_LABELS}        Resident    Aide    Booking    Property    Transaction
->>>>>>> 3d2489127c5032ccc7a71e010a9f1e9ef02f009d
 ${UUID_PATTERN}       ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-
 
 # Known ticket for TC-D04-02. Defaults match the shared database as of 5 Dec 2026.
