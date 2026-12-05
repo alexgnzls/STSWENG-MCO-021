@@ -1,6 +1,6 @@
-
 name: Web CI
 
+# Run on pushes, PRs targeting the listed branches, and manual runs.
 on:
   push:
     branches:
@@ -22,7 +22,6 @@ on:
 
   workflow_dispatch:
 
-
 permissions:
   contents: read
 
@@ -33,79 +32,134 @@ jobs:
     timeout-minutes: 15
     concurrency:
       group: web-validate-${{ github.event.pull_request.number || github.ref }}
-      cancel-in-progress: true
+      cancel-in-progress: true # Cancel older React checks when a newer commit arrives.
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7 # Copy the commit's files onto the runner.
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
+          cache: npm # Reuse downloaded npm packages between runs.
 
       - name: Require approved PR branch naming
         if: github.event_name == 'pull_request'
-        env: 
-          SOURCE_BRANCH: ${{ github.head_ref}}
+        env:
+          SOURCE_BRANCH: ${{ github.head_ref }}
         shell: bash
         run: |
+          # Fail the check if the PR source branch lacks an approved prefix.
           if [[ ! "$SOURCE_BRANCH" =~ ^(feat|bugfix|chore|refactor|test|doc|release|hotfix|ci)/.+$ ]]; then
             echo "::error::PR source branch '$SOURCE_BRANCH' must use an approved prefix (e.g. feat/D02-support-cases)."
             exit 1
           fi
-          
+
       - name: Check required files and assets
-        run: node scripts/check-repository.mjs
+        run: node scripts/check-repository.mjs # Verify the required files and folders exist.
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci # Install the versions recorded in package-lock.json.
 
       - name: Run lint
-        run: npm run lint
+        run: npm run lint # Run the project's code-quality checks.
 
       - name: Run unit tests
-        run: npm test
+        run: npm test # Run the frontend unit tests.
 
       - name: Build application
-        run: npm run build
+        run: npm run build # Compile the production bundle into dist/.
         env:
+          # Placeholder settings are enough for the build command.
           VITE_SUPABASE_URL: https://example.supabase.co
           VITE_SUPABASE_ANON_KEY: ci-placeholder-key
 
       - name: Upload production build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4 # Attach dist/ to the Actions run.
         with:
           name: web-build
           path: dist/
           if-no-files-found: error
           retention-days: 7
-  
+
   robot-dry-run:
-    name: Check all Robot suites
+    name: QA ${{ matrix.story }} ${{ matrix.label }} (dry run)
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false # Let the other suites finish if one fails.
+      # Each entry gets its own named check in the PR's Checks tab.
+      matrix:
+        include:
+          - story: D01
+            label: Admin login
+            file: D01_login.robot
+          - story: D04
+            label: View complaint details
+            file: D04_admin_view.robot
+          - story: D05
+            label: Case notes
+            file: D05_case_notes.robot
+          - story: D06
+            label: Assign complaint
+            file: D06_assign_complaint.robot
+          - story: D07
+            label: Resolve and close complaint
+            file: D07_resolve_close_complaint.robot
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python -m pip install -r tests/e2e/requirements.txt
-      - name: Validate suite imports and keywords
-        run: python -m robot --dryrun --output NONE --log NONE --report NONE tests/e2e/suites
+
+      - name: Install Robot Framework dependencies
+        run: python -m pip install -r tests/e2e/requirements.txt # Install Robot and SeleniumLibrary.
+
+      - name: Dry-run ${{ matrix.story }} ${{ matrix.label }}
+        env:
+          STORY: ${{ matrix.story }}
+          SUITE_FILE: ${{ matrix.file }}
+        # Check imports and keywords without opening Chrome or signing into QA.
+        # Keep output.xml for the summary and omit the HTML log and report.
+        run: >-
+          python -m robot --dryrun --log NONE --report NONE
+          --outputdir "$RUNNER_TEMP/robot-results/$STORY" "tests/e2e/suites/$SUITE_FILE"
+
+      - name: Summarize dry-run results by test case
+        if: ${{ !cancelled() }} # Publish the summary even after a test fails.
+        run: python scripts/summarize-robot.py "$RUNNER_TEMP/robot-results" # List each test and its status.
+
+  # Preserve the combined check name for branch protection.
+  robot-dry-run-gate:
+    name: Check all Robot suites
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    needs: robot-dry-run
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all QA dry runs to pass
+        env:
+          QA_RESULT: ${{ needs.robot-dry-run.result }}
+        run: |
+          # Fail the combined check if the suite checks did not all pass.
+          if [[ "$QA_RESULT" != success ]]; then
+            echo "::error::Open the QA dry-run checks to see the failing suites."
+            exit 1
+          fi
 
   e2e:
     name: Robot Framework E2E
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' # Run live browser tests on pushes and manual runs.
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Let D06 finish restoring the assignee before another run uses that ticket.
+    # Let D06 restore the original assignee before another run uses the shared ticket.
     concurrency:
       group: robot-e2e-${{ (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') && 'shared-qa-tickets' || github.ref }}
       cancel-in-progress: false
 
     env:
+      # Supply the existing QA login to Robot and the QA project settings to Vite.
       QA_USERNAME: ${{ secrets.QA_USERNAME }}
       QA_PASSWORD: ${{ secrets.QA_PASSWORD }}
       QA_DISPLAY_NAME: ${{ vars.QA_DISPLAY_NAME }}
@@ -128,79 +182,112 @@ jobs:
           python-version: "3.12"
 
       - name: Install frontend dependencies
-        run: npm ci
+        run: npm ci # Install the locked dependencies Vite needs to serve the app.
 
       - name: Install Robot Framework dependencies
-        run: python -m pip install -r tests/e2e/requirements.txt
+        run: python -m pip install -r tests/e2e/requirements.txt # Install Robot and SeleniumLibrary.
 
       - name: Start frontend
         run: |
+          # Start Vite in the background and save its output and errors to a log.
+          # --strictPort makes Vite fail if port 5173 is already in use.
           npm run dev -- --host 127.0.0.1 --strictPort > /tmp/vite.log 2>&1 &
 
       - name: Wait for frontend
+        id: frontend
         run: |
+          # Poll the local app up to 30 times, pausing for two seconds after each failed request.
           for i in {1..30}; do
             if curl --fail --silent http://127.0.0.1:5173/ > /dev/null; then
               exit 0
             fi
             sleep 2
           done
+          # Show the startup log if the frontend never responds successfully.
           cat /tmp/vite.log
           exit 1
 
-      - name: Run QA browser tests
+      - name: D01 Admin login
+        # Load the QA browser settings, run D01, and save its reports in D01/.
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D01" tests/e2e/suites/D01_login.robot
+
+      - name: D04 View complaint details
+        # Run D04 even if D01 failed, provided the frontend is available.
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D04" tests/e2e/suites/D04_admin_view.robot
+
+      - name: D05 Case notes
+        # D05 through D07 run on the two branches that use the shared QA tickets.
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') }}
         env:
-          D05_CASE_ID: ${{ vars.D05_CASE_ID }}
+          D05_CASE_ID: ${{ vars.D05_CASE_ID }} # Select the ticket for the case-note tests.
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D05" tests/e2e/suites/D05_case_notes.robot
+
+      - name: D06 Assign complaint
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') }}
+        env:
+          # Select the complaint, the original assignee, and the assignee to switch to.
           D06_CASE_ID: ${{ vars.D06_CASE_ID }}
           D06_START_ASSIGNEE: ${{ vars.D06_START_ASSIGNEE }}
           D06_TARGET_ASSIGNEE: ${{ vars.D06_TARGET_ASSIGNEE }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D06" tests/e2e/suites/D06_assign_complaint.robot
+
+      - name: D07 Resolve and close complaint
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') }}
+        env:
+          D05_CASE_ID: ${{ vars.D05_CASE_ID }}
+          D06_CASE_ID: ${{ vars.D06_CASE_ID }}
           D07_IN_REVIEW_CASE_ID: ${{ vars.D07_IN_REVIEW_CASE_ID }}
           D07_CLOSED_CASE_ID: ${{ vars.D07_CLOSED_CASE_ID }}
           D07_UNASSIGNED_CASE_ID: ${{ vars.D07_UNASSIGNED_CASE_ID }}
           D07_LIFECYCLE_CASE_ID: ${{ vars.D07_LIFECYCLE_CASE_ID }}
         shell: bash
         run: |
-          case "$GITHUB_REF" in
-            refs/heads/test/d07-lifecycle)
-              # QA prepares two fresh Open tickets before triggering a full run.
-              for id in "$D07_UNASSIGNED_CASE_ID" "$D07_LIFECYCLE_CASE_ID"; do
-                if [[ ! "$id" =~ ^(TKT-[0-9]+-[0-9]{8}|[[:xdigit:]]{8})$ ]]; then
-                  echo "::error::Set both D07 Open ticket IDs to valid QA case codes."
-                  exit 1
-                fi
-                for reusable in "$D05_CASE_ID" "$D06_CASE_ID" "$D07_IN_REVIEW_CASE_ID" "$D07_CLOSED_CASE_ID"; do
-                  if [[ "$id" == "$reusable" ]]; then
-                    echo "::error::D07 Open tickets must be separate from reusable QA tickets."
-                    exit 1
-                  fi
-                done
-              done
-              if [[ "$D07_UNASSIGNED_CASE_ID" == "$D07_LIFECYCLE_CASE_ID" ]]; then
-                echo "::error::The two D07 Open ticket IDs must be distinct."
+          # Standard dev-web runs skip the two tests that need fresh Open tickets.
+          selection=(--exclude fresh-open-ticket)
+          if [[ "$GITHUB_REF" == refs/heads/test/d07-lifecycle ]]; then
+            # Check that both fresh ticket codes are valid and differ from reusable tickets.
+            for id in "$D07_UNASSIGNED_CASE_ID" "$D07_LIFECYCLE_CASE_ID"; do
+              if [[ ! "$id" =~ ^(TKT-[0-9]+-[0-9]{8}|[[:xdigit:]]{8})$ ]]; then
+                echo "::error::Set both D07 Open ticket IDs to valid QA case codes."
                 exit 1
               fi
-              selection=()
-              ;;
-            refs/heads/dev-web)
-              selection=(--exclude fresh-open-ticket)
-              ;;
-            *)
-              selection=(--include D01 --include D04)
-              ;;
-          esac
+              for reusable in "$D05_CASE_ID" "$D06_CASE_ID" "$D07_IN_REVIEW_CASE_ID" "$D07_CLOSED_CASE_ID"; do
+                if [[ "$id" == "$reusable" ]]; then
+                  echo "::error::D07 Open tickets must be separate from reusable QA tickets."
+                  exit 1
+                fi
+              done
+            done
+            if [[ "$D07_UNASSIGNED_CASE_ID" == "$D07_LIFECYCLE_CASE_ID" ]]; then
+              echo "::error::The two D07 Open ticket IDs must be distinct."
+              exit 1
+            fi
+            # Clear the exclusion to run all four D07 tests on this branch.
+            selection=()
+          fi
+          # Pass the selected filter to Robot and write D07's reports to D07/.
           python -m robot "${selection[@]}" \
             --variablefile tests/e2e/ci_variables.py \
-            --outputdir "$RUNNER_TEMP/robot-results" \
-            tests/e2e/suites
+            --outputdir "$RUNNER_TEMP/robot-results/D07" tests/e2e/suites/D07_resolve_close_complaint.robot
+
+      - name: Summarize live results by test case
+        if: ${{ !cancelled() }}
+        run: python scripts/summarize-robot.py "$RUNNER_TEMP/robot-results" # Read Robot XML and show each test's result.
 
       - name: Upload Robot test reports
-        if: always()
+        if: always() # Attach the XML and HTML reports even if a suite fails.
         uses: actions/upload-artifact@v4
         with:
           name: robot-e2e-results
-          path: |
-            ${{ runner.temp }}/robot-results/output.xml
-            ${{ runner.temp }}/robot-results/log.html
-            ${{ runner.temp }}/robot-results/report.html
+          path: ${{ runner.temp }}/robot-results/
           if-no-files-found: warn
           retention-days: 7
