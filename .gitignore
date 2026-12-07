@@ -31,3 +31,10 @@ dist-ssr
 
 # Miscellaneous
 dummy_credentials.js
+tests/e2e/results/
+
+# Local Ops experiments
+.venv/
+.artifacts/
+local-smoke.robot
+local-smoke.yml
