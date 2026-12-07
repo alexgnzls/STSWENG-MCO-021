@@ -144,6 +144,7 @@ function formatRowTicket (row) {
         .join(' ');
 
     const payments  = Array.isArray(row.booking?.payments) ? row.booking.payments : [];
+    /*
     const primaryPayment =
         payments.find((p) => String(p.payment_status).toLowerCase() === 'paid') ||
         payments[0] ||
@@ -154,7 +155,15 @@ function formatRowTicket (row) {
     ).toUpperCase();
 
     const refunds = Array.isArray(row.booking?.refunds) ? row.booking.refunds : [];
-    const activeRefund = refunds.find((r) => !r.deletion_date) || null;
+    const activeRefund = refunds.find((r) => !r.deletion_date && String(r.refund_status).toLowerCase() !== 'rejected') || null;
+    */
+    const primaryPayment = payments.find((p) => ['paid', 'partially_refunded']
+        .includes(String(p.payment_status).toLowerCase())) || payments[0] || null;
+    /*const paymentMethod = String(primaryPayment?.payment_method || 
+        row.booking?.payment_method || '').toUpperCase(); // unused? */
+    const refunds = Array.isArray(row.refunds) ? row.refunds : [];
+    const activeRefund = refunds.find((r) => !r.deletion_date && String(r.refund_status)
+        .toLowerCase() !== 'rejected') || null;
 
     const residentName = row.resident?.full_name || 'N/A';
     const reporterType = row.ticket_user_type === 'aide' ? 'Aide' : 'Resident';
