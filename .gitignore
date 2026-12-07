@@ -3,6 +3,7 @@
 
 # Environment
 .env
+*.local
 
 # Logs
 logs
