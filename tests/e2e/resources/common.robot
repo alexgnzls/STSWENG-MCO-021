@@ -4,7 +4,7 @@ Library    SeleniumLibrary
 *** Variables ***
 ${BASE_URL}        http://localhost:5173
 ${BROWSER}         Chrome
-${VALID_USER}      toby_bogan7@hotmail.com
+${VALID_USER}      toby_bogan
 ${VALID_DISPLAY_NAME}   Toby Bogan
 ${VALID_PASS}      tobyBOGAN.platform
 ${WRONG_PASS}      wrongpass999
