@@ -80,13 +80,13 @@ export default function PayrollDetails({
                     <tbody className='divide-y divide-ink/10'>
                         {loading ? (
                             <tr>
-                                <td colspan={7} className='px-4 py-6 text-center text-ink/50'>
+                                <td colSpan={7} className='px-4 py-6 text-center text-ink/50'>
                                     Loading disbursements...
                                 </td>
                             </tr>
                         ) : disbursements.length === 0 ? (
                             <tr>
-                                <td colspan={7} className='px-4 py-6 text-center text-ink/50'>
+                                <td colSpan={7} className='px-4 py-6 text-center text-ink/50'>
                                     No disbursements linked to this payroll.
                                 </td>
                             </tr>
