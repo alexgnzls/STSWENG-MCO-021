@@ -6,7 +6,9 @@ Test Teardown    Close All Browsers
 Test Tags        D05
 
 *** Variables ***
-${CASE_ID}      %{D05_CASE_ID=}
+${VALID_USER}   jwuckert
+${VALID_PASS}   TestPass123!
+${CASE_ID}      TKT-1017-20261207
 ${NOTE_BOX}     css:aside input[placeholder="Add a note or response"]
 ${ADD_NOTE}     xpath://aside//button[normalize-space()="Add note"]
 
@@ -39,10 +41,10 @@ TC-D05-02 Empty And Spaces-Only Notes Cannot Be Added
 
 *** Keywords ***
 Open Editable QA Case
-    Should Match Regexp    ${CASE_ID}    ^(TKT-[0-9]+-[0-9]{8}|CS-[0-9]+|[0-9a-fA-F]{8})$    msg=Set D05_CASE_ID to the full editable QA ticket ID shown in the Case column.
+    Should Match Regexp    ${CASE_ID}    ^(TKT-[0-9]+-[0-9]{8}|CS-[0-9]+|[0-9a-fA-F]{8})$    msg=Set CASE_ID to the full editable QA ticket ID shown in the Case column.
     Open Login Page
     Log In As Valid Admin
-    ${row}=    Set Variable    xpath://tbody/tr[td[1][normalize-space()="${CASE_ID}"]]
+    ${row}=    Set Variable    xpath://tbody/tr[td[1]/div[normalize-space()="${CASE_ID}"]]
     Wait Until Element Is Visible    ${row}    timeout=15s
     Page Should Contain Element    ${row}    limit=1
     Click Element    ${row}
