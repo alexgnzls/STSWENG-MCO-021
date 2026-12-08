@@ -1,445 +1,445 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.11.9 on win32)" generated="2026-11-22T22:15:32.990410" rpa="false" schemaversion="5">
+<robot generator="Robot 7.5.1 (Python 3.11.9 on win32)" generated="2026-12-08T01:04:28.335573" rpa="false" schemaversion="5">
 <suite id="s1" name="D05 case notes" source="C:\Users\King Mejia\OneDrive\Desktop\STSWENG\STSWENG-MCO-021\tests\e2e\suites\D05_case_notes.robot">
-<test id="s1-t1" name="TC-D05-01 Adding A Note Records It In Case History" line="14">
+<test id="s1-t1" name="TC-D05-01 Adding A Note Records It In Case History" line="16">
 <kw name="Open Editable QA Case" type="SETUP">
 <kw name="Should Match Regexp" owner="BuiltIn">
 <arg>${CASE_ID}</arg>
 <arg>^(TKT-[0-9]+-[0-9]{8}|CS-[0-9]+|[0-9a-fA-F]{8})$</arg>
-<arg>msg=Set D05_CASE_ID to the full editable QA ticket ID shown in the Case column.</arg>
+<arg>msg=Set CASE_ID to the full editable QA ticket ID shown in the Case column.</arg>
 <doc>Fails if the `string` does not match the regular expression `pattern`.</doc>
-<status status="PASS" start="2026-11-22T22:15:33.390439" elapsed="0.000997"/>
+<status status="PASS" start="2026-12-08T01:04:28.807600" elapsed="0.000000"/>
 </kw>
 <kw name="Open Login Page" owner="common">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:33.391436" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5173'.</msg>
+<msg time="2026-12-08T01:04:28.808600" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
 <arg>${BASE_URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-11-22T22:15:33.391436" elapsed="1.856944"/>
+<status status="PASS" start="2026-12-08T01:04:28.808600" elapsed="1.975691"/>
 </kw>
 <kw name="Set Window Size" owner="SeleniumLibrary">
 <arg>1280</arg>
 <arg>900</arg>
 <doc>Sets current windows size to given ``width`` and ``height``.</doc>
-<status status="PASS" start="2026-11-22T22:15:35.248380" elapsed="0.053001"/>
+<status status="PASS" start="2026-12-08T01:04:30.784291" elapsed="0.058527"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>css:button[type="submit"]</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:35.302382" elapsed="0.039522"/>
+<status status="PASS" start="2026-12-08T01:04:30.842818" elapsed="0.028535"/>
 </kw>
-<status status="PASS" start="2026-11-22T22:15:33.391436" elapsed="1.950468"/>
+<status status="PASS" start="2026-12-08T01:04:28.808600" elapsed="2.062753"/>
 </kw>
 <kw name="Log In As Valid Admin" owner="common">
 <kw name="Log In With" owner="common">
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:35.343902" level="INFO">Typing text 'jarvis_wuckert' into text field 'id:username'.</msg>
+<msg time="2026-12-08T01:04:30.872351" level="INFO">Typing text 'jwuckert' into text field 'id:username'.</msg>
 <arg>id:username</arg>
 <arg>${username}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:35.342901" elapsed="0.146530"/>
+<status status="PASS" start="2026-12-08T01:04:30.872351" elapsed="0.125523"/>
 </kw>
 <kw name="Input Password" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:35.490431" level="INFO">Typing password into text field 'id:password'.</msg>
-<msg time="2026-11-22T22:15:35.550961" level="INFO">Temporally setting log level to: NONE</msg>
+<msg time="2026-12-08T01:04:30.998875" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-08T01:04:31.022884" level="INFO">Temporally setting log level to: NONE</msg>
 <arg>id:password</arg>
 <arg>${password}</arg>
 <doc>Types the given password into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:35.489431" elapsed="0.218061"/>
+<status status="PASS" start="2026-12-08T01:04:30.998875" elapsed="0.112525"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:35.707492" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<msg time="2026-12-08T01:04:31.111400" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
 <arg>css:button[type="submit"]</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:35.707492" elapsed="0.061537"/>
+<status status="PASS" start="2026-12-08T01:04:31.111400" elapsed="0.099523"/>
 </kw>
 <arg>${VALID_USER}</arg>
 <arg>${VALID_PASS}</arg>
-<status status="PASS" start="2026-11-22T22:15:35.342901" elapsed="0.426128"/>
+<status status="PASS" start="2026-12-08T01:04:30.871353" elapsed="0.339570"/>
 </kw>
 <kw name="Wait Until Element Contains" owner="SeleniumLibrary">
 <arg>css:header h1</arg>
 <arg>Support cases</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` contains ``text``.</doc>
-<status status="PASS" start="2026-11-22T22:15:35.769029" elapsed="1.066398"/>
+<status status="PASS" start="2026-12-08T01:04:31.210923" elapsed="0.839969"/>
 </kw>
-<status status="PASS" start="2026-11-22T22:15:35.341904" elapsed="1.493523"/>
+<status status="PASS" start="2026-12-08T01:04:30.871353" elapsed="1.179539"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-22T22:15:36.836423" level="INFO">${row} = xpath://tbody/tr[td[1][normalize-space()="TKT-1006-20261122"]]</msg>
+<msg time="2026-12-08T01:04:32.051889" level="INFO">${row} = xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]</msg>
 <var>${row}</var>
-<arg>xpath://tbody/tr[td[1][normalize-space()="${CASE_ID}"]]</arg>
+<arg>xpath://tbody/tr[td[1]/div[normalize-space()="${CASE_ID}"]]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-11-22T22:15:36.836423" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-08T01:04:32.050892" elapsed="0.000997"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${row}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:36.837422" elapsed="0.219824"/>
+<status status="PASS" start="2026-12-08T01:04:32.052890" elapsed="1.067220"/>
 </kw>
 <kw name="Page Should Contain Element" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:37.061246" level="INFO">Current page contains 1 element(s).</msg>
+<msg time="2026-12-08T01:04:33.124108" level="INFO">Current page contains 1 element(s).</msg>
 <arg>${row}</arg>
 <arg>limit=1</arg>
 <doc>Verifies that element ``locator`` is found on the current page.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.057246" elapsed="0.004000"/>
+<status status="PASS" start="2026-12-08T01:04:33.120110" elapsed="0.003998"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:37.062246" level="INFO">Clicking element 'xpath://tbody/tr[td[1][normalize-space()="TKT-1006-20261122"]]'.</msg>
+<msg time="2026-12-08T01:04:33.125109" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]'.</msg>
 <arg>${row}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.062246" elapsed="0.073337"/>
+<status status="PASS" start="2026-12-08T01:04:33.125109" elapsed="0.087013"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${NOTE_BOX}</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.135583" elapsed="0.013993"/>
+<status status="PASS" start="2026-12-08T01:04:33.213122" elapsed="0.012000"/>
 </kw>
-<status status="PASS" start="2026-11-22T22:15:33.389436" elapsed="3.760140"/>
+<status status="PASS" start="2026-12-08T01:04:28.806600" elapsed="4.418522"/>
 </kw>
 <kw name="Generate Random String" owner="String">
-<msg time="2026-11-22T22:15:37.150576" level="INFO">${suffix} = hpg6fszkkhk9</msg>
+<msg time="2026-12-08T01:04:33.225122" level="INFO">${suffix} = 0gc1hvorqsyc</msg>
 <var>${suffix}</var>
 <arg>12</arg>
 <arg>[LOWER][NUMBERS]</arg>
 <doc>Generates a string with a desired `length` from the given `chars`.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.149576" elapsed="0.001000"/>
+<status status="PASS" start="2026-12-08T01:04:33.225122" elapsed="0.000000"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-22T22:15:37.150576" level="INFO">${note} = QA D05 follow-up hpg6fszkkhk9</msg>
+<msg time="2026-12-08T01:04:33.226123" level="INFO">${note} = QA D05 follow-up 0gc1hvorqsyc</msg>
 <var>${note}</var>
 <arg>QA D05 follow-up ${suffix}</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.150576" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-08T01:04:33.226123" elapsed="0.000000"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-22T22:15:37.151577" level="INFO">${entry} = //aside//li[p[normalize-space()="QA D05 follow-up hpg6fszkkhk9"]]</msg>
+<msg time="2026-12-08T01:04:33.226123" level="INFO">${entry} = //aside//li[p[normalize-space()="QA D05 follow-up 0gc1hvorqsyc"]]</msg>
 <var>${entry}</var>
 <arg>//aside//li[p[normalize-space()="${note}"]]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.150576" elapsed="0.001001"/>
+<status status="PASS" start="2026-12-08T01:04:33.226123" elapsed="0.000000"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:37.151577" level="INFO">Typing text 'QA D05 follow-up hpg6fszkkhk9' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
+<msg time="2026-12-08T01:04:33.227128" level="INFO">Typing text 'QA D05 follow-up 0gc1hvorqsyc' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>${note}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.151577" elapsed="0.141308"/>
+<status status="PASS" start="2026-12-08T01:04:33.227128" elapsed="0.231687"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:37.293881" level="INFO">Clicking button 'xpath://aside//button[normalize-space()="Add note"]'.</msg>
+<msg time="2026-12-08T01:04:33.459816" level="INFO">Clicking button 'xpath://aside//button[normalize-space()="Add note"]'.</msg>
 <arg>${ADD_NOTE}</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.292885" elapsed="0.052252"/>
+<status status="PASS" start="2026-12-08T01:04:33.459816" elapsed="0.156524"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>xpath:${entry}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.345137" elapsed="0.654641"/>
+<status status="PASS" start="2026-12-08T01:04:33.617343" elapsed="0.427233"/>
 </kw>
 <kw name="Textfield Value Should Be" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:38.016779" level="INFO">Content of text field 'css:aside input[placeholder="Add a note or response"]' is ''.</msg>
+<msg time="2026-12-08T01:04:34.061573" level="INFO">Content of text field 'css:aside input[placeholder="Add a note or response"]' is ''.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>${EMPTY}</arg>
 <doc>Verifies text field ``locator`` has exactly text ``expected``.</doc>
-<status status="PASS" start="2026-11-22T22:15:37.999778" elapsed="0.017001"/>
+<status status="PASS" start="2026-12-08T01:04:34.045574" elapsed="0.015999"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-11-22T22:15:38.017782" elapsed="2.179831"/>
+<status status="PASS" start="2026-12-08T01:04:34.062574" elapsed="2.155157"/>
 </kw>
 <kw name="Open Editable QA Case">
 <kw name="Should Match Regexp" owner="BuiltIn">
 <arg>${CASE_ID}</arg>
 <arg>^(TKT-[0-9]+-[0-9]{8}|CS-[0-9]+|[0-9a-fA-F]{8})$</arg>
-<arg>msg=Set D05_CASE_ID to the full editable QA ticket ID shown in the Case column.</arg>
+<arg>msg=Set CASE_ID to the full editable QA ticket ID shown in the Case column.</arg>
 <doc>Fails if the `string` does not match the regular expression `pattern`.</doc>
-<status status="PASS" start="2026-11-22T22:15:40.201609" elapsed="0.001999"/>
+<status status="PASS" start="2026-12-08T01:04:36.221730" elapsed="0.001999"/>
 </kw>
 <kw name="Open Login Page" owner="common">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:40.206605" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5173'.</msg>
+<msg time="2026-12-08T01:04:36.226724" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
 <arg>${BASE_URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-11-22T22:15:40.205608" elapsed="1.510236"/>
+<status status="PASS" start="2026-12-08T01:04:36.225725" elapsed="1.464076"/>
 </kw>
 <kw name="Set Window Size" owner="SeleniumLibrary">
 <arg>1280</arg>
 <arg>900</arg>
 <doc>Sets current windows size to given ``width`` and ``height``.</doc>
-<status status="PASS" start="2026-11-22T22:15:41.716844" elapsed="0.039535"/>
+<status status="PASS" start="2026-12-08T01:04:37.689801" elapsed="0.023998"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>css:button[type="submit"]</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:41.756379" elapsed="0.016999"/>
+<status status="PASS" start="2026-12-08T01:04:37.714799" elapsed="0.017000"/>
 </kw>
-<status status="PASS" start="2026-11-22T22:15:40.203608" elapsed="1.569770"/>
+<status status="PASS" start="2026-12-08T01:04:36.223729" elapsed="1.509076"/>
 </kw>
 <kw name="Log In As Valid Admin" owner="common">
 <kw name="Log In With" owner="common">
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:41.774379" level="INFO">Typing text 'jarvis_wuckert' into text field 'id:username'.</msg>
+<msg time="2026-12-08T01:04:37.733803" level="INFO">Typing text 'jwuckert' into text field 'id:username'.</msg>
 <arg>id:username</arg>
 <arg>${username}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:41.774379" elapsed="0.125534"/>
+<status status="PASS" start="2026-12-08T01:04:37.733803" elapsed="0.096520"/>
 </kw>
 <kw name="Input Password" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:41.900914" level="INFO">Typing password into text field 'id:password'.</msg>
-<msg time="2026-11-22T22:15:41.925911" level="INFO">Temporally setting log level to: NONE</msg>
+<msg time="2026-12-08T01:04:37.830323" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-08T01:04:37.867852" level="INFO">Temporally setting log level to: NONE</msg>
 <arg>id:password</arg>
 <arg>${password}</arg>
 <doc>Types the given password into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:41.900914" elapsed="0.122535"/>
+<status status="PASS" start="2026-12-08T01:04:37.830323" elapsed="0.101528"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:42.024455" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<msg time="2026-12-08T01:04:37.932853" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
 <arg>css:button[type="submit"]</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.024455" elapsed="0.068193"/>
+<status status="PASS" start="2026-12-08T01:04:37.931851" elapsed="0.062035"/>
 </kw>
 <arg>${VALID_USER}</arg>
 <arg>${VALID_PASS}</arg>
-<status status="PASS" start="2026-11-22T22:15:41.773378" elapsed="0.319270"/>
+<status status="PASS" start="2026-12-08T01:04:37.732805" elapsed="0.261081"/>
 </kw>
 <kw name="Wait Until Element Contains" owner="SeleniumLibrary">
 <arg>css:header h1</arg>
 <arg>Support cases</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` contains ``text``.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.092648" elapsed="0.473283"/>
+<status status="PASS" start="2026-12-08T01:04:37.994885" elapsed="0.430895"/>
 </kw>
-<status status="PASS" start="2026-11-22T22:15:41.773378" elapsed="0.792553"/>
+<status status="PASS" start="2026-12-08T01:04:37.732805" elapsed="0.692975"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-22T22:15:42.566932" level="INFO">${row} = xpath://tbody/tr[td[1][normalize-space()="TKT-1006-20261122"]]</msg>
+<msg time="2026-12-08T01:04:38.425780" level="INFO">${row} = xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]</msg>
 <var>${row}</var>
-<arg>xpath://tbody/tr[td[1][normalize-space()="${CASE_ID}"]]</arg>
+<arg>xpath://tbody/tr[td[1]/div[normalize-space()="${CASE_ID}"]]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.565931" elapsed="0.001001"/>
+<status status="PASS" start="2026-12-08T01:04:38.425780" elapsed="0.000000"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${row}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.566932" elapsed="0.217373"/>
+<status status="PASS" start="2026-12-08T01:04:38.425780" elapsed="0.642904"/>
 </kw>
 <kw name="Page Should Contain Element" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:42.789304" level="INFO">Current page contains 1 element(s).</msg>
+<msg time="2026-12-08T01:04:39.073684" level="INFO">Current page contains 1 element(s).</msg>
 <arg>${row}</arg>
 <arg>limit=1</arg>
 <doc>Verifies that element ``locator`` is found on the current page.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.784305" elapsed="0.004999"/>
+<status status="PASS" start="2026-12-08T01:04:39.069683" elapsed="0.004001"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:42.789304" level="INFO">Clicking element 'xpath://tbody/tr[td[1][normalize-space()="TKT-1006-20261122"]]'.</msg>
+<msg time="2026-12-08T01:04:39.073684" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]'.</msg>
 <arg>${row}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.789304" elapsed="0.072113"/>
+<status status="PASS" start="2026-12-08T01:04:39.073684" elapsed="0.078024"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${NOTE_BOX}</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.861417" elapsed="0.013002"/>
+<status status="PASS" start="2026-12-08T01:04:39.151708" elapsed="0.014503"/>
 </kw>
-<status status="PASS" start="2026-11-22T22:15:40.200614" elapsed="2.673805"/>
+<status status="PASS" start="2026-12-08T01:04:36.219728" elapsed="2.946483"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>xpath:${entry}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.874419" elapsed="0.009000"/>
+<status status="PASS" start="2026-12-08T01:04:39.167211" elapsed="0.010000"/>
 </kw>
 <kw name="Page Should Contain Element" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:42.888419" level="INFO">Current page contains 1 element(s).</msg>
+<msg time="2026-12-08T01:04:39.181211" level="INFO">Current page contains 1 element(s).</msg>
 <arg>xpath:${entry}</arg>
 <arg>limit=1</arg>
 <doc>Verifies that element ``locator`` is found on the current page.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.884421" elapsed="0.003998"/>
+<status status="PASS" start="2026-12-08T01:04:39.177211" elapsed="0.005000"/>
 </kw>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:42.901421" level="INFO">${metadata} = Jarvis Wuckert, Nov 22, 2026, 10:15 PM</msg>
+<msg time="2026-12-08T01:04:39.193209" level="INFO">${metadata} = Jarvis Wuckert, Dec 8, 2026, 01:04 AM</msg>
 <var>${metadata}</var>
 <arg>xpath:${entry}/p[2]</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.888419" elapsed="0.013002"/>
+<status status="PASS" start="2026-12-08T01:04:39.182211" elapsed="0.012000"/>
 </kw>
 <kw name="Should Start With" owner="BuiltIn">
 <arg>${metadata}</arg>
 <arg>${VALID_DISPLAY_NAME},</arg>
 <doc>Fails if the string `str1` does not start with the string `str2`.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.901421" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-08T01:04:39.194211" elapsed="0.000000"/>
 </kw>
 <kw name="Should Match Regexp" owner="BuiltIn">
 <arg>${metadata}</arg>
 <arg>,.*[0-9]</arg>
 <doc>Fails if the `string` does not match the regular expression `pattern`.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.901421" elapsed="0.000998"/>
+<status status="PASS" start="2026-12-08T01:04:39.195212" elapsed="0.000000"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-11-22T22:15:42.902419" elapsed="2.187192"/>
+<status status="PASS" start="2026-12-08T01:04:39.195212" elapsed="2.114917"/>
 </kw>
 <tag>D05</tag>
 <tag>positive</tag>
-<status status="PASS" start="2026-11-22T22:15:33.389436" elapsed="11.700175"/>
+<status status="PASS" start="2026-12-08T01:04:28.805599" elapsed="12.505487"/>
 </test>
-<test id="s1-t2" name="TC-D05-02 Empty And Spaces-Only Notes Cannot Be Added" line="31">
+<test id="s1-t2" name="TC-D05-02 Empty And Spaces-Only Notes Cannot Be Added" line="33">
 <kw name="Open Editable QA Case" type="SETUP">
 <kw name="Should Match Regexp" owner="BuiltIn">
 <arg>${CASE_ID}</arg>
 <arg>^(TKT-[0-9]+-[0-9]{8}|CS-[0-9]+|[0-9a-fA-F]{8})$</arg>
-<arg>msg=Set D05_CASE_ID to the full editable QA ticket ID shown in the Case column.</arg>
+<arg>msg=Set CASE_ID to the full editable QA ticket ID shown in the Case column.</arg>
 <doc>Fails if the `string` does not match the regular expression `pattern`.</doc>
-<status status="PASS" start="2026-11-22T22:15:45.091609" elapsed="0.001000"/>
+<status status="PASS" start="2026-12-08T01:04:41.317115" elapsed="0.000972"/>
 </kw>
 <kw name="Open Login Page" owner="common">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:45.092609" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5173'.</msg>
+<msg time="2026-12-08T01:04:41.320119" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
 <arg>${BASE_URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-11-22T22:15:45.092609" elapsed="1.441032"/>
+<status status="PASS" start="2026-12-08T01:04:41.319114" elapsed="1.404809"/>
 </kw>
 <kw name="Set Window Size" owner="SeleniumLibrary">
 <arg>1280</arg>
 <arg>900</arg>
 <doc>Sets current windows size to given ``width`` and ``height``.</doc>
-<status status="PASS" start="2026-11-22T22:15:46.534640" elapsed="0.036009"/>
+<status status="PASS" start="2026-12-08T01:04:42.723923" elapsed="0.027506"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>css:button[type="submit"]</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:46.570649" elapsed="0.018107"/>
+<status status="PASS" start="2026-12-08T01:04:42.751429" elapsed="0.016519"/>
 </kw>
-<status status="PASS" start="2026-11-22T22:15:45.092609" elapsed="1.497153"/>
+<status status="PASS" start="2026-12-08T01:04:41.318087" elapsed="1.449861"/>
 </kw>
 <kw name="Log In As Valid Admin" owner="common">
 <kw name="Log In With" owner="common">
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:46.590756" level="INFO">Typing text 'jarvis_wuckert' into text field 'id:username'.</msg>
+<msg time="2026-12-08T01:04:42.768952" level="INFO">Typing text 'jwuckert' into text field 'id:username'.</msg>
 <arg>id:username</arg>
 <arg>${username}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:46.590756" elapsed="0.128531"/>
+<status status="PASS" start="2026-12-08T01:04:42.768952" elapsed="0.093521"/>
 </kw>
 <kw name="Input Password" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:46.719287" level="INFO">Typing password into text field 'id:password'.</msg>
-<msg time="2026-11-22T22:15:46.748287" level="INFO">Temporally setting log level to: NONE</msg>
+<msg time="2026-12-08T01:04:42.862473" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-08T01:04:42.886995" level="INFO">Temporally setting log level to: NONE</msg>
 <arg>id:password</arg>
 <arg>${password}</arg>
 <doc>Types the given password into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:46.719287" elapsed="0.124546"/>
+<status status="PASS" start="2026-12-08T01:04:42.862473" elapsed="0.103033"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:46.844832" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<msg time="2026-12-08T01:04:42.966511" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
 <arg>css:button[type="submit"]</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:46.844832" elapsed="0.061224"/>
+<status status="PASS" start="2026-12-08T01:04:42.965506" elapsed="0.064526"/>
 </kw>
 <arg>${VALID_USER}</arg>
 <arg>${VALID_PASS}</arg>
-<status status="PASS" start="2026-11-22T22:15:46.589762" elapsed="0.316294"/>
+<status status="PASS" start="2026-12-08T01:04:42.768952" elapsed="0.261080"/>
 </kw>
 <kw name="Wait Until Element Contains" owner="SeleniumLibrary">
 <arg>css:header h1</arg>
 <arg>Support cases</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` contains ``text``.</doc>
-<status status="PASS" start="2026-11-22T22:15:46.906056" elapsed="0.675697"/>
+<status status="PASS" start="2026-12-08T01:04:43.030032" elapsed="0.425818"/>
 </kw>
-<status status="PASS" start="2026-11-22T22:15:46.589762" elapsed="0.991991"/>
+<status status="PASS" start="2026-12-08T01:04:42.768952" elapsed="0.686898"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-22T22:15:47.581753" level="INFO">${row} = xpath://tbody/tr[td[1][normalize-space()="TKT-1006-20261122"]]</msg>
+<msg time="2026-12-08T01:04:43.455850" level="INFO">${row} = xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]</msg>
 <var>${row}</var>
-<arg>xpath://tbody/tr[td[1][normalize-space()="${CASE_ID}"]]</arg>
+<arg>xpath://tbody/tr[td[1]/div[normalize-space()="${CASE_ID}"]]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.581753" elapsed="0.001000"/>
+<status status="PASS" start="2026-12-08T01:04:43.455850" elapsed="0.000000"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${row}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.582753" elapsed="0.012996"/>
+<status status="PASS" start="2026-12-08T01:04:43.456851" elapsed="0.217385"/>
 </kw>
 <kw name="Page Should Contain Element" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:47.600750" level="INFO">Current page contains 1 element(s).</msg>
+<msg time="2026-12-08T01:04:43.679237" level="INFO">Current page contains 1 element(s).</msg>
 <arg>${row}</arg>
 <arg>limit=1</arg>
 <doc>Verifies that element ``locator`` is found on the current page.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.595749" elapsed="0.005001"/>
+<status status="PASS" start="2026-12-08T01:04:43.674236" elapsed="0.005001"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:47.601750" level="INFO">Clicking element 'xpath://tbody/tr[td[1][normalize-space()="TKT-1006-20261122"]]'.</msg>
+<msg time="2026-12-08T01:04:43.679237" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]'.</msg>
 <arg>${row}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.600750" elapsed="0.069013"/>
+<status status="PASS" start="2026-12-08T01:04:43.679237" elapsed="0.075515"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${NOTE_BOX}</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.670765" elapsed="0.013515"/>
+<status status="PASS" start="2026-12-08T01:04:43.755749" elapsed="0.013002"/>
 </kw>
-<status status="PASS" start="2026-11-22T22:15:45.091609" elapsed="2.592671"/>
+<status status="PASS" start="2026-12-08T01:04:41.316090" elapsed="2.453660"/>
 </kw>
 <kw name="Textfield Value Should Be" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:47.703279" level="INFO">Content of text field 'css:aside input[placeholder="Add a note or response"]' is ''.</msg>
+<msg time="2026-12-08T01:04:43.784759" level="INFO">Content of text field 'css:aside input[placeholder="Add a note or response"]' is ''.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>${EMPTY}</arg>
 <doc>Verifies text field ``locator`` has exactly text ``expected``.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.684280" elapsed="0.018999"/>
+<status status="PASS" start="2026-12-08T01:04:43.769750" elapsed="0.015009"/>
 </kw>
 <kw name="Element Should Be Disabled" owner="SeleniumLibrary">
 <arg>${ADD_NOTE}</arg>
 <doc>Verifies that element identified by ``locator`` is disabled.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.703279" elapsed="0.011004"/>
+<status status="PASS" start="2026-12-08T01:04:43.784759" elapsed="0.011323"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:47.715280" level="INFO">Typing text '   ' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
+<msg time="2026-12-08T01:04:43.797080" level="INFO">Typing text '   ' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>${SPACE}${SPACE}${SPACE}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.714283" elapsed="0.061527"/>
+<status status="PASS" start="2026-12-08T01:04:43.796082" elapsed="0.053191"/>
 </kw>
 <kw name="Element Should Be Disabled" owner="SeleniumLibrary">
 <arg>${ADD_NOTE}</arg>
 <doc>Verifies that element identified by ``locator`` is disabled.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.775810" elapsed="0.008999"/>
+<status status="PASS" start="2026-12-08T01:04:43.850275" elapsed="0.007998"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-11-22T22:15:47.786810" level="INFO">Typing text 'QA validation' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
+<msg time="2026-12-08T01:04:43.858273" level="INFO">Typing text 'QA validation' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>QA validation</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.785816" elapsed="0.099520"/>
+<status status="PASS" start="2026-12-08T01:04:43.858273" elapsed="0.106517"/>
 </kw>
 <kw name="Element Should Be Enabled" owner="SeleniumLibrary">
 <arg>${ADD_NOTE}</arg>
 <doc>Verifies that element identified by ``locator`` is enabled.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.885336" elapsed="0.020242"/>
+<status status="PASS" start="2026-12-08T01:04:43.964790" elapsed="0.015002"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-11-22T22:15:47.906576" elapsed="2.186530"/>
+<status status="PASS" start="2026-12-08T01:04:43.979792" elapsed="2.125424"/>
 </kw>
 <tag>D05</tag>
 <tag>negative</tag>
-<status status="PASS" start="2026-11-22T22:15:45.090612" elapsed="5.002494"/>
+<status status="PASS" start="2026-12-08T01:04:41.313138" elapsed="4.792078"/>
 </test>
-<status status="PASS" start="2026-11-22T22:15:32.992411" elapsed="17.103710"/>
+<status status="PASS" start="2026-12-08T01:04:28.337575" elapsed="17.770625"/>
 </suite>
 <statistics>
 <total>
