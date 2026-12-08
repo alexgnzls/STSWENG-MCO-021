@@ -1,0 +1,916 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.2 on darwin)" generated="2026-12-08T19:17:03.012105" rpa="false" schemaversion="5">
+<suite id="s1" name="D13 D15 payroll server rules" source="/Users/jphonrado/Documents/School/Term 1 A.Y. 26-27/STSWENG/STSWENG-MCO-021/tests/e2e/suites/D13_D15_payroll_server_rules.robot">
+<kw name="Sign In To QA Server" owner="PayrollServer" type="SETUP">
+<msg time="2026-12-08T19:17:03.687851" level="INFO">Signed in to the QA server as cvillanueva.</msg>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<doc>Signs in as the given admin, the same way the login page does.</doc>
+<status status="PASS" start="2026-12-08T19:17:03.166949" elapsed="0.521234"/>
+</kw>
+<test id="s1-t1" name="TC-D15-S01 No Booking Is Paid Twice" line="24">
+<kw name="Bookings Paid More Than Once" owner="PayrollServer">
+<msg time="2026-12-08T19:17:04.012010" level="INFO">Checked 5 paid bookings.</msg>
+<msg time="2026-12-08T19:17:04.012395" level="INFO">${problems} = []</msg>
+<var>${problems}</var>
+<doc>Bookings with more than one processed payout, in any payroll (D15).</doc>
+<status status="PASS" start="2026-12-08T19:17:03.689349" elapsed="0.323087"/>
+</kw>
+<kw name="No Problems Should Be Found">
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-12-08T19:17:04.014367" level="INFO">Length is 0.</msg>
+<msg time="2026-12-08T19:17:04.014437" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${problems}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-12-08T19:17:04.013649" elapsed="0.000807"/>
+</kw>
+<if>
+<branch type="IF" condition="${count} &gt; 0">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${listing}</var>
+<arg>"\\n".join($problems)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:04.014829" elapsed="0.000023"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${title} (${count}):\n${listing}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:04.014947" elapsed="0.000020"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:04.014571" elapsed="0.000425"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:04.014535" elapsed="0.000511"/>
+</if>
+<arg>${problems}</arg>
+<arg>Bookings paid more than once</arg>
+<status status="PASS" start="2026-12-08T19:17:04.013125" elapsed="0.001985"/>
+</kw>
+<tag>D15</tag>
+<tag>readonly</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:03.688543" elapsed="0.326718"/>
+</test>
+<test id="s1-t2" name="TC-D15-S02 No Booking Is Listed In Two Payrolls" line="29">
+<kw name="Bookings Listed More Than Once" owner="PayrollServer">
+<msg time="2026-12-08T19:17:04.349549" level="INFO">Checked 8 bookings across 3 live payrolls.</msg>
+<msg time="2026-12-08T19:17:04.349633" level="INFO">${problems} = []</msg>
+<var>${problems}</var>
+<doc>Bookings that appear more than once across live payrolls, paid or not (D15).</doc>
+<status status="PASS" start="2026-12-08T19:17:04.015900" elapsed="0.333747"/>
+</kw>
+<kw name="No Problems Should Be Found">
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-12-08T19:17:04.351767" level="INFO">Length is 0.</msg>
+<msg time="2026-12-08T19:17:04.351808" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${problems}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-12-08T19:17:04.349979" elapsed="0.001839"/>
+</kw>
+<if>
+<branch type="IF" condition="${count} &gt; 0">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${listing}</var>
+<arg>"\\n".join($problems)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:04.351986" elapsed="0.000013"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${title} (${count}):\n${listing}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:04.352046" elapsed="0.000009"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:04.351871" elapsed="0.000198"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:04.351857" elapsed="0.000230"/>
+</if>
+<arg>${problems}</arg>
+<arg>Bookings listed more than once across live payrolls</arg>
+<status status="PASS" start="2026-12-08T19:17:04.349815" elapsed="0.002295"/>
+</kw>
+<doc>The database creates one payout row per booking, so a second row means a second payment.</doc>
+<tag>D15</tag>
+<tag>readonly</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:04.015506" elapsed="0.336671"/>
+</test>
+<test id="s1-t3" name="TC-D13-S01 Open Payrolls Only Hold Completed Bookings" line="35">
+<kw name="Unfinished Bookings In Open Payrolls" owner="PayrollServer">
+<msg time="2026-12-08T19:17:04.645250" level="INFO">Checked 3 bookings in 2 Draft or Reviewed payrolls.</msg>
+<msg time="2026-12-08T19:17:04.645656" level="INFO">${problems} = []</msg>
+<var>${problems}</var>
+<arg>${COMPLETED_STATUS}</arg>
+<doc>Bookings in Draft or Reviewed payrolls whose status is not completed (D13).</doc>
+<status status="PASS" start="2026-12-08T19:17:04.352399" elapsed="0.293297"/>
+</kw>
+<kw name="No Problems Should Be Found">
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-12-08T19:17:04.647365" level="INFO">Length is 0.</msg>
+<msg time="2026-12-08T19:17:04.647465" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${problems}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-12-08T19:17:04.646862" elapsed="0.000629"/>
+</kw>
+<if>
+<branch type="IF" condition="${count} &gt; 0">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${listing}</var>
+<arg>"\\n".join($problems)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:04.647911" elapsed="0.000028"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${title} (${count}):\n${listing}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:04.648057" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:04.647616" elapsed="0.000496"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:04.647579" elapsed="0.000582"/>
+</if>
+<arg>${problems}</arg>
+<arg>Bookings that are not ${COMPLETED_STATUS} but are queued for payment</arg>
+<status status="PASS" start="2026-12-08T19:17:04.646295" elapsed="0.001923"/>
+</kw>
+<tag>D13</tag>
+<tag>readonly</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:04.352274" elapsed="0.296104"/>
+</test>
+<test id="s1-t4" name="TC-D13-S02 Open Payrolls Hold No Disputed Bookings" line="40">
+<kw name="Disputed Bookings In Open Payrolls" owner="PayrollServer">
+<msg time="2026-12-08T19:17:05.281923" level="INFO">Checked 3 unpaid bookings against 11 held bookings.</msg>
+<msg time="2026-12-08T19:17:05.282299" level="INFO">${problems} = []</msg>
+<var>${problems}</var>
+<doc>Unpaid bookings in Draft or Reviewed payrolls that are still held by a ticket or refund (D13).</doc>
+<status status="PASS" start="2026-12-08T19:17:04.649143" elapsed="0.633216"/>
+</kw>
+<kw name="No Problems Should Be Found">
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-12-08T19:17:05.284353" level="INFO">Length is 0.</msg>
+<msg time="2026-12-08T19:17:05.284445" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${problems}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-12-08T19:17:05.283745" elapsed="0.000728"/>
+</kw>
+<if>
+<branch type="IF" condition="${count} &gt; 0">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${listing}</var>
+<arg>"\\n".join($problems)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:05.284984" elapsed="0.000042"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${title} (${count}):\n${listing}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:05.285170" elapsed="0.000028"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:05.284612" elapsed="0.000677"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:05.284573" elapsed="0.000774"/>
+</if>
+<arg>${problems}</arg>
+<arg>Disputed bookings still queued for payment</arg>
+<status status="PASS" start="2026-12-08T19:17:05.283046" elapsed="0.002374"/>
+</kw>
+<doc>A dispute, an unimplemented ticket action or a pending/approved refund must pull the
+booking out of any Draft or Reviewed payroll until it is settled.</doc>
+<tag>D13</tag>
+<tag>readonly</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:04.648641" elapsed="0.636989"/>
+</test>
+<test id="s1-t5" name="TC-D13-S03 No Payable Booking Is Stranded" line="47">
+<kw name="Stranded Payable Bookings" owner="PayrollServer">
+<msg time="2026-12-08T19:17:05.595275" level="INFO">adm_get_payroll_exclusions({'param_payroll_id': '688d0d62-e4da-4752-91fd-6ce90383291b', 'param_timezone': 'Asia/Manila'}) -&gt; HTTP 200 OK</msg>
+<msg time="2026-12-08T19:17:05.784139" level="INFO">adm_get_payroll_exclusions({'param_payroll_id': '18ca6b1c-3c05-4828-82c1-7b5258600863', 'param_timezone': 'Asia/Manila'}) -&gt; HTTP 200 OK</msg>
+<msg time="2026-12-08T19:17:05.918262" level="INFO">adm_get_payroll_exclusions({'param_payroll_id': '1a768b6a-5b6c-4d6b-8fea-1cad5df145e3', 'param_timezone': 'Asia/Manila'}) -&gt; HTTP 200 OK</msg>
+<msg time="2026-12-08T19:17:05.918458" level="INFO">Checked the excluded bookings of 3 live payrolls.</msg>
+<msg time="2026-12-08T19:17:05.918717" level="INFO">${problems} = []</msg>
+<var>${problems}</var>
+<doc>Payable bookings that sit in a payroll's period but in no payroll (D13).</doc>
+<status status="PASS" start="2026-12-08T19:17:05.286549" elapsed="0.632220"/>
+</kw>
+<kw name="No Problems Should Be Found">
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-12-08T19:17:05.920299" level="INFO">Length is 0.</msg>
+<msg time="2026-12-08T19:17:05.920384" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${problems}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-12-08T19:17:05.919855" elapsed="0.000562"/>
+</kw>
+<if>
+<branch type="IF" condition="${count} &gt; 0">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${listing}</var>
+<arg>"\\n".join($problems)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:05.920842" elapsed="0.000032"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${title} (${count}):\n${listing}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:05.921017" elapsed="0.000024"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:05.920548" elapsed="0.000533"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:05.920510" elapsed="0.000631"/>
+</if>
+<arg>${problems}</arg>
+<arg>Payable bookings that no payroll can pick up</arg>
+<status status="PASS" start="2026-12-08T19:17:05.919378" elapsed="0.001824"/>
+</kw>
+<doc>A cleared booking only rejoins a Draft payroll that covers its date. If that period's
+payroll is already Reviewed or Processed, the booking shows as
+"Unassigned (eligible for draft)" and nothing will ever pay it.</doc>
+<tag>D13</tag>
+<tag>readonly</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:05.285969" elapsed="0.635377"/>
+</test>
+<test id="s1-t6" name="TC-D13-S04 Deleted Payrolls Hold No Bookings" line="55">
+<kw name="Bookings In Deleted Payrolls" owner="PayrollServer">
+<msg time="2026-12-08T19:17:06.187283" level="INFO">${problems} = []</msg>
+<var>${problems}</var>
+<doc>Bookings still tied to a deleted payroll, which would keep them out of every future run (D13).</doc>
+<status status="PASS" start="2026-12-08T19:17:05.921934" elapsed="0.265471"/>
+</kw>
+<kw name="No Problems Should Be Found">
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-12-08T19:17:06.189416" level="INFO">Length is 0.</msg>
+<msg time="2026-12-08T19:17:06.189551" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${problems}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-12-08T19:17:06.188798" elapsed="0.000796"/>
+</kw>
+<if>
+<branch type="IF" condition="${count} &gt; 0">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${listing}</var>
+<arg>"\\n".join($problems)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:06.190206" elapsed="0.000052"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${title} (${count}):\n${listing}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:06.190471" elapsed="0.000039"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:06.189776" elapsed="0.000808"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:06.189726" elapsed="0.000940"/>
+</if>
+<arg>${problems}</arg>
+<arg>Bookings stuck in deleted payrolls</arg>
+<status status="PASS" start="2026-12-08T19:17:06.188113" elapsed="0.002649"/>
+</kw>
+<doc>Deleting a payroll must hand its bookings back so a new payroll can include them.</doc>
+<tag>D13</tag>
+<tag>readonly</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:05.921566" elapsed="0.269435"/>
+</test>
+<test id="s1-t7" name="TC-D14-S01 Payout States Match The Payroll Status" line="61">
+<kw name="Payouts That Do Not Match Payroll Status" owner="PayrollServer">
+<msg time="2026-12-08T19:17:06.478339" level="INFO">${problems} = []</msg>
+<var>${problems}</var>
+<doc>Processed payouts in Draft payrolls, or pending payouts in Processed payrolls (D14, D15).</doc>
+<status status="PASS" start="2026-12-08T19:17:06.191512" elapsed="0.286928"/>
+</kw>
+<kw name="No Problems Should Be Found">
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-12-08T19:17:06.480367" level="INFO">Length is 0.</msg>
+<msg time="2026-12-08T19:17:06.480613" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${problems}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-12-08T19:17:06.479739" elapsed="0.000945"/>
+</kw>
+<if>
+<branch type="IF" condition="${count} &gt; 0">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${listing}</var>
+<arg>"\\n".join($problems)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:06.481211" elapsed="0.000035"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${title} (${count}):\n${listing}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:06.481383" elapsed="0.000025"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:06.480878" elapsed="0.000568"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:06.480838" elapsed="0.000662"/>
+</if>
+<arg>${problems}</arg>
+<arg>Payouts whose state does not fit their payroll</arg>
+<status status="PASS" start="2026-12-08T19:17:06.479094" elapsed="0.002473"/>
+</kw>
+<tag>D14</tag>
+<tag>D15</tag>
+<tag>readonly</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:06.191222" elapsed="0.290536"/>
+</test>
+<test id="s1-t8" name="TC-D14-S02 Each Payroll's Stored Total Matches Its Bookings" line="66">
+<kw name="Payroll Totals That Do Not Match Their Bookings" owner="PayrollServer">
+<msg time="2026-12-08T19:17:06.830858" level="INFO">Checked the totals of 3 live payrolls.</msg>
+<msg time="2026-12-08T19:17:06.831208" level="INFO">${problems} = []</msg>
+<var>${problems}</var>
+<doc>Payrolls whose stored total (shown as Net payout) differs from the sum of their bookings (D14).</doc>
+<status status="PASS" start="2026-12-08T19:17:06.482667" elapsed="0.348596"/>
+</kw>
+<kw name="No Problems Should Be Found">
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-12-08T19:17:06.833213" level="INFO">Length is 0.</msg>
+<msg time="2026-12-08T19:17:06.833282" level="INFO">${count} = 0</msg>
+<var>${count}</var>
+<arg>${problems}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-12-08T19:17:06.832636" elapsed="0.000667"/>
+</kw>
+<if>
+<branch type="IF" condition="${count} &gt; 0">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${listing}</var>
+<arg>"\\n".join($problems)</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:06.833694" elapsed="0.000026"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>${title} (${count}):\n${listing}</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:06.833825" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:06.833450" elapsed="0.000424"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:06.833417" elapsed="0.000502"/>
+</if>
+<arg>${problems}</arg>
+<arg>Payrolls whose stored total differs from their bookings</arg>
+<status status="PASS" start="2026-12-08T19:17:06.831944" elapsed="0.002026"/>
+</kw>
+<doc>The Net payout card shows the payroll's stored total, while the other cards are
+added up from its bookings. If they differ, the review screen will not add up.</doc>
+<tag>D14</tag>
+<tag>readonly</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:06.482042" elapsed="0.352079"/>
+</test>
+<test id="s1-t9" name="TC-D14-S03 An Empty Draft Cannot Be Marked Reviewed" line="73">
+<kw name="Test Draft Id">
+<if>
+<branch type="IF" condition="not $DRAFT_ID">
+<kw name="Create Payroll On Server" owner="PayrollServer">
+<msg time="2026-12-08T19:17:07.059859" level="INFO">adm_create_payroll({'param_start_date': '2031-02-01', 'param_end_date': '2031-02-15', 'param_auto_assign': False, 'param_tz': 'Asia/Manila'}) -&gt; HTTP 200 OK</msg>
+<msg time="2026-12-08T19:17:07.060260" level="INFO">${created} = {'ok': True, 'status': 200, 'data': {'payroll_id': '4009d11a-9180-43e8-be07-696a3b672d98', 'payroll_status': 'draft', 'start_date': '2031-02-01', 'end_date': '2031-02-15', 'aides_paid_count': 0, 'tota...</msg>
+<var>${created}</var>
+<arg>${EMPTY_START}</arg>
+<arg>${EMPTY_END}</arg>
+<arg>${FALSE}</arg>
+<doc>Creates a payroll and returns the call result with 'payroll_id' added when it worked.</doc>
+<status status="PASS" start="2026-12-08T19:17:06.835141" elapsed="0.225184"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${created}[ok] and $created['payroll_id']</arg>
+<arg>msg=Could not create an empty draft for ${EMPTY_START} to ${EMPTY_END} (${created}[message]). Set SERVER_EMPTY_START_DATE and SERVER_EMPTY_END_DATE to unused dates.</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.060740" elapsed="0.001216"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-12-08T19:17:07.062609" level="INFO">${DRAFT_ID} = 4009d11a-9180-43e8-be07-696a3b672d98</msg>
+<arg>${DRAFT_ID}</arg>
+<arg>${created}[payroll_id]</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.062202" elapsed="0.000456"/>
+</kw>
+<status status="PASS" start="2026-12-08T19:17:06.834927" elapsed="0.227785"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:06.834913" elapsed="0.227873"/>
+</if>
+<return>
+<value>${DRAFT_ID}</value>
+<status status="PASS" start="2026-12-08T19:17:07.062854" elapsed="0.000100"/>
+</return>
+<msg time="2026-12-08T19:17:07.063106" level="INFO">${draft} = 4009d11a-9180-43e8-be07-696a3b672d98</msg>
+<var>${draft}</var>
+<doc>An empty Draft payroll over unused dates, created once and deleted when the suite ends.</doc>
+<status status="PASS" start="2026-12-08T19:17:06.834775" elapsed="0.228362"/>
+</kw>
+<kw name="Call Payroll Function" owner="PayrollServer">
+<msg time="2026-12-08T19:17:07.207658" level="INFO">adm_review_payroll({'param_payroll_id': '4009d11a-9180-43e8-be07-696a3b672d98', 'param_action': 'review'}) -&gt; HTTP 400 refused (23514: adm_review_payroll: payroll contains no disbursements)</msg>
+<msg time="2026-12-08T19:17:07.208048" level="INFO">${result} = {'ok': False, 'status': 400, 'data': None, 'code': '23514', 'message': 'adm_review_payroll: payroll contains no disbursements'}</msg>
+<var>${result}</var>
+<arg>adm_review_payroll</arg>
+<arg>param_payroll_id=${draft}</arg>
+<arg>param_action=review</arg>
+<doc>Calls a database function and returns ok/status/data/code/message without failing.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.063366" elapsed="0.144739"/>
+</kw>
+<kw name="Result Should Be Refused" owner="PayrollServer">
+<msg time="2026-12-08T19:17:07.208860" level="INFO">Refused as expected (marking an empty draft as reviewed): 23514 adm_review_payroll: payroll contains no disbursements</msg>
+<arg>${result}</arg>
+<arg>marking an empty draft as reviewed</arg>
+<doc>Fails if the server allowed the action, or only blocked it with a permission error.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.208583" elapsed="0.000353"/>
+</kw>
+<kw name="Draft Should Still Be Draft">
+<kw name="Get Payroll By Id" owner="PayrollServer">
+<msg time="2026-12-08T19:17:07.354133" level="INFO">${payroll} = {'payroll_id': '4009d11a-9180-43e8-be07-696a3b672d98', 'payroll_code': 'PR-1012-20261208', 'payroll_status': 'draft', 'start_date': '2031-02-01', 'end_date': '2031-02-15', 'total_payment': 0.0, 'delet...</msg>
+<var>${payroll}</var>
+<arg>${payroll_id}</arg>
+<status status="PASS" start="2026-12-08T19:17:07.209781" elapsed="0.144422"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${payroll}[payroll_status]</arg>
+<arg>draft</arg>
+<arg>ignore_case=True</arg>
+<arg>msg=The refused call still changed the draft's status to ${payroll}[payroll_status].</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.354457" elapsed="0.000554"/>
+</kw>
+<arg>${draft}</arg>
+<status status="PASS" start="2026-12-08T19:17:07.209305" elapsed="0.145772"/>
+</kw>
+<tag>D14</tag>
+<tag>negative</tag>
+<tag>reversible</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:06.834357" elapsed="0.520875"/>
+</test>
+<test id="s1-t10" name="TC-D14-S04 A Draft Payroll Cannot Be Processed" line="80">
+<kw name="Test Draft Id">
+<if>
+<branch type="IF" condition="not $DRAFT_ID">
+<kw name="Create Payroll On Server" owner="PayrollServer">
+<var>${created}</var>
+<arg>${EMPTY_START}</arg>
+<arg>${EMPTY_END}</arg>
+<arg>${FALSE}</arg>
+<doc>Creates a payroll and returns the call result with 'payroll_id' added when it worked.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:07.356222" elapsed="0.000022"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${created}[ok] and $created['payroll_id']</arg>
+<arg>msg=Could not create an empty draft for ${EMPTY_START} to ${EMPTY_END} (${created}[message]). Set SERVER_EMPTY_START_DATE and SERVER_EMPTY_END_DATE to unused dates.</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:07.356345" elapsed="0.000016"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${DRAFT_ID}</arg>
+<arg>${created}[payroll_id]</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:07.356475" elapsed="0.000015"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:07.356021" elapsed="0.000497"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:07.355996" elapsed="0.000555"/>
+</if>
+<return>
+<value>${DRAFT_ID}</value>
+<status status="PASS" start="2026-12-08T19:17:07.356584" elapsed="0.000053"/>
+</return>
+<msg time="2026-12-08T19:17:07.356745" level="INFO">${draft} = 4009d11a-9180-43e8-be07-696a3b672d98</msg>
+<var>${draft}</var>
+<doc>An empty Draft payroll over unused dates, created once and deleted when the suite ends.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.355835" elapsed="0.000930"/>
+</kw>
+<kw name="Call Payroll Function" owner="PayrollServer">
+<msg time="2026-12-08T19:17:07.499732" level="INFO">adm_process_payroll({'param_payroll_id': '4009d11a-9180-43e8-be07-696a3b672d98', 'param_reference_number': 'QA-SERVER-DRAFT'}) -&gt; HTTP 400 refused (23514: adm_process_payroll: cannot mark pending payroll as processed)</msg>
+<msg time="2026-12-08T19:17:07.500159" level="INFO">${result} = {'ok': False, 'status': 400, 'data': None, 'code': '23514', 'message': 'adm_process_payroll: cannot mark pending payroll as processed'}</msg>
+<var>${result}</var>
+<arg>adm_process_payroll</arg>
+<arg>param_payroll_id=${draft}</arg>
+<arg>param_reference_number=QA-SERVER-DRAFT</arg>
+<doc>Calls a database function and returns ok/status/data/code/message without failing.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.356869" elapsed="0.143348"/>
+</kw>
+<kw name="Result Should Be Refused" owner="PayrollServer">
+<msg time="2026-12-08T19:17:07.500833" level="INFO">Refused as expected (processing a payroll that is still Draft): 23514 adm_process_payroll: cannot mark pending payroll as processed</msg>
+<arg>${result}</arg>
+<arg>processing a payroll that is still Draft</arg>
+<doc>Fails if the server allowed the action, or only blocked it with a permission error.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.500637" elapsed="0.000246"/>
+</kw>
+<kw name="Refusal Should Be About The Draft Status">
+<kw name="Should Not Match Regexp" owner="BuiltIn">
+<arg>${result}[message]</arg>
+<arg>(?i)no (pending )?disbursements</arg>
+<arg>msg=The server refused only because the draft is empty ("${result}[message]"), so the review-first rule was not tested.</arg>
+<doc>Fails if the `string` matches the regular expression `pattern`.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.501446" elapsed="0.000680"/>
+</kw>
+<arg>${result}</arg>
+<doc>An empty draft is also refused for having no payouts; that would not prove the Draft rule.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.501119" elapsed="0.001092"/>
+</kw>
+<kw name="Draft Should Still Be Draft">
+<kw name="Get Payroll By Id" owner="PayrollServer">
+<msg time="2026-12-08T19:17:07.636291" level="INFO">${payroll} = {'payroll_id': '4009d11a-9180-43e8-be07-696a3b672d98', 'payroll_code': 'PR-1012-20261208', 'payroll_status': 'draft', 'start_date': '2031-02-01', 'end_date': '2031-02-15', 'total_payment': 0.0, 'delet...</msg>
+<var>${payroll}</var>
+<arg>${payroll_id}</arg>
+<status status="PASS" start="2026-12-08T19:17:07.502569" elapsed="0.133830"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${payroll}[payroll_status]</arg>
+<arg>draft</arg>
+<arg>ignore_case=True</arg>
+<arg>msg=The refused call still changed the draft's status to ${payroll}[payroll_status].</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.636773" elapsed="0.000944"/>
+</kw>
+<arg>${draft}</arg>
+<status status="PASS" start="2026-12-08T19:17:07.502388" elapsed="0.135482"/>
+</kw>
+<tag>D14</tag>
+<tag>negative</tag>
+<tag>reversible</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:07.355426" elapsed="0.282675"/>
+</test>
+<test id="s1-t11" name="TC-D15-S03 A Manong Cannot Be Paid Before Review" line="89">
+<kw name="Test Draft Id">
+<if>
+<branch type="IF" condition="not $DRAFT_ID">
+<kw name="Create Payroll On Server" owner="PayrollServer">
+<var>${created}</var>
+<arg>${EMPTY_START}</arg>
+<arg>${EMPTY_END}</arg>
+<arg>${FALSE}</arg>
+<doc>Creates a payroll and returns the call result with 'payroll_id' added when it worked.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:07.639500" elapsed="0.000033"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${created}[ok] and $created['payroll_id']</arg>
+<arg>msg=Could not create an empty draft for ${EMPTY_START} to ${EMPTY_END} (${created}[message]). Set SERVER_EMPTY_START_DATE and SERVER_EMPTY_END_DATE to unused dates.</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:07.639686" elapsed="0.000024"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<arg>${DRAFT_ID}</arg>
+<arg>${created}[payroll_id]</arg>
+<doc>Makes the variable available everywhere within the scope of the current suite.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:07.639894" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:07.639217" elapsed="0.000731"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:07.639181" elapsed="0.000807"/>
+</if>
+<return>
+<value>${DRAFT_ID}</value>
+<status status="PASS" start="2026-12-08T19:17:07.640022" elapsed="0.000054"/>
+</return>
+<msg time="2026-12-08T19:17:07.640179" level="INFO">${draft} = 4009d11a-9180-43e8-be07-696a3b672d98</msg>
+<var>${draft}</var>
+<doc>An empty Draft payroll over unused dates, created once and deleted when the suite ends.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.638968" elapsed="0.001232"/>
+</kw>
+<kw name="Call Payroll Function" owner="PayrollServer">
+<msg time="2026-12-08T19:17:07.788698" level="INFO">adm_process_aide_payout({'param_payroll_id': '4009d11a-9180-43e8-be07-696a3b672d98', 'param_aide_id': '00000000-0000-0000-0000-000000000000', 'param_reference_number': 'QA-SERVER-DRAFT'}) -&gt; HTTP 400 refused (23514: adm_process_aide_payout: cannot mark pending payroll as processed)</msg>
+<msg time="2026-12-08T19:17:07.789101" level="INFO">${result} = {'ok': False, 'status': 400, 'data': None, 'code': '23514', 'message': 'adm_process_aide_payout: cannot mark pending payroll as processed'}</msg>
+<var>${result}</var>
+<arg>adm_process_aide_payout</arg>
+<arg>param_payroll_id=${draft}</arg>
+<arg>param_aide_id=${NO_MANONG}</arg>
+<arg>param_reference_number=QA-SERVER-DRAFT</arg>
+<doc>Calls a database function and returns ok/status/data/code/message without failing.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.640297" elapsed="0.148861"/>
+</kw>
+<kw name="Result Should Be Refused" owner="PayrollServer">
+<msg time="2026-12-08T19:17:07.789923" level="INFO">Refused as expected (paying a Manong while the payroll is still Draft): 23514 adm_process_aide_payout: cannot mark pending payroll as processed</msg>
+<arg>${result}</arg>
+<arg>paying a Manong while the payroll is still Draft</arg>
+<doc>Fails if the server allowed the action, or only blocked it with a permission error.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.789644" elapsed="0.000366"/>
+</kw>
+<kw name="Refusal Should Be About The Draft Status">
+<kw name="Should Not Match Regexp" owner="BuiltIn">
+<arg>${result}[message]</arg>
+<arg>(?i)no (pending )?disbursements</arg>
+<arg>msg=The server refused only because the draft is empty ("${result}[message]"), so the review-first rule was not tested.</arg>
+<doc>Fails if the `string` matches the regular expression `pattern`.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.790853" elapsed="0.000758"/>
+</kw>
+<arg>${result}</arg>
+<doc>An empty draft is also refused for having no payouts; that would not prove the Draft rule.</doc>
+<status status="PASS" start="2026-12-08T19:17:07.790358" elapsed="0.001382"/>
+</kw>
+<kw name="Draft Should Still Be Draft">
+<kw name="Get Payroll By Id" owner="PayrollServer">
+<msg time="2026-12-08T19:17:08.024394" level="INFO">${payroll} = {'payroll_id': '4009d11a-9180-43e8-be07-696a3b672d98', 'payroll_code': 'PR-1012-20261208', 'payroll_status': 'draft', 'start_date': '2031-02-01', 'end_date': '2031-02-15', 'total_payment': 0.0, 'delet...</msg>
+<var>${payroll}</var>
+<arg>${payroll_id}</arg>
+<status status="PASS" start="2026-12-08T19:17:07.792386" elapsed="0.232115"/>
+</kw>
+<kw name="Should Be Equal As Strings" owner="BuiltIn">
+<arg>${payroll}[payroll_status]</arg>
+<arg>draft</arg>
+<arg>ignore_case=True</arg>
+<arg>msg=The refused call still changed the draft's status to ${payroll}[payroll_status].</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.024873" elapsed="0.000898"/>
+</kw>
+<arg>${draft}</arg>
+<status status="PASS" start="2026-12-08T19:17:07.792006" elapsed="0.233935"/>
+</kw>
+<tag>D15</tag>
+<tag>negative</tag>
+<tag>reversible</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:07.638401" elapsed="0.387855"/>
+</test>
+<test id="s1-t12" name="TC-D15-S04 A Processed Payroll Cannot Be Reopened" line="98">
+<kw name="Skip If" owner="BuiltIn">
+<arg>not $PROCESSED_PAYROLL</arg>
+<arg>Set SERVER_PROCESSED_PAYROLL_CODE to a Processed payroll.</arg>
+<doc>Conditionally stops the current test or task and sets its status to SKIP.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.027344" elapsed="0.000701"/>
+</kw>
+<kw name="Payroll Status Should Be On Server" owner="PayrollServer">
+<arg>${PROCESSED_PAYROLL}</arg>
+<arg>processed</arg>
+<doc>Checks the stored status (draft, pending or processed) and that it is not deleted.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.028235" elapsed="0.191575"/>
+</kw>
+<kw name="Get Payroll" owner="PayrollServer">
+<msg time="2026-12-08T19:17:08.404822" level="INFO">${payroll} = {'payroll_id': '1a768b6a-5b6c-4d6b-8fea-1cad5df145e3', 'payroll_code': 'PR-1005-20261208', 'payroll_status': 'processed', 'start_date': '2026-12-04', 'end_date': '2026-12-07', 'total_payment': 6392.5,...</msg>
+<var>${payroll}</var>
+<arg>${PROCESSED_PAYROLL}</arg>
+<doc>Returns the payroll with this code (deleted or not) as a dictionary.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.220052" elapsed="0.184892"/>
+</kw>
+<kw name="Call Payroll Function" owner="PayrollServer">
+<msg time="2026-12-08T19:17:08.538625" level="INFO">adm_review_payroll({'param_payroll_id': '1a768b6a-5b6c-4d6b-8fea-1cad5df145e3', 'param_action': 'reopen'}) -&gt; HTTP 400 refused (23514: adm_review_payroll: cannot return to draft because one or more aide payouts are already processed)</msg>
+<msg time="2026-12-08T19:17:08.539041" level="INFO">${result} = {'ok': False, 'status': 400, 'data': None, 'code': '23514', 'message': 'adm_review_payroll: cannot return to draft because one or more aide payouts are already processed'}</msg>
+<var>${result}</var>
+<arg>adm_review_payroll</arg>
+<arg>param_payroll_id=${payroll}[payroll_id]</arg>
+<arg>param_action=reopen</arg>
+<doc>Calls a database function and returns ok/status/data/code/message without failing.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.405377" elapsed="0.133708"/>
+</kw>
+<kw name="Result Should Be Refused" owner="PayrollServer">
+<msg time="2026-12-08T19:17:08.539687" level="INFO">Refused as expected (reopening PR-1005-20261208 after it was processed): 23514 adm_review_payroll: cannot return to draft because one or more aide payouts are already processed</msg>
+<arg>${result}</arg>
+<arg>reopening ${PROCESSED_PAYROLL} after it was processed</arg>
+<doc>Fails if the server allowed the action, or only blocked it with a permission error.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.539461" elapsed="0.000279"/>
+</kw>
+<kw name="Payroll Status Should Be On Server" owner="PayrollServer">
+<arg>${PROCESSED_PAYROLL}</arg>
+<arg>processed</arg>
+<doc>Checks the stored status (draft, pending or processed) and that it is not deleted.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.539887" elapsed="0.134679"/>
+</kw>
+<tag>D15</tag>
+<tag>destructive</tag>
+<tag>negative</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:08.026711" elapsed="0.648315"/>
+</test>
+<test id="s1-t13" name="TC-D15-S05 A Processed Payroll Cannot Be Paid Again" line="108">
+<kw name="Skip If" owner="BuiltIn">
+<arg>not $PROCESSED_PAYROLL</arg>
+<arg>Set SERVER_PROCESSED_PAYROLL_CODE to a Processed payroll.</arg>
+<doc>Conditionally stops the current test or task and sets its status to SKIP.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.676249" elapsed="0.000855"/>
+</kw>
+<kw name="Payroll Status Should Be On Server" owner="PayrollServer">
+<arg>${PROCESSED_PAYROLL}</arg>
+<arg>processed</arg>
+<doc>Checks the stored status (draft, pending or processed) and that it is not deleted.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.677298" elapsed="0.145847"/>
+</kw>
+<kw name="Get Payroll" owner="PayrollServer">
+<msg time="2026-12-08T19:17:08.954462" level="INFO">${payroll} = {'payroll_id': '1a768b6a-5b6c-4d6b-8fea-1cad5df145e3', 'payroll_code': 'PR-1005-20261208', 'payroll_status': 'processed', 'start_date': '2026-12-04', 'end_date': '2026-12-07', 'total_payment': 6392.5,...</msg>
+<var>${payroll}</var>
+<arg>${PROCESSED_PAYROLL}</arg>
+<doc>Returns the payroll with this code (deleted or not) as a dictionary.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.823646" elapsed="0.130926"/>
+</kw>
+<kw name="Payout Snapshot" owner="PayrollServer">
+<msg time="2026-12-08T19:17:09.092720" level="INFO">${before} = {'9d496365-8219-4930-a2d8-2c9bd05f0f71': ['2026-12-08T07:18:24.169142+00:00', 'GCASH-1973006290'], 'c7371291-5815-4638-a870-5a2b3e42e9c1': ['2026-12-08T07:18:24.169142+00:00', 'GCASH-1973006290'], 'df...</msg>
+<var>${before}</var>
+<arg>${payroll}[payroll_id]</arg>
+<doc>Processed date and reference number of every payout in the payroll, for before/after checks.</doc>
+<status status="PASS" start="2026-12-08T19:17:08.955031" elapsed="0.137799"/>
+</kw>
+<kw name="Call Payroll Function" owner="PayrollServer">
+<msg time="2026-12-08T19:17:09.224354" level="INFO">adm_process_payroll({'param_payroll_id': '1a768b6a-5b6c-4d6b-8fea-1cad5df145e3', 'param_reference_number': 'QA-SERVER-AGAIN'}) -&gt; HTTP 400 refused (23514: adm_process_payroll: cannot mark pending payroll as processed)</msg>
+<msg time="2026-12-08T19:17:09.224733" level="INFO">${whole} = {'ok': False, 'status': 400, 'data': None, 'code': '23514', 'message': 'adm_process_payroll: cannot mark pending payroll as processed'}</msg>
+<var>${whole}</var>
+<arg>adm_process_payroll</arg>
+<arg>param_payroll_id=${payroll}[payroll_id]</arg>
+<arg>param_reference_number=QA-SERVER-AGAIN</arg>
+<doc>Calls a database function and returns ok/status/data/code/message without failing.</doc>
+<status status="PASS" start="2026-12-08T19:17:09.093334" elapsed="0.131463"/>
+</kw>
+<kw name="Result Should Be Refused" owner="PayrollServer">
+<msg time="2026-12-08T19:17:09.225520" level="INFO">Refused as expected (processing PR-1005-20261208 a second time): 23514 adm_process_payroll: cannot mark pending payroll as processed</msg>
+<arg>${whole}</arg>
+<arg>processing ${PROCESSED_PAYROLL} a second time</arg>
+<doc>Fails if the server allowed the action, or only blocked it with a permission error.</doc>
+<status status="PASS" start="2026-12-08T19:17:09.225236" elapsed="0.000364"/>
+</kw>
+<kw name="First Manong In Payroll" owner="PayrollServer">
+<msg time="2026-12-08T19:17:09.365164" level="INFO">${manong} = 50000000-0000-4000-8000-000000000004</msg>
+<var>${manong}</var>
+<arg>${payroll}[payroll_id]</arg>
+<status status="PASS" start="2026-12-08T19:17:09.225828" elapsed="0.139443"/>
+</kw>
+<kw name="Call Payroll Function" owner="PayrollServer">
+<msg time="2026-12-08T19:17:09.590335" level="INFO">adm_process_aide_payout({'param_payroll_id': '1a768b6a-5b6c-4d6b-8fea-1cad5df145e3', 'param_aide_id': '50000000-0000-4000-8000-000000000004', 'param_reference_number': 'QA-SERVER-AGAIN'}) -&gt; HTTP 400 refused (23514: adm_process_aide_payout: cannot mark pending payroll as processed)</msg>
+<msg time="2026-12-08T19:17:09.590642" level="INFO">${single} = {'ok': False, 'status': 400, 'data': None, 'code': '23514', 'message': 'adm_process_aide_payout: cannot mark pending payroll as processed'}</msg>
+<var>${single}</var>
+<arg>adm_process_aide_payout</arg>
+<arg>param_payroll_id=${payroll}[payroll_id]</arg>
+<arg>param_aide_id=${manong}</arg>
+<arg>param_reference_number=QA-SERVER-AGAIN</arg>
+<doc>Calls a database function and returns ok/status/data/code/message without failing.</doc>
+<status status="PASS" start="2026-12-08T19:17:09.365677" elapsed="0.225003"/>
+</kw>
+<kw name="Result Should Be Refused" owner="PayrollServer">
+<msg time="2026-12-08T19:17:09.591352" level="INFO">Refused as expected (paying a Manong of PR-1005-20261208 a second time): 23514 adm_process_aide_payout: cannot mark pending payroll as processed</msg>
+<arg>${single}</arg>
+<arg>paying a Manong of ${PROCESSED_PAYROLL} a second time</arg>
+<doc>Fails if the server allowed the action, or only blocked it with a permission error.</doc>
+<status status="PASS" start="2026-12-08T19:17:09.591123" elapsed="0.000281"/>
+</kw>
+<kw name="Payout Snapshot" owner="PayrollServer">
+<msg time="2026-12-08T19:17:09.728624" level="INFO">${after} = {'9d496365-8219-4930-a2d8-2c9bd05f0f71': ['2026-12-08T07:18:24.169142+00:00', 'GCASH-1973006290'], 'c7371291-5815-4638-a870-5a2b3e42e9c1': ['2026-12-08T07:18:24.169142+00:00', 'GCASH-1973006290'], 'df...</msg>
+<var>${after}</var>
+<arg>${payroll}[payroll_id]</arg>
+<doc>Processed date and reference number of every payout in the payroll, for before/after checks.</doc>
+<status status="PASS" start="2026-12-08T19:17:09.591587" elapsed="0.137212"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${after}</arg>
+<arg>${before}</arg>
+<arg>msg=The refused calls still changed ${PROCESSED_PAYROLL}'s payout records.</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-08T19:17:09.729400" elapsed="0.000900"/>
+</kw>
+<tag>D15</tag>
+<tag>destructive</tag>
+<tag>negative</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:08.675501" elapsed="1.055062"/>
+</test>
+<test id="s1-t14" name="TC-D15-S06 A Processed Payroll Cannot Be Deleted" line="124">
+<kw name="Skip If" owner="BuiltIn">
+<arg>not $PROCESSED_PAYROLL</arg>
+<arg>Set SERVER_PROCESSED_PAYROLL_CODE to a Processed payroll.</arg>
+<doc>Conditionally stops the current test or task and sets its status to SKIP.</doc>
+<status status="PASS" start="2026-12-08T19:17:09.731368" elapsed="0.000438"/>
+</kw>
+<kw name="Payroll Status Should Be On Server" owner="PayrollServer">
+<arg>${PROCESSED_PAYROLL}</arg>
+<arg>processed</arg>
+<doc>Checks the stored status (draft, pending or processed) and that it is not deleted.</doc>
+<status status="PASS" start="2026-12-08T19:17:09.731952" elapsed="0.133087"/>
+</kw>
+<kw name="Get Payroll" owner="PayrollServer">
+<msg time="2026-12-08T19:17:10.005233" level="INFO">${payroll} = {'payroll_id': '1a768b6a-5b6c-4d6b-8fea-1cad5df145e3', 'payroll_code': 'PR-1005-20261208', 'payroll_status': 'processed', 'start_date': '2026-12-04', 'end_date': '2026-12-07', 'total_payment': 6392.5,...</msg>
+<var>${payroll}</var>
+<arg>${PROCESSED_PAYROLL}</arg>
+<doc>Returns the payroll with this code (deleted or not) as a dictionary.</doc>
+<status status="PASS" start="2026-12-08T19:17:09.865536" elapsed="0.139803"/>
+</kw>
+<kw name="Delete Payroll On Server" owner="PayrollServer">
+<msg time="2026-12-08T19:17:10.146450" level="INFO">adm_soft_delete({'param_table_name': 'adm_payrolls', 'param_entry_id': '1a768b6a-5b6c-4d6b-8fea-1cad5df145e3'}) -&gt; HTTP 409 refused (23503: adm_soft_delete(adm_payrolls): target entry is still an ongoing disbursement)</msg>
+<msg time="2026-12-08T19:17:10.146811" level="INFO">${result} = {'ok': False, 'status': 409, 'data': None, 'code': '23503', 'message': 'adm_soft_delete(adm_payrolls): target entry is still an ongoing disbursement'}</msg>
+<var>${result}</var>
+<arg>${payroll}[payroll_id]</arg>
+<status status="PASS" start="2026-12-08T19:17:10.005802" elapsed="0.141068"/>
+</kw>
+<kw name="Result Should Be Refused" owner="PayrollServer">
+<msg time="2026-12-08T19:17:10.147614" level="INFO">Refused as expected (deleting PR-1005-20261208 after it was processed): 23503 adm_soft_delete(adm_payrolls): target entry is still an ongoing disbursement</msg>
+<arg>${result}</arg>
+<arg>deleting ${PROCESSED_PAYROLL} after it was processed</arg>
+<doc>Fails if the server allowed the action, or only blocked it with a permission error.</doc>
+<status status="PASS" start="2026-12-08T19:17:10.147307" elapsed="0.000387"/>
+</kw>
+<kw name="Payroll Status Should Be On Server" owner="PayrollServer">
+<arg>${PROCESSED_PAYROLL}</arg>
+<arg>processed</arg>
+<doc>Checks the stored status (draft, pending or processed) and that it is not deleted.</doc>
+<status status="PASS" start="2026-12-08T19:17:10.147917" elapsed="0.132245"/>
+</kw>
+<tag>D15</tag>
+<tag>destructive</tag>
+<tag>negative</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:09.730949" elapsed="0.549671"/>
+</test>
+<test id="s1-t15" name="TC-D15-S07 No New Payroll Can Cover A Processed Period" line="133">
+<kw name="Skip If" owner="BuiltIn">
+<arg>not $PROCESSED_PAYROLL</arg>
+<arg>Set SERVER_PROCESSED_PAYROLL_CODE to a Processed payroll.</arg>
+<doc>Conditionally stops the current test or task and sets its status to SKIP.</doc>
+<status status="PASS" start="2026-12-08T19:17:10.281838" elapsed="0.000876"/>
+</kw>
+<kw name="Get Payroll" owner="PayrollServer">
+<msg time="2026-12-08T19:17:10.500177" level="INFO">${payroll} = {'payroll_id': '1a768b6a-5b6c-4d6b-8fea-1cad5df145e3', 'payroll_code': 'PR-1005-20261208', 'payroll_status': 'processed', 'start_date': '2026-12-04', 'end_date': '2026-12-07', 'total_payment': 6392.5,...</msg>
+<var>${payroll}</var>
+<arg>${PROCESSED_PAYROLL}</arg>
+<doc>Returns the payroll with this code (deleted or not) as a dictionary.</doc>
+<status status="PASS" start="2026-12-08T19:17:10.282916" elapsed="0.217369"/>
+</kw>
+<kw name="Create Payroll On Server" owner="PayrollServer">
+<msg time="2026-12-08T19:17:10.643609" level="INFO">adm_create_payroll({'param_start_date': '2026-12-04', 'param_end_date': '2026-12-07', 'param_auto_assign': False, 'param_tz': 'Asia/Manila'}) -&gt; HTTP 400 refused (23P01: adm_create_payroll(from 2026-12-04 to 2026-12-07): date range overlaps with an existing active payroll)</msg>
+<msg time="2026-12-08T19:17:10.643962" level="INFO">${created} = {'ok': False, 'status': 400, 'data': None, 'code': '23P01', 'message': 'adm_create_payroll(from 2026-12-04 to 2026-12-07): date range overlaps with an existing active payroll', 'payroll_id': None}</msg>
+<var>${created}</var>
+<arg>${payroll}[start_date]</arg>
+<arg>${payroll}[end_date]</arg>
+<arg>${FALSE}</arg>
+<doc>Creates a payroll and returns the call result with 'payroll_id' added when it worked.</doc>
+<status status="PASS" start="2026-12-08T19:17:10.500733" elapsed="0.143287"/>
+</kw>
+<if>
+<branch type="IF" condition="$created['ok'] and $created['payroll_id']">
+<kw name="Delete Payroll On Server" owner="PayrollServer">
+<arg>${created}[payroll_id]</arg>
+<status status="NOT RUN" start="2026-12-08T19:17:10.644958" elapsed="0.000061"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:10.644399" elapsed="0.000692"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:10.644336" elapsed="0.000841"/>
+</if>
+<kw name="Result Should Be Refused" owner="PayrollServer">
+<msg time="2026-12-08T19:17:10.645538" level="INFO">Refused as expected (creating a second payroll over PR-1005-20261208's dates): 23P01 adm_create_payroll(from 2026-12-04 to 2026-12-07): date range overlaps with an existing active payroll</msg>
+<arg>${created}</arg>
+<arg>creating a second payroll over ${PROCESSED_PAYROLL}'s dates</arg>
+<doc>Fails if the server allowed the action, or only blocked it with a permission error.</doc>
+<status status="PASS" start="2026-12-08T19:17:10.645339" elapsed="0.000256"/>
+</kw>
+<tag>D15</tag>
+<tag>negative</tag>
+<tag>reversible</tag>
+<tag>server</tag>
+<status status="PASS" start="2026-12-08T19:17:10.281089" elapsed="0.364666"/>
+</test>
+<kw name="Remove Test Draft" type="TEARDOWN">
+<if>
+<branch type="IF" condition="$DRAFT_ID">
+<kw name="Delete Payroll On Server" owner="PayrollServer">
+<msg time="2026-12-08T19:17:10.789848" level="INFO">adm_soft_delete({'param_table_name': 'adm_payrolls', 'param_entry_id': '4009d11a-9180-43e8-be07-696a3b672d98'}) -&gt; HTTP 200 OK</msg>
+<msg time="2026-12-08T19:17:10.790086" level="INFO">${result} = {'ok': True, 'status': 200, 'data': True, 'code': None, 'message': None}</msg>
+<var>${result}</var>
+<arg>${DRAFT_ID}</arg>
+<status status="PASS" start="2026-12-08T19:17:10.647009" elapsed="0.143097"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${result}[ok]">
+<kw name="Log" owner="BuiltIn">
+<arg>Could not delete the test draft ${DRAFT_ID}: ${result}[message]</arg>
+<arg>WARN</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-08T19:17:10.790577" elapsed="0.000025"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T19:17:10.790262" elapsed="0.000367"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:10.790229" elapsed="0.000433"/>
+</if>
+<status status="PASS" start="2026-12-08T19:17:10.646828" elapsed="0.143851"/>
+</branch>
+<status status="PASS" start="2026-12-08T19:17:10.646808" elapsed="0.143893"/>
+</if>
+<status status="PASS" start="2026-12-08T19:17:10.646643" elapsed="0.144102"/>
+</kw>
+<doc>D13-D15 rules checked directly on the QA server, without the browser.
+The screen hides actions it does not allow; these cases call the database functions
+anyway to prove the server itself refuses them, and scan all payroll data for bookings
+that were paid twice, should never have been paid, or can no longer be paid.
+"readonly" cases only read. "reversible" cases use a throwaway empty draft that is
+deleted at the end. "destructive" cases change data only if the rule they test is missing.
+See tests/test-cases/D13-D15_payroll.md for the fixtures.</doc>
+<status status="PASS" start="2026-12-08T19:17:03.012519" elapsed="7.778260"/>
+</suite>
+<statistics>
+<total>
+<stat pass="15" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="4" fail="0" skip="0">D13</stat>
+<stat pass="4" fail="0" skip="0">D14</stat>
+<stat pass="8" fail="0" skip="0">D15</stat>
+<stat pass="3" fail="0" skip="0">destructive</stat>
+<stat pass="7" fail="0" skip="0">negative</stat>
+<stat pass="8" fail="0" skip="0">readonly</stat>
+<stat pass="4" fail="0" skip="0">reversible</stat>
+<stat pass="15" fail="0" skip="0">server</stat>
+</tag>
+<suite>
+<stat name="D13 D15 payroll server rules" id="s1" pass="15" fail="0" skip="0">D13 D15 payroll server rules</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
