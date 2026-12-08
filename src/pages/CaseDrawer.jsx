@@ -194,7 +194,7 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
             const assignedName =
                 typeof assignedEmployee === 'string' ? assignedEmployee : assignedEmployee.employee_name || 'Unassigned';
             await resolveTicket(caseSelected.id, resolution.trim());
-            await onPatch(caseSelected.id, { status: 'Resolved', resolution, assignee: assigned?.employee_name || caseSelected.assignee })
+            await onPatch(caseSelected.id, { status: 'Resolved', resolution, assignee: assignedName?.employee_name || caseSelected.assignee })
         }
         catch (error) {
             setActionError(error.message || 'Failed to resolve ticket.');
