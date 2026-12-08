@@ -8,13 +8,23 @@ import { BTN, TH, TD, cx, peso } from '../lib/utils';
 import {
   fetchPayrolls,
   fetchPayrollDisbursements,
+  fetchPayrollExclusions,
   formatPayrollDateRange,
   formatPayrollStatus,
   roundHundredths,
   deletePayroll,
+  reviewPayroll,
+  processAidePayout,
+  processPayroll,
 } from '../lib/payrollApi';
 
-const STATUS_FILTERS = ['all', 'draft', 'pending', 'processed'];
+const STATUS_FILTERS = [
+  ['all', 'All'],
+  ['draft', 'Draft'],
+  ['pending', 'Reviewed'],
+  ['processed', 'Processed'],
+];
+
 const TABS = [
   ['p', 'Payroll Runs'],
   ['r', 'Refunds'],
@@ -25,13 +35,18 @@ export default function PayrollPage() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedId, setSelectedId] = useState(null);
   const [disbursements, setDisbursements] = useState([]);
+  const [exclusions, setExclusions] = useState([]);
   const [detailRefreshTick, setDetailRefreshTick] = useState(0);
 
   const [loadingList, setLoadingList] = useState(true);
   const [loadingDetail, setLoadingDetail] = useState(false);
+  const [loadingExclusions, setLoadingExclusions] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [working, setWorking] = useState(false);
+
   const [pageError, setPageError] = useState('');
   const [actionError, setActionError] = useState('');
+  const [exclusionsError, setExclusionsError] = useState('');
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [activeTab, setActiveTab] = useState('p');
 
@@ -64,12 +79,16 @@ export default function PayrollPage() {
   useEffect(() => {
     if (!selectedId) {
       setDisbursements([]);
+      setExclusions([]);
+      setExclusionsError('');
       return;
     }
 
     let cancelled = false;
     setLoadingDetail(true);
+    setLoadingExclusions(true);
     setActionError('');
+    setExclusionsError('');
 
     fetchPayrollDisbursements(selectedId)
       .then((rows) => {
@@ -80,6 +99,20 @@ export default function PayrollPage() {
       })
       .finally(() => {
         if (!cancelled) setLoadingDetail(false);
+      });
+
+    fetchPayrollExclusions(selectedId)
+      .then((rows) => {
+        if (!cancelled) setExclusions(rows);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setExclusions([]);
+          setExclusionsError(err.message || 'Could not load excluded bookings.');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingExclusions(false);
       });
 
     return () => {
@@ -134,6 +167,54 @@ export default function PayrollPage() {
     }
   };
 
+  const handleReviewPayroll = async (payrollId, action) => {
+    setWorking(true);
+    setActionError('');
+    try {
+      await reviewPayroll(payrollId, action);
+      await loadPayrolls(payrollId);
+      setDetailRefreshTick((t) => t + 1);
+      return true;
+    } catch (err) {
+      setActionError(err.message);
+      return false;
+    } finally {
+      setWorking(false);
+    }
+  };
+
+  const handleProcessAide = async (payrollId, aideId, referenceNumber) => {
+    setWorking(true);
+    setActionError('');
+    try {
+      await processAidePayout(payrollId, aideId, referenceNumber);
+      await loadPayrolls(payrollId);
+      setDetailRefreshTick((t) => t + 1);
+      return true;
+    } catch (err) {
+      setActionError(err.message);
+      return false;
+    } finally {
+      setWorking(false);
+    }
+  };
+
+  const handleProcessPayroll = async (payrollId, referenceNumber) => {
+    setWorking(true);
+    setActionError('');
+    try {
+      await processPayroll(payrollId, referenceNumber);
+      await loadPayrolls(payrollId);
+      setDetailRefreshTick((t) => t + 1);
+      return true;
+    } catch (err) {
+      setActionError(err.message);
+      return false;
+    } finally {
+      setWorking(false);
+    }
+  };
+
   const handleRefundProcessed = useCallback(async () => {
     await loadPayrolls(selectedId);
     setDetailRefreshTick((t) => t + 1);
@@ -143,7 +224,7 @@ export default function PayrollPage() {
     <div className="space-y-6">
       {/* Top Bar */}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className='space-y-3'>
+        <div className="space-y-3">
           <div>
             <h1 className="text-2xl font-semibold text-ink">Payroll &amp; Refunds</h1>
             <p className="text-sm text-ink/60">
@@ -160,6 +241,7 @@ export default function PayrollPage() {
             </button>
           )}
         </div>
+
         <div className="flex items-center gap-2">
           <div className="flex rounded-lg bg-ink/5 p-1">
             {TABS.map(([key, label]) => (
@@ -173,7 +255,9 @@ export default function PayrollPage() {
                     ? 'bg-ink text-cream'
                     : 'text-ink/70 hover:text-ink'
                 )}
-              >{label}</button>
+              >
+                {label}
+              </button>
             ))}
           </div>
         </div>
@@ -187,7 +271,7 @@ export default function PayrollPage() {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Metric label="Total Payroll Runs" value={kpis.totalRuns} />
             <Metric
-              label="Draft & Pending"
+              label="Draft & Reviewed"
               value={kpis.activeRuns}
               hint="Not yet finalized"
             />
@@ -210,19 +294,19 @@ export default function PayrollPage() {
               <h2 className="text-sm font-semibold text-ink">Payroll Runs</h2>
 
               <div className="flex gap-1.5">
-                {STATUS_FILTERS.map((status) => (
+                {STATUS_FILTERS.map(([value, label]) => (
                   <button
-                    key={status}
+                    key={value}
                     type="button"
-                    onClick={() => setStatusFilter(status)}
+                    onClick={() => setStatusFilter(value)}
                     className={cx(
-                      'rounded-lg px-3 py-1 text-xs font-medium capitalize transition',
-                      statusFilter === status
+                      'rounded-lg px-3 py-1 text-xs font-medium transition',
+                      statusFilter === value
                         ? 'bg-ink text-cream'
                         : 'bg-ink/5 text-ink/70 hover:bg-ink/10'
                     )}
                   >
-                    {status}
+                    {label}
                   </button>
                 ))}
               </div>
@@ -290,10 +374,17 @@ export default function PayrollPage() {
           <PayrollDetails
             payroll={selectedPayroll}
             disbursements={disbursements}
+            exclusions={exclusions}
+            exclusionsError={exclusionsError}
             loading={loadingDetail}
+            loadingExclusions={loadingExclusions}
             deleting={deleting}
+            working={working}
             actionError={actionError}
             onDeleteDraft={handleDeleteDraft}
+            onReviewPayroll={handleReviewPayroll}
+            onProcessAide={handleProcessAide}
+            onProcessPayroll={handleProcessPayroll}
           />
 
           {/* Create Modal */}
