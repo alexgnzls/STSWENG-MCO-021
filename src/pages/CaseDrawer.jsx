@@ -185,7 +185,9 @@ export default function CaseDrawer({ caseSelected, onPatch, onClose }) {
         setActionError('')
         try {
             const userId =  await getCurrentUserId();
-            const assignedName = await assignTicket(caseSelected.id, userId); // ensure the ticket is assigned to the current user before resolving
+            const assignedEmployee = await assignTicket(caseSelected.id, userId); // ensure the ticket is assigned to the current user before resolving
+            const assignedName =
+                typeof assignedEmployee === 'string' ? assignedEmployee : assignedEmployee.employee_name || 'Unassigned';
             await resolveTicket(caseSelected.id, resolution.trim());
             await onPatch(caseSelected.id, { status: 'Resolved', resolution, assignee: assignedName })
         }
