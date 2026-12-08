@@ -2,7 +2,7 @@ import { supabase } from '../lib/supabase';
 
 const STATUS_LABELS = {
     draft: 'Draft',
-    pending: 'Pending',
+    pending: 'Reviewed',
     processed: 'Processed'
 };
 export const formatName = (aide, fallback = '') => {
@@ -57,6 +57,7 @@ export async function fetchPayrolls() {
             creation_date,
             approver:adm_employees!adm_payrolls_approved_by_fkey(employee_name)
         `)
+        .is('deletion_date', null)
         .order('start_date', { ascending: false });
     if (error) throw error;
     return data ?? [];
@@ -93,10 +94,20 @@ export async function fetchPayrollDisbursements(payrollId) {
               status,
               agreed_price
             )
-        `).eq('payroll_id', payrollId)
+        `)
+        .eq('payroll_id', payrollId)
+        .is('deletion_date', null)
         .order('creation_date', { ascending: false });
     if (error) throw error;
     return data ?? [];
+}
+export async function fetchPayrollExclusions(payrollId) {
+  const { data, error } = await supabase.rpc('adm_get_payroll_exclusions', {
+    param_payroll_id: payrollId,
+    param_timezone: 'Asia/Manila',
+  });
+  if (error) throw new Error(error.message || 'Failed to load excluded bookings.');
+  return data ?? [];
 }
 export async function createPayroll({ start_date, end_date, autoAssign = true }) {
     const { data, error } = await supabase.rpc('adm_create_payroll', {
@@ -115,6 +126,31 @@ export async function createPayroll({ start_date, end_date, autoAssign = true })
         throw new Error(error.message || 'Unexpected error while creating payroll.');
     }
     return data;
+}
+export async function reviewPayroll(payrollId, action = 'review') {
+  const { data, error } = await supabase.rpc('adm_review_payroll', {
+    param_payroll_id: payrollId,
+    param_action: action, // 'review' | 'reopen'
+  });
+  if (error) throw new Error(error.message || 'Failed to update payroll review status.');
+  return data;
+}
+export async function processAidePayout(payrollId, aideId, referenceNumber = '') {
+  const { data, error } = await supabase.rpc('adm_process_aide_payout', {
+    param_payroll_id: payrollId,
+    param_aide_id: aideId,
+    param_reference_number: referenceNumber.trim() || null,
+  });
+  if (error) throw new Error(error.message || 'Failed to mark aide payout as processed.');
+  return data;
+}
+export async function processPayroll(payrollId, referenceNumber = '') {
+  const { data, error } = await supabase.rpc('adm_process_payroll', {
+    param_payroll_id: payrollId,
+    param_reference_number: referenceNumber.trim() || null,
+  });
+  if (error) throw new Error(error.message || 'Failed to process payroll.');
+  return data;
 }
 export async function deletePayroll(payrollId) {
     const { error } = await supabase.rpc('adm_soft_delete', {
