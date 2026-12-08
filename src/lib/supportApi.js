@@ -352,12 +352,18 @@ export async function startTicketReview(ticketId, adminId) {
             ticket_status: convertUI2DB['In Review'],
             assigned_employee_id: adminId
         })
-        .eq('ticket_id', ticketId);
+        .eq('ticket_id', ticketId)
+        .select(`
+            assigned_employee:adm_employees!adm_tickets_assigned_employee_id_fkey(employee_id, employee_name)
+        `)
+        .single();
 
     if (error) {
         console.error('Error starting ticket review:', error);
         throw error;
     }
+
+    return data?.assigned_employee?.employee_name || 'Unassigned';
 }
 
 /*
