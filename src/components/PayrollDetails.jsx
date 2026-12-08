@@ -167,8 +167,8 @@ export default function PayrollDetails({
                   onClick={() => onDeleteDraft(payroll.payroll_id)}
                   title={
                     canDeleteDraft
-                      ? 'Soft-delete this empty draft'
-                      : 'Cannot delete a draft that still has linked disbursements'
+                      ? 'Delete this draft and release any linked disbursements back to the eligible pool'
+                      : 'Cannot delete a draft once a payout has been processed'
                   }
                 >
                   {deleting ? 'Deleting...' : 'Delete draft'}
@@ -246,7 +246,7 @@ export default function PayrollDetails({
             value={peso(roundHundredths(payroll.total_payment))}
           />
           <Metric
-            label="Manongs paid"
+            label={isProcessed ? 'Manongs paid' : 'Manongs in payroll'}
             value={payroll.aides_paid_count ?? 0}
             hint={`${processedAidesCount} of ${aide_groups.length} processed`}
           />

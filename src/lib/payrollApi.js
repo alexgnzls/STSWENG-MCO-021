@@ -159,7 +159,7 @@ export async function deletePayroll(payrollId) {
     });
     if (error) {
         if (error.code == '23503')
-            throw new Error('A disbursement is linked to this draft.');
+            throw new Error('Cannot delete a payroll that already has processed disbursements.');
         throw new Error(error.message || 'Unexpected error while deleting payroll.');
     }
 }
