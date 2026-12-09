@@ -1,0 +1,81 @@
+name: Local Robot Smoke Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+
+    env:
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_ANON_KEY: ci-placeholder-key
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          install-chromedriver: true
+          install-dependencies: true
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install -r tests/e2e/requirements.txt
+
+      - name: Start frontend
+        run: |
+          npm run dev -- --host 127.0.0.1 --strictPort > /tmp/vite.log 2>&1 &
+
+      - name: Wait for frontend
+        run: |
+          for i in {1..30}; do
+            if curl -fs http://127.0.0.1:5173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/vite.log
+          exit 1
+
+      - name: Run Robot smoke test
+        env:
+          CHROME_BINARY: ${{ steps.chrome.outputs.chrome-path }}
+        run: |
+          cat > /tmp/smoke.robot <<'EOF'
+          *** Settings ***
+          Library    SeleniumLibrary
+          Test Teardown    Close All Browsers
+
+          *** Test Cases ***
+          Login Page Loads
+              ${options}=    Evaluate    selenium.webdriver.ChromeOptions()    modules=selenium.webdriver
+              Call Method    ${options}    add_argument    --no-sandbox
+              Call Method    ${options}    add_argument    --disable-dev-shm-usage
+              Evaluate    setattr($options, 'binary_location', os.environ['CHROME_BINARY'])    modules=os
+              Open Browser    http://127.0.0.1:5173    headlesschrome    options=${options}
+              Wait Until Element Is Visible    id:username    timeout=10s
+              Page Should Contain Element    id:password
+              Page Should Contain Element    css:button[type="submit"]
+              Capture Page Screenshot
+          EOF
+
+          python -m robot --outputdir robot-results /tmp/smoke.robot
+
+      - name: Upload Robot reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-results
+          path: robot-results/
