@@ -6,8 +6,6 @@ Test Teardown     Close All Browsers
 Test Tags         D10
 
 *** Variables ***
-${VALID_USER}       cmendoza
-${VALID_PASS}       TestPass123!
 ${START}           2026-01-05
 ${END}             2026-01-16
 ${EXISTING_START}  2026-01-19
@@ -63,29 +61,48 @@ TC-D10-03 An Overlapping Payroll Period Is Refused
     Page Should Not Contain Element    ${existing}
     ${overlap}=    Payroll Row For Dates    ${OVERLAP_START}    ${OVERLAP_END}
     Page Should Not Contain Element    ${overlap}
-    Open Create Payroll Form    ${EXISTING_START}    ${EXISTING_END}
-    Click Button    ${SUBMIT}
-    Wait Until Element Is Not Visible    ${DIALOG}    timeout=15s
-    Wait Until Element Is Visible    ${existing}    timeout=15s
     TRY
+        Open Create Payroll Form    ${EXISTING_START}    ${EXISTING_END}
+        Click Button    ${SUBMIT}
+        Wait Until Element Is Not Visible    ${DIALOG}    timeout=15s
+        Wait Until Element Is Visible    ${existing}    timeout=15s
         Open Create Payroll Form    ${OVERLAP_START}    ${OVERLAP_END}
         Click Button    ${SUBMIT}
         Wait Until Element Contains    ${DIALOG}    Bound on date range overlaps with an existing active payroll.    timeout=15s
+        Click Button    ${CANCEL}
+        Reload Page
+        Open Payroll Table
+        Page Should Not Contain Element    ${overlap}
+        ${expected}=    Evaluate    $before + 1
+        Page Should Contain Element    ${ROWS}    limit=${expected}
     FINALLY
         Reload Page
         Open Payroll Table
-        Click Element    ${existing}
-        Wait Until Keyword Succeeds    15s    500ms    Element Should Be Enabled    xpath://button[normalize-space()='Delete draft']
-        Click Button    xpath://button[normalize-space()='Delete draft']
-        Wait Until Element Is Not Visible    ${existing}    timeout=15s
+        Delete Test Draft If Present    ${overlap}
+        Delete Test Draft If Present    ${existing}
     END
-    Page Should Not Contain Element    ${overlap}
-    Page Should Contain Element    ${ROWS}    limit=${before}
+    Wait Until Keyword Succeeds    15s    500ms    Page Should Contain Element    ${ROWS}    limit=${before}
 
 *** Keywords ***
+Delete Test Draft If Present
+    [Arguments]    ${row}
+    ${count}=    Get Element Count    ${row}
+    IF    $count == 0
+        RETURN
+    END
+    Page Should Contain Element    ${row}    limit=1
+    Element Text Should Be    ${row}/td[3]    Draft
+    Element Text Should Be    ${row}/td[4]    0
+    Click Element    ${row}
+    ${delete}=    Set Variable    xpath://button[normalize-space()='Delete draft']
+    Wait Until Keyword Succeeds    15s    500ms    Element Should Be Enabled    ${delete}
+    Click Button    ${delete}
+    Wait Until Element Is Not Visible    xpath:${TABLE}//td[normalize-space()='Loading payrolls...']    timeout=15s
+    Wait Until Page Does Not Contain Element    ${row}    timeout=15s
+
 Open Payroll Periods
     Open Login Page
-    Log In As Valid Admin
+    Log In As Valid Admin    ${QA_DISBURSEMENT_USER}    ${QA_PASSWORD}
     Open Payroll Table
 
 Open Payroll Table
