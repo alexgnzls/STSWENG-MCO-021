@@ -48,7 +48,7 @@ TC-D06-02 Unknown Employee Search Leaves Assignee Unchanged
 *** Keywords ***
 Open Assigned QA Complaint
     Open Login Page
-    Log In As Valid Admin    ${QA_SUPPORT_USER}    ${QA_PASSWORD}
+    Log In As Valid Admin
     Wait Until Element Is Visible    xpath://table[.//th[normalize-space()="Case"]]    timeout=15s
     Wait Until Element Is Not Visible    xpath://td[normalize-space()="Loading support tickets..."]    timeout=15s
     @{elements}=    Get WebElements    ${ASSIGNED_CASE_CODES}

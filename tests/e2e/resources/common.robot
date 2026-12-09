@@ -7,9 +7,9 @@ ${QA_DISBURSEMENT_USER}    cmendoza
 ${QA_PASSWORD}             TestPass123!
 ${BASE_URL}        http://localhost:5173
 ${BROWSER}         Chrome
-${VALID_USER}      jarvis_wuckert
-${VALID_DISPLAY_NAME}   Jarvis Wuckert
-${VALID_PASS}      jarvisWUCKERT.support
+${VALID_USER}      cvillanueva
+${VALID_DISPLAY_NAME}   Camille Villanueva
+${VALID_PASS}      TestPass123!
 ${WRONG_PASS}      wrongpass999
 ${UNKNOWN_USER}    qa.unregistered.021
 
