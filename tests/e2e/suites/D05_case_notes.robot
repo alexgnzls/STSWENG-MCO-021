@@ -7,8 +7,6 @@ Test Teardown    Close All Browsers
 Test Tags        D05
 
 *** Variables ***
-${VALID_USER}   jwuckert
-${VALID_PASS}   TestPass123!
 ${EDITABLE_CASE_CODES}     xpath://tbody/tr[td[5]//span[normalize-space()="Open" or normalize-space()="In Review" or normalize-space()="Resolved"]]/td[1]/div[starts-with(normalize-space(), "TKT-")]
 ${CLOSE_DRAWER}     css:aside button[aria-label="Close case panel"]
 ${NOTE_BOX}     css:aside input[placeholder="Add a note or response"]
@@ -26,7 +24,7 @@ TC-D05-01 Adding A Note Records It In Case History
     Textfield Value Should Be    ${NOTE_BOX}    ${EMPTY}
     Close All Browsers
     Open Login Page
-    Log In As Valid Admin
+    Log In As Valid Admin    ${QA_SUPPORT_USER}    ${QA_PASSWORD}
     Open Case By Code    ${CASE_ID}
     Wait Until Element Is Visible    xpath:${entry}    timeout=15s
     Page Should Contain Element    xpath:${entry}    limit=1
@@ -46,7 +44,7 @@ TC-D05-02 Empty And Spaces-Only Notes Cannot Be Added
 *** Keywords ***
 Open Editable QA Case
     Open Login Page
-    Log In As Valid Admin
+    Log In As Valid Admin    ${QA_SUPPORT_USER}    ${QA_PASSWORD}
     Wait Until Element Is Visible    xpath://table[.//th[normalize-space()="Case"]]    timeout=15s
     Wait Until Element Is Not Visible    xpath://td[normalize-space()="Loading support tickets..."]    timeout=15s
     @{elements}=    Get WebElements    ${EDITABLE_CASE_CODES}

@@ -7,8 +7,6 @@ Test Teardown     Close All Browsers
 Test Tags         D06
 
 *** Variables ***
-${VALID_USER}       jwuckert
-${VALID_PASS}       TestPass123!
 ${ASSIGNED_CASE_CODES}    xpath://tbody/tr[td[5]//span[normalize-space()="Open" or normalize-space()="In Review" or normalize-space()="Resolved"]][td[6][normalize-space()!="" and normalize-space()!="Unassigned"]]/td[1]/div[starts-with(normalize-space(), "TKT-")]
 ${CLOSE_DRAWER}     css:aside button[aria-label="Close case panel"]
 ${ASSIGNEE}         xpath://aside//header//span[contains(normalize-space(), ', assigned to')]/following-sibling::button
@@ -50,7 +48,7 @@ TC-D06-02 Unknown Employee Search Leaves Assignee Unchanged
 *** Keywords ***
 Open Assigned QA Complaint
     Open Login Page
-    Log In As Valid Admin
+    Log In As Valid Admin    ${QA_SUPPORT_USER}    ${QA_PASSWORD}
     Wait Until Element Is Visible    xpath://table[.//th[normalize-space()="Case"]]    timeout=15s
     Wait Until Element Is Not Visible    xpath://td[normalize-space()="Loading support tickets..."]    timeout=15s
     @{elements}=    Get WebElements    ${ASSIGNED_CASE_CODES}

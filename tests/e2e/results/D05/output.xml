@@ -1,1335 +1,1342 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.11.9 on win32)" generated="2026-12-09T14:42:55.611522" rpa="false" schemaversion="5">
+<robot generator="Robot 7.5.1 (Python 3.11.9 on win32)" generated="2026-12-09T15:15:12.991193" rpa="false" schemaversion="5">
 <suite id="s1" name="D05 case notes" source="C:\Users\King Mejia\OneDrive\Desktop\STSWENG\STSWENG-MCO-021\tests\e2e\suites\D05_case_notes.robot">
-<test id="s1-t1" name="TC-D05-01 Adding A Note Records It In Case History" line="18">
+<test id="s1-t1" name="TC-D05-01 Adding A Note Records It In Case History" line="16">
 <kw name="Open Editable QA Case" type="SETUP">
 <kw name="Open Login Page" owner="common">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:42:56.019499" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
+<msg time="2026-12-09T15:15:13.514821" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
 <arg>${BASE_URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-09T14:42:56.019499" elapsed="2.112919"/>
+<status status="PASS" start="2026-12-09T15:15:13.513820" elapsed="2.280965"/>
 </kw>
 <kw name="Set Window Size" owner="SeleniumLibrary">
 <arg>1280</arg>
 <arg>900</arg>
 <doc>Sets current windows size to given ``width`` and ``height``.</doc>
-<status status="PASS" start="2026-12-09T14:42:58.133413" elapsed="0.036032"/>
+<status status="PASS" start="2026-12-09T15:15:15.794785" elapsed="0.033006"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>css:button[type="submit"]</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:42:58.169445" elapsed="0.040998"/>
+<status status="PASS" start="2026-12-09T15:15:15.827791" elapsed="0.035510"/>
 </kw>
-<status status="PASS" start="2026-12-09T14:42:56.018491" elapsed="2.191952"/>
+<status status="PASS" start="2026-12-09T15:15:13.512821" elapsed="2.350480"/>
 </kw>
 <kw name="Log In As Valid Admin" owner="common">
 <kw name="Log In With" owner="common">
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:42:58.212444" level="INFO">Typing text 'jwuckert' into text field 'id:username'.</msg>
+<msg time="2026-12-09T15:15:15.865305" level="INFO">Typing text 'jwuckert' into text field 'id:username'.</msg>
 <arg>id:username</arg>
 <arg>${username}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:42:58.212444" elapsed="0.119531"/>
+<status status="PASS" start="2026-12-09T15:15:15.864300" elapsed="0.120525"/>
 </kw>
 <kw name="Input Password" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:42:58.332977" level="INFO">Typing password into text field 'id:password'.</msg>
-<msg time="2026-12-09T14:42:58.355495" level="INFO">Temporally setting log level to: NONE</msg>
+<msg time="2026-12-09T15:15:15.984825" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-09T15:15:16.023826" level="INFO">Temporally setting log level to: NONE</msg>
 <arg>id:password</arg>
 <arg>${password}</arg>
 <doc>Types the given password into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:42:58.331975" elapsed="0.088523"/>
+<status status="PASS" start="2026-12-09T15:15:15.984825" elapsed="0.159052"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:42:58.420498" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<msg time="2026-12-09T15:15:16.144874" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
 <arg>css:button[type="submit"]</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:42:58.420498" elapsed="0.057524"/>
+<status status="PASS" start="2026-12-09T15:15:16.143877" elapsed="0.073001"/>
 </kw>
-<arg>${VALID_USER}</arg>
-<arg>${VALID_PASS}</arg>
-<status status="PASS" start="2026-12-09T14:42:58.211443" elapsed="0.266579"/>
+<arg>${username}</arg>
+<arg>${password}</arg>
+<status status="PASS" start="2026-12-09T15:15:15.864300" elapsed="0.352578"/>
 </kw>
 <kw name="Wait Until Element Contains" owner="SeleniumLibrary">
 <arg>css:header h1</arg>
 <arg>Support cases</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` contains ``text``.</doc>
-<status status="PASS" start="2026-12-09T14:42:58.478022" elapsed="1.941250"/>
+<status status="PASS" start="2026-12-09T15:15:16.216878" elapsed="1.493449"/>
 </kw>
-<status status="PASS" start="2026-12-09T14:42:58.210443" elapsed="2.209841"/>
+<arg>${QA_SUPPORT_USER}</arg>
+<arg>${QA_PASSWORD}</arg>
+<status status="PASS" start="2026-12-09T15:15:15.863301" elapsed="1.848027"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>xpath://table[.//th[normalize-space()="Case"]]</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:00.420284" elapsed="0.013986"/>
+<status status="PASS" start="2026-12-09T15:15:17.711328" elapsed="0.015000"/>
 </kw>
 <kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
+<msg time="2026-12-09T15:15:18.543076" level="INFO">Suppressing StaleElementReferenceException from Selenium.</msg>
 <arg>xpath://td[normalize-space()="Loading support tickets..."]</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is not visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:00.434270" elapsed="1.070009"/>
+<status status="PASS" start="2026-12-09T15:15:17.726328" elapsed="1.022300"/>
 </kw>
 <kw name="Get WebElements" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.512280" level="INFO">@{elements} = [ &lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.61")&gt; | &lt;selenium.webdr...</msg>
+<msg time="2026-12-09T15:15:18.758142" level="INFO">@{elements} = [ &lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.61")&gt; | &lt;selenium.webdr...</msg>
 <var>@{elements}</var>
 <arg>${EDITABLE_CASE_CODES}</arg>
 <doc>Returns a list of WebElement objects matching the ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.504279" elapsed="0.008001"/>
+<status status="PASS" start="2026-12-09T15:15:18.748628" elapsed="0.009514"/>
 </kw>
 <kw name="Create List" owner="BuiltIn">
-<msg time="2026-12-09T14:43:01.512280" level="INFO">@{codes} = [ ]</msg>
+<msg time="2026-12-09T15:15:18.759142" level="INFO">@{codes} = [ ]</msg>
 <var>@{codes}</var>
 <doc>Creates and returns a list containing the given items.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.512280" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.758142" elapsed="0.001000"/>
 </kw>
 <for flavor="IN">
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.518280" level="INFO">${code} = TKT-1017-20261207</msg>
+<msg time="2026-12-09T15:15:18.764141" level="INFO">${code} = TKT-1007-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.512280" elapsed="0.006000"/>
+<status status="PASS" start="2026-12-09T15:15:18.759142" elapsed="0.004999"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.518280" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.764141" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.61")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.512280" elapsed="0.006000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.61")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.759142" elapsed="0.004999"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.523279" level="INFO">${code} = TKT-1007-20261206</msg>
+<msg time="2026-12-09T15:15:18.769142" level="INFO">${code} = TKT-1002-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.518280" elapsed="0.004999"/>
+<status status="PASS" start="2026-12-09T15:15:18.765142" elapsed="0.004000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.523279" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.769142" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.62")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.518280" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.62")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.765142" elapsed="0.004000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.528280" level="INFO">${code} = TKT-1002-20261206</msg>
+<msg time="2026-12-09T15:15:18.774141" level="INFO">${code} = TKT-9002-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.523279" elapsed="0.005001"/>
+<status status="PASS" start="2026-12-09T15:15:18.770141" elapsed="0.004000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.528280" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.775142" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.63")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.523279" elapsed="0.005001"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.63")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.770141" elapsed="0.005001"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.533280" level="INFO">${code} = TKT-9001-20261207</msg>
+<msg time="2026-12-09T15:15:18.779142" level="INFO">${code} = TKT-9005-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.528280" elapsed="0.005000"/>
+<status status="PASS" start="2026-12-09T15:15:18.775142" elapsed="0.004000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.533280" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.779142" elapsed="0.001000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.64")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.528280" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.64")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.775142" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.538177" level="INFO">${code} = TKT-9005-20261207</msg>
+<msg time="2026-12-09T15:15:18.786142" level="INFO">${code} = TKT-9004-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.534173" elapsed="0.004004"/>
+<status status="PASS" start="2026-12-09T15:15:18.780142" elapsed="0.006000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.538177" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.786142" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.65")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.534173" elapsed="0.004004"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.65")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.780142" elapsed="0.006000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.544186" level="INFO">${code} = TKT-9004-20261207</msg>
+<msg time="2026-12-09T15:15:18.791140" level="INFO">${code} = TKT-9003-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.539179" elapsed="0.006006"/>
+<status status="PASS" start="2026-12-09T15:15:18.786142" elapsed="0.004998"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.545185" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.792142" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.66")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.539179" elapsed="0.006006"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.66")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.786142" elapsed="0.006000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.549185" level="INFO">${code} = TKT-9003-20261207</msg>
+<msg time="2026-12-09T15:15:18.796142" level="INFO">${code} = TKT-1008-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.545185" elapsed="0.004000"/>
+<status status="PASS" start="2026-12-09T15:15:18.792142" elapsed="0.004000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.549185" elapsed="0.001001"/>
+<status status="PASS" start="2026-12-09T15:15:18.796142" elapsed="0.001000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.67")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.545185" elapsed="0.005001"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.67")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.792142" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.554185" level="INFO">${code} = TKT-9002-20261207</msg>
+<msg time="2026-12-09T15:15:18.801142" level="INFO">${code} = TKT-9001-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.550186" elapsed="0.003999"/>
+<status status="PASS" start="2026-12-09T15:15:18.797142" elapsed="0.004000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.554185" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.801142" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.68")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.550186" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.68")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.797142" elapsed="0.005001"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.560386" level="INFO">${code} = TKT-1008-20261206</msg>
+<msg time="2026-12-09T15:15:18.807141" level="INFO">${code} = TKT-1020-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.555186" elapsed="0.005200"/>
+<status status="PASS" start="2026-12-09T15:15:18.802143" elapsed="0.004998"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.560386" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.807141" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.69")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.555186" elapsed="0.005200"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.69")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.802143" elapsed="0.004998"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.564386" level="INFO">${code} = TKT-1020-20261207</msg>
+<msg time="2026-12-09T15:15:18.812140" level="INFO">${code} = TKT-1014-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.560386" elapsed="0.004999"/>
+<status status="PASS" start="2026-12-09T15:15:18.808142" elapsed="0.003998"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.565385" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.812140" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.70")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.560386" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.70")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.808142" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.569384" level="INFO">${code} = TKT-1014-20261207</msg>
+<msg time="2026-12-09T15:15:18.817141" level="INFO">${code} = TKT-1018-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.565385" elapsed="0.003999"/>
+<status status="PASS" start="2026-12-09T15:15:18.813142" elapsed="0.003999"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.570386" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.817141" elapsed="0.001001"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.71")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.565385" elapsed="0.005001"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.71")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.813142" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.574385" level="INFO">${code} = TKT-1018-20261206</msg>
+<msg time="2026-12-09T15:15:18.822141" level="INFO">${code} = TKT-1021-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.570386" elapsed="0.004999"/>
+<status status="PASS" start="2026-12-09T15:15:18.818142" elapsed="0.003999"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.575385" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.822141" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.72")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.570386" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.72")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.818142" elapsed="0.003999"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.579386" level="INFO">${code} = TKT-1021-20261206</msg>
+<msg time="2026-12-09T15:15:18.827142" level="INFO">${code} = TKT-1017-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.575385" elapsed="0.004001"/>
+<status status="PASS" start="2026-12-09T15:15:18.823141" elapsed="0.004001"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.580385" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.827142" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.73")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.575385" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.73")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.823141" elapsed="0.004001"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.584384" level="INFO">${code} = TKT-1003-20261207</msg>
+<msg time="2026-12-09T15:15:18.832141" level="INFO">${code} = TKT-1003-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.580385" elapsed="0.003999"/>
+<status status="PASS" start="2026-12-09T15:15:18.828141" elapsed="0.004000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.585386" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.832141" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.74")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.580385" elapsed="0.005001"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.74")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.827142" elapsed="0.004999"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.589384" level="INFO">${code} = TKT-1013-20261207</msg>
+<msg time="2026-12-09T15:15:18.837149" level="INFO">${code} = TKT-1013-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.585386" elapsed="0.003998"/>
+<status status="PASS" start="2026-12-09T15:15:18.833142" elapsed="0.004007"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.590385" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.837149" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.75")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.585386" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.75")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.832141" elapsed="0.005008"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.594385" level="INFO">${code} = TKT-1022-20261206</msg>
+<msg time="2026-12-09T15:15:18.842149" level="INFO">${code} = TKT-1022-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.590385" elapsed="0.004000"/>
+<status status="PASS" start="2026-12-09T15:15:18.838148" elapsed="0.004001"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.595385" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.842149" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.76")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.590385" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.76")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.838148" elapsed="0.004001"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.599386" level="INFO">${code} = TKT-1009-20261206</msg>
+<msg time="2026-12-09T15:15:18.847149" level="INFO">${code} = TKT-1009-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.595385" elapsed="0.004001"/>
+<status status="PASS" start="2026-12-09T15:15:18.842149" elapsed="0.005000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.600386" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.847149" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.77")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.595385" elapsed="0.005001"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.77")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.842149" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.604384" level="INFO">${code} = TKT-1015-20261206</msg>
+<msg time="2026-12-09T15:15:18.851643" level="INFO">${code} = TKT-1015-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.600386" elapsed="0.003998"/>
+<status status="PASS" start="2026-12-09T15:15:18.847149" elapsed="0.004494"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.605385" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.851643" elapsed="0.000998"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.78")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.600386" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.78")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.847149" elapsed="0.005492"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.610386" level="INFO">${code} = TKT-1011-20261205</msg>
+<msg time="2026-12-09T15:15:18.856643" level="INFO">${code} = TKT-1011-20261205</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.605385" elapsed="0.005001"/>
+<status status="PASS" start="2026-12-09T15:15:18.852641" elapsed="0.004002"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.610386" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.856643" elapsed="0.000996"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.79")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.605385" elapsed="0.006001"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.79")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.852641" elapsed="0.004998"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.615385" level="INFO">${code} = TKT-1004-20261205</msg>
+<msg time="2026-12-09T15:15:18.862640" level="INFO">${code} = TKT-1004-20261205</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.611386" elapsed="0.003999"/>
+<status status="PASS" start="2026-12-09T15:15:18.857639" elapsed="0.005001"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.615385" elapsed="0.001001"/>
+<status status="PASS" start="2026-12-09T15:15:18.862640" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.80")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.611386" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.80")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.857639" elapsed="0.005001"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.620385" level="INFO">${code} = TKT-1010-20261204</msg>
+<msg time="2026-12-09T15:15:18.868643" level="INFO">${code} = TKT-1010-20261204</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.616386" elapsed="0.003999"/>
+<status status="PASS" start="2026-12-09T15:15:18.863640" elapsed="0.005003"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.621386" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:18.868643" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.81")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.616386" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.81")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.862640" elapsed="0.006003"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.625385" level="INFO">${code} = TKT-1006-20261205</msg>
+<msg time="2026-12-09T15:15:18.873644" level="INFO">${code} = TKT-1006-20261205</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.621386" elapsed="0.003999"/>
+<status status="PASS" start="2026-12-09T15:15:18.868643" elapsed="0.005001"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.625385" elapsed="0.001001"/>
+<status status="PASS" start="2026-12-09T15:15:18.873644" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.82")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:01.621386" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.82")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:18.868643" elapsed="0.005001"/>
 </iter>
 <var>${element}</var>
 <value>@{elements}</value>
-<status status="PASS" start="2026-12-09T14:43:01.512280" elapsed="0.114106"/>
+<status status="PASS" start="2026-12-09T15:15:18.759142" elapsed="0.114502"/>
 </for>
 <for flavor="IN">
 <iter>
 <kw name="Open Case By Code">
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-09T14:43:01.627385" level="INFO">${row} = xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]</msg>
+<msg time="2026-12-09T15:15:18.874641" level="INFO">${row} = xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1007-20261206"]]</msg>
 <var>${row}</var>
 <arg>xpath://tbody/tr[td[1]/div[normalize-space()="${code}"]]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.626386" elapsed="0.000999"/>
+<status status="PASS" start="2026-12-09T15:15:18.874641" elapsed="0.000000"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${row}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.628062" elapsed="0.010011"/>
+<status status="PASS" start="2026-12-09T15:15:18.875644" elapsed="0.009999"/>
 </kw>
 <kw name="Page Should Contain Element" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.643073" level="INFO">Current page contains 1 element(s).</msg>
+<msg time="2026-12-09T15:15:18.889642" level="INFO">Current page contains 1 element(s).</msg>
 <arg>${row}</arg>
 <arg>limit=1</arg>
 <doc>Verifies that element ``locator`` is found on the current page.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.638073" elapsed="0.005000"/>
+<status status="PASS" start="2026-12-09T15:15:18.885643" elapsed="0.003999"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.643073" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]'.</msg>
+<msg time="2026-12-09T15:15:18.889642" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1007-20261206"]]'.</msg>
 <arg>${row}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.643073" elapsed="0.091462"/>
+<status status="PASS" start="2026-12-09T15:15:18.889642" elapsed="0.086493"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${CLOSE_DRAWER}</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.734535" elapsed="0.013006"/>
+<status status="PASS" start="2026-12-09T15:15:18.977134" elapsed="0.010997"/>
 </kw>
 <arg>${code}</arg>
-<status status="PASS" start="2026-12-09T14:43:01.626386" elapsed="0.121155"/>
+<status status="PASS" start="2026-12-09T15:15:18.874641" elapsed="0.113490"/>
 </kw>
 <kw name="Get WebElements" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.753542" level="INFO">${note_boxes} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="2f631f03d423b7ee8f6a242ad18ba7e7", element="f.9A22B39048321507CED183DEDF1FD676.d.ED07F32D63E0CF7A8861FD08CB289917.e.85")&gt;]</msg>
+<msg time="2026-12-09T15:15:18.994134" level="INFO">${note_boxes} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="26c8742f3daaf503eed3e05fc4970fae", element="f.EE17640C9EE72C630D54C23A65811AFF.d.B731A2AF1A8D54A72415543A906E90B0.e.85")&gt;]</msg>
 <var>${note_boxes}</var>
 <arg>${NOTE_BOX}</arg>
 <doc>Returns a list of WebElement objects matching the ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.748541" elapsed="0.005001"/>
+<status status="PASS" start="2026-12-09T15:15:18.989134" elapsed="0.005000"/>
 </kw>
 <if>
 <branch type="IF" condition="$note_boxes and $note_boxes[0].is_displayed() and $note_boxes[0].is_enabled()">
 <kw name="Set Test Variable" owner="BuiltIn">
-<msg time="2026-12-09T14:43:01.764050" level="INFO">${CASE_ID} = TKT-1017-20261207</msg>
+<msg time="2026-12-09T15:15:19.005133" level="INFO">${CASE_ID} = TKT-1007-20261206</msg>
 <arg>${CASE_ID}</arg>
 <arg>${code}</arg>
 <doc>Makes the variable available everywhere within the scope of the current test.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.764050" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:19.005133" elapsed="0.000000"/>
 </kw>
 <return>
-<status status="PASS" start="2026-12-09T14:43:01.764050" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:19.005133" elapsed="0.000000"/>
 </return>
-<status status="PASS" start="2026-12-09T14:43:01.754541" elapsed="0.009509"/>
+<status status="PASS" start="2026-12-09T15:15:18.994134" elapsed="0.012000"/>
 </branch>
-<status status="PASS" start="2026-12-09T14:43:01.754541" elapsed="0.009509"/>
+<status status="PASS" start="2026-12-09T15:15:18.994134" elapsed="0.012000"/>
 </if>
 <kw name="Click Button" owner="SeleniumLibrary">
 <arg>${CLOSE_DRAWER}</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="NOT RUN" start="2026-12-09T14:43:01.765049" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-09T15:15:19.006134" elapsed="0.000000"/>
 </kw>
 <kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
 <arg>${CLOSE_DRAWER}</arg>
 <doc>Waits until the element ``locator`` is not visible.</doc>
-<status status="NOT RUN" start="2026-12-09T14:43:01.765049" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-09T15:15:19.006134" elapsed="0.000000"/>
 </kw>
-<var name="${code}">TKT-1017-20261207</var>
-<status status="PASS" start="2026-12-09T14:43:01.626386" elapsed="0.138663"/>
+<var name="${code}">TKT-1007-20261206</var>
+<status status="PASS" start="2026-12-09T15:15:18.874641" elapsed="0.131493"/>
 </iter>
 <var>${code}</var>
 <value>@{codes}</value>
-<status status="PASS" start="2026-12-09T14:43:01.626386" elapsed="0.138663"/>
+<status status="PASS" start="2026-12-09T15:15:18.873644" elapsed="0.132490"/>
 </for>
 <kw name="Fail" owner="BuiltIn">
 <arg>D05 setup: no TKT- ticket with an editable note field was found.</arg>
 <doc>Fails the test or task with the given message and optionally alters its tags.</doc>
-<status status="NOT RUN" start="2026-12-09T14:43:01.765049" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-09T15:15:19.006134" elapsed="0.000000"/>
 </kw>
-<status status="PASS" start="2026-12-09T14:42:56.018491" elapsed="5.746558"/>
+<status status="PASS" start="2026-12-09T15:15:13.512821" elapsed="5.493313"/>
 </kw>
 <kw name="Generate Random String" owner="String">
-<msg time="2026-12-09T14:43:01.766049" level="INFO">${suffix} = 8cgdun9z8kq6</msg>
+<msg time="2026-12-09T15:15:19.007131" level="INFO">${suffix} = dly4g4f24d7k</msg>
 <var>${suffix}</var>
 <arg>12</arg>
 <arg>[LOWER][NUMBERS]</arg>
 <doc>Generates a string with a desired `length` from the given `chars`.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.765049" elapsed="0.001000"/>
+<status status="PASS" start="2026-12-09T15:15:19.006134" elapsed="0.000997"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-09T14:43:01.766049" level="INFO">${note} = QA D05 follow-up 8cgdun9z8kq6</msg>
+<msg time="2026-12-09T15:15:19.007131" level="INFO">${note} = QA D05 follow-up dly4g4f24d7k</msg>
 <var>${note}</var>
 <arg>QA D05 follow-up ${suffix}</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.766049" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:19.007131" elapsed="0.000000"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-09T14:43:01.767048" level="INFO">${entry} = //aside//li[p[normalize-space()="QA D05 follow-up 8cgdun9z8kq6"]]</msg>
+<msg time="2026-12-09T15:15:19.008136" level="INFO">${entry} = //aside//li[p[normalize-space()="QA D05 follow-up dly4g4f24d7k"]]</msg>
 <var>${entry}</var>
 <arg>//aside//li[p[normalize-space()="${note}"]]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.766049" elapsed="0.000999"/>
+<status status="PASS" start="2026-12-09T15:15:19.008136" elapsed="0.000000"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.767048" level="INFO">Typing text 'QA D05 follow-up 8cgdun9z8kq6' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
+<msg time="2026-12-09T15:15:19.008136" level="INFO">Typing text 'QA D05 follow-up dly4g4f24d7k' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>${note}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.767048" elapsed="0.168528"/>
+<status status="PASS" start="2026-12-09T15:15:19.008136" elapsed="0.171040"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:01.936576" level="INFO">Clicking button 'xpath://aside//button[normalize-space()="Add note"]'.</msg>
+<msg time="2026-12-09T15:15:19.180179" level="INFO">Clicking button 'xpath://aside//button[normalize-space()="Add note"]'.</msg>
 <arg>${ADD_NOTE}</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.935576" elapsed="0.063530"/>
+<status status="PASS" start="2026-12-09T15:15:19.180179" elapsed="0.066123"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>xpath:${entry}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:01.999106" elapsed="0.446084"/>
+<status status="PASS" start="2026-12-09T15:15:19.247300" elapsed="0.423081"/>
 </kw>
 <kw name="Textfield Value Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:02.463401" level="INFO">Content of text field 'css:aside input[placeholder="Add a note or response"]' is ''.</msg>
+<msg time="2026-12-09T15:15:19.686381" level="INFO">Content of text field 'css:aside input[placeholder="Add a note or response"]' is ''.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>${EMPTY}</arg>
 <doc>Verifies text field ``locator`` has exactly text ``expected``.</doc>
-<status status="PASS" start="2026-12-09T14:43:02.446189" elapsed="0.017212"/>
+<status status="PASS" start="2026-12-09T15:15:19.670381" elapsed="0.016000"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-09T14:43:02.463401" elapsed="2.132823"/>
+<status status="PASS" start="2026-12-09T15:15:19.687382" elapsed="2.154689"/>
 </kw>
 <kw name="Open Login Page" owner="common">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:04.598233" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
+<msg time="2026-12-09T15:15:21.843083" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
 <arg>${BASE_URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-09T14:43:04.597247" elapsed="1.333053"/>
+<status status="PASS" start="2026-12-09T15:15:21.843083" elapsed="1.384792"/>
 </kw>
 <kw name="Set Window Size" owner="SeleniumLibrary">
 <arg>1280</arg>
 <arg>900</arg>
 <doc>Sets current windows size to given ``width`` and ``height``.</doc>
-<status status="PASS" start="2026-12-09T14:43:05.931306" elapsed="0.020998"/>
+<status status="PASS" start="2026-12-09T15:15:23.227875" elapsed="0.035520"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>css:button[type="submit"]</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:05.952304" elapsed="0.019002"/>
+<status status="PASS" start="2026-12-09T15:15:23.264395" elapsed="0.015002"/>
 </kw>
-<status status="PASS" start="2026-12-09T14:43:04.597247" elapsed="1.375060"/>
+<status status="PASS" start="2026-12-09T15:15:21.843083" elapsed="1.436314"/>
 </kw>
 <kw name="Log In As Valid Admin" owner="common">
 <kw name="Log In With" owner="common">
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:05.973823" level="INFO">Typing text 'jwuckert' into text field 'id:username'.</msg>
+<msg time="2026-12-09T15:15:23.281400" level="INFO">Typing text 'jwuckert' into text field 'id:username'.</msg>
 <arg>id:username</arg>
 <arg>${username}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:05.972814" elapsed="0.105537"/>
+<status status="PASS" start="2026-12-09T15:15:23.281400" elapsed="0.125535"/>
 </kw>
 <kw name="Input Password" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:06.079353" level="INFO">Typing password into text field 'id:password'.</msg>
-<msg time="2026-12-09T14:43:06.103352" level="INFO">Temporally setting log level to: NONE</msg>
+<msg time="2026-12-09T15:15:23.406935" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-09T15:15:23.430937" level="INFO">Temporally setting log level to: NONE</msg>
 <arg>id:password</arg>
 <arg>${password}</arg>
 <doc>Types the given password into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:06.078351" elapsed="0.111521"/>
+<status status="PASS" start="2026-12-09T15:15:23.406935" elapsed="0.094524"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:06.189872" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<msg time="2026-12-09T15:15:23.502456" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
 <arg>css:button[type="submit"]</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:06.189872" elapsed="0.056999"/>
+<status status="PASS" start="2026-12-09T15:15:23.502456" elapsed="0.057005"/>
 </kw>
-<arg>${VALID_USER}</arg>
-<arg>${VALID_PASS}</arg>
-<status status="PASS" start="2026-12-09T14:43:05.972814" elapsed="0.274057"/>
+<arg>${username}</arg>
+<arg>${password}</arg>
+<status status="PASS" start="2026-12-09T15:15:23.280400" elapsed="0.279061"/>
 </kw>
 <kw name="Wait Until Element Contains" owner="SeleniumLibrary">
 <arg>css:header h1</arg>
 <arg>Support cases</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` contains ``text``.</doc>
-<status status="PASS" start="2026-12-09T14:43:06.246871" elapsed="0.480537"/>
+<status status="PASS" start="2026-12-09T15:15:23.559461" elapsed="0.447059"/>
 </kw>
-<status status="PASS" start="2026-12-09T14:43:05.972814" elapsed="0.754594"/>
+<arg>${QA_SUPPORT_USER}</arg>
+<arg>${QA_PASSWORD}</arg>
+<status status="PASS" start="2026-12-09T15:15:23.280400" elapsed="0.726120"/>
 </kw>
 <kw name="Open Case By Code">
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-09T14:43:06.729407" level="INFO">${row} = xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]</msg>
+<msg time="2026-12-09T15:15:24.008521" level="INFO">${row} = xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1007-20261206"]]</msg>
 <var>${row}</var>
 <arg>xpath://tbody/tr[td[1]/div[normalize-space()="${code}"]]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-09T14:43:06.728406" elapsed="0.001001"/>
+<status status="PASS" start="2026-12-09T15:15:24.007523" elapsed="0.000998"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${row}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:06.729407" elapsed="0.633078"/>
+<status status="PASS" start="2026-12-09T15:15:24.009520" elapsed="0.491974"/>
 </kw>
 <kw name="Page Should Contain Element" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:07.366496" level="INFO">Current page contains 1 element(s).</msg>
+<msg time="2026-12-09T15:15:24.507494" level="INFO">Current page contains 1 element(s).</msg>
 <arg>${row}</arg>
 <arg>limit=1</arg>
 <doc>Verifies that element ``locator`` is found on the current page.</doc>
-<status status="PASS" start="2026-12-09T14:43:07.362485" elapsed="0.004011"/>
+<status status="PASS" start="2026-12-09T15:15:24.502494" elapsed="0.005000"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:07.366496" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]'.</msg>
+<msg time="2026-12-09T15:15:24.507494" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1007-20261206"]]'.</msg>
 <arg>${row}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:07.366496" elapsed="0.076544"/>
+<status status="PASS" start="2026-12-09T15:15:24.507494" elapsed="0.076516"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${CLOSE_DRAWER}</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:07.443040" elapsed="0.015979"/>
+<status status="PASS" start="2026-12-09T15:15:24.584010" elapsed="0.012001"/>
 </kw>
 <arg>${CASE_ID}</arg>
-<status status="PASS" start="2026-12-09T14:43:06.727408" elapsed="0.731611"/>
+<status status="PASS" start="2026-12-09T15:15:24.007523" elapsed="0.588488"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>xpath:${entry}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:07.459019" elapsed="0.012022"/>
+<status status="PASS" start="2026-12-09T15:15:24.596011" elapsed="0.009998"/>
 </kw>
 <kw name="Page Should Contain Element" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:07.477035" level="INFO">Current page contains 1 element(s).</msg>
+<msg time="2026-12-09T15:15:24.611012" level="INFO">Current page contains 1 element(s).</msg>
 <arg>xpath:${entry}</arg>
 <arg>limit=1</arg>
 <doc>Verifies that element ``locator`` is found on the current page.</doc>
-<status status="PASS" start="2026-12-09T14:43:07.472041" elapsed="0.004994"/>
+<status status="PASS" start="2026-12-09T15:15:24.606009" elapsed="0.005003"/>
 </kw>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:07.492550" level="INFO">${metadata} = Jarvis Wuckert, Dec 9, 2026, 02:43 PM</msg>
+<msg time="2026-12-09T15:15:24.623011" level="INFO">${metadata} = Jarvis Wuckert, Dec 9, 2026, 03:15 PM</msg>
 <var>${metadata}</var>
 <arg>xpath:${entry}/p[2]</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:07.477035" elapsed="0.015515"/>
+<status status="PASS" start="2026-12-09T15:15:24.612012" elapsed="0.010999"/>
 </kw>
 <kw name="Should Start With" owner="BuiltIn">
 <arg>${metadata}</arg>
 <arg>${VALID_DISPLAY_NAME},</arg>
 <doc>Fails if the string `str1` does not start with the string `str2`.</doc>
-<status status="PASS" start="2026-12-09T14:43:07.492550" elapsed="0.000999"/>
+<status status="PASS" start="2026-12-09T15:15:24.623011" elapsed="0.001000"/>
 </kw>
 <kw name="Should Match Regexp" owner="BuiltIn">
 <arg>${metadata}</arg>
 <arg>,.*[0-9]</arg>
 <doc>Fails if the `string` does not match the regular expression `pattern`.</doc>
-<status status="PASS" start="2026-12-09T14:43:07.493549" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:24.624011" elapsed="0.000000"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-09T14:43:07.494560" elapsed="2.101748"/>
+<status status="PASS" start="2026-12-09T15:15:24.625011" elapsed="2.108664"/>
 </kw>
 <tag>D05</tag>
 <tag>positive</tag>
-<status status="PASS" start="2026-12-09T14:42:56.017489" elapsed="13.579861"/>
+<status status="PASS" start="2026-12-09T15:15:13.511818" elapsed="13.222836"/>
 </test>
-<test id="s1-t2" name="TC-D05-02 Empty And Spaces-Only Notes Cannot Be Added" line="37">
+<test id="s1-t2" name="TC-D05-02 Empty And Spaces-Only Notes Cannot Be Added" line="35">
 <kw name="Open Editable QA Case" type="SETUP">
 <kw name="Open Login Page" owner="common">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:09.603342" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
+<msg time="2026-12-09T15:15:26.739641" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
 <arg>${BASE_URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-09T14:43:09.603342" elapsed="1.579699"/>
+<status status="PASS" start="2026-12-09T15:15:26.739641" elapsed="1.386579"/>
 </kw>
 <kw name="Set Window Size" owner="SeleniumLibrary">
 <arg>1280</arg>
 <arg>900</arg>
 <doc>Sets current windows size to given ``width`` and ``height``.</doc>
-<status status="PASS" start="2026-12-09T14:43:11.183041" elapsed="0.022008"/>
+<status status="PASS" start="2026-12-09T15:15:28.126220" elapsed="0.031005"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>css:button[type="submit"]</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:11.206047" elapsed="0.020516"/>
+<status status="PASS" start="2026-12-09T15:15:28.158221" elapsed="0.014002"/>
 </kw>
-<status status="PASS" start="2026-12-09T14:43:09.602338" elapsed="1.624225"/>
+<status status="PASS" start="2026-12-09T15:15:26.739641" elapsed="1.433584"/>
 </kw>
 <kw name="Log In As Valid Admin" owner="common">
 <kw name="Log In With" owner="common">
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:11.228563" level="INFO">Typing text 'jwuckert' into text field 'id:username'.</msg>
+<msg time="2026-12-09T15:15:28.174221" level="INFO">Typing text 'jwuckert' into text field 'id:username'.</msg>
 <arg>id:username</arg>
 <arg>${username}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:11.227563" elapsed="0.103528"/>
+<status status="PASS" start="2026-12-09T15:15:28.173225" elapsed="0.085514"/>
 </kw>
 <kw name="Input Password" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:11.332093" level="INFO">Typing password into text field 'id:password'.</msg>
-<msg time="2026-12-09T14:43:11.352092" level="INFO">Temporally setting log level to: NONE</msg>
+<msg time="2026-12-09T15:15:28.258739" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-09T15:15:28.295752" level="INFO">Temporally setting log level to: NONE</msg>
 <arg>id:password</arg>
 <arg>${password}</arg>
 <doc>Types the given password into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:11.331091" elapsed="0.079439"/>
+<status status="PASS" start="2026-12-09T15:15:28.258739" elapsed="0.097528"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:11.410530" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<msg time="2026-12-09T15:15:28.356267" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
 <arg>css:button[type="submit"]</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:11.410530" elapsed="0.051002"/>
+<status status="PASS" start="2026-12-09T15:15:28.356267" elapsed="0.059516"/>
 </kw>
-<arg>${VALID_USER}</arg>
-<arg>${VALID_PASS}</arg>
-<status status="PASS" start="2026-12-09T14:43:11.227563" elapsed="0.233969"/>
+<arg>${username}</arg>
+<arg>${password}</arg>
+<status status="PASS" start="2026-12-09T15:15:28.173225" elapsed="0.243558"/>
 </kw>
 <kw name="Wait Until Element Contains" owner="SeleniumLibrary">
 <arg>css:header h1</arg>
 <arg>Support cases</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` contains ``text``.</doc>
-<status status="PASS" start="2026-12-09T14:43:11.461532" elapsed="0.422501"/>
+<status status="PASS" start="2026-12-09T15:15:28.416783" elapsed="0.430080"/>
 </kw>
-<status status="PASS" start="2026-12-09T14:43:11.226563" elapsed="0.658470"/>
+<arg>${QA_SUPPORT_USER}</arg>
+<arg>${QA_PASSWORD}</arg>
+<status status="PASS" start="2026-12-09T15:15:28.173225" elapsed="0.673638"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>xpath://table[.//th[normalize-space()="Case"]]</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:11.885033" elapsed="0.014007"/>
+<status status="PASS" start="2026-12-09T15:15:28.847864" elapsed="0.013996"/>
 </kw>
 <kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
 <arg>xpath://td[normalize-space()="Loading support tickets..."]</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is not visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:11.900041" elapsed="0.858597"/>
+<status status="PASS" start="2026-12-09T15:15:28.861860" elapsed="0.480670"/>
 </kw>
 <kw name="Get WebElements" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.766638" level="INFO">@{elements} = [ &lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.95")&gt; | &lt;selenium.webdr...</msg>
+<msg time="2026-12-09T15:15:29.350527" level="INFO">@{elements} = [ &lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.559")&gt; | &lt;selenium.webd...</msg>
 <var>@{elements}</var>
 <arg>${EDITABLE_CASE_CODES}</arg>
 <doc>Returns a list of WebElement objects matching the ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.758638" elapsed="0.008000"/>
+<status status="PASS" start="2026-12-09T15:15:29.342530" elapsed="0.007997"/>
 </kw>
 <kw name="Create List" owner="BuiltIn">
-<msg time="2026-12-09T14:43:12.766638" level="INFO">@{codes} = [ ]</msg>
+<msg time="2026-12-09T15:15:29.350527" level="INFO">@{codes} = [ ]</msg>
 <var>@{codes}</var>
 <doc>Creates and returns a list containing the given items.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.766638" elapsed="0.000999"/>
+<status status="PASS" start="2026-12-09T15:15:29.350527" elapsed="0.000000"/>
 </kw>
 <for flavor="IN">
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.774637" level="INFO">${code} = TKT-1017-20261207</msg>
+<msg time="2026-12-09T15:15:29.356527" level="INFO">${code} = TKT-1007-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.767637" elapsed="0.007000"/>
+<status status="PASS" start="2026-12-09T15:15:29.351525" elapsed="0.005002"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.774637" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.356527" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.95")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.767637" elapsed="0.007000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.559")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.351525" elapsed="0.005002"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.779637" level="INFO">${code} = TKT-1007-20261206</msg>
+<msg time="2026-12-09T15:15:29.361528" level="INFO">${code} = TKT-1002-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.774637" elapsed="0.005000"/>
+<status status="PASS" start="2026-12-09T15:15:29.356527" elapsed="0.005001"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.779637" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.362527" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.96")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.774637" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.560")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.356527" elapsed="0.006000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.784638" level="INFO">${code} = TKT-1002-20261206</msg>
+<msg time="2026-12-09T15:15:29.367527" level="INFO">${code} = TKT-9002-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.779637" elapsed="0.005001"/>
+<status status="PASS" start="2026-12-09T15:15:29.362527" elapsed="0.005000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.784638" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.367527" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.97")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.779637" elapsed="0.005001"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.561")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.362527" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.789637" level="INFO">${code} = TKT-9001-20261207</msg>
+<msg time="2026-12-09T15:15:29.372527" level="INFO">${code} = TKT-9005-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.784638" elapsed="0.004999"/>
+<status status="PASS" start="2026-12-09T15:15:29.367527" elapsed="0.005000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.789637" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.372527" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.98")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.784638" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.562")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.367527" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.794639" level="INFO">${code} = TKT-9005-20261207</msg>
+<msg time="2026-12-09T15:15:29.377528" level="INFO">${code} = TKT-9004-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.790639" elapsed="0.004000"/>
+<status status="PASS" start="2026-12-09T15:15:29.372527" elapsed="0.005001"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.794639" elapsed="0.000999"/>
+<status status="PASS" start="2026-12-09T15:15:29.377528" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.99")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.790639" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.563")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.372527" elapsed="0.005001"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.799638" level="INFO">${code} = TKT-9004-20261207</msg>
+<msg time="2026-12-09T15:15:29.382527" level="INFO">${code} = TKT-9003-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.795638" elapsed="0.004000"/>
+<status status="PASS" start="2026-12-09T15:15:29.377528" elapsed="0.004999"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.800637" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.382527" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.100")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.795638" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.564")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.377528" elapsed="0.004999"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.805643" level="INFO">${code} = TKT-9003-20261207</msg>
+<msg time="2026-12-09T15:15:29.386526" level="INFO">${code} = TKT-1008-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.800637" elapsed="0.005006"/>
+<status status="PASS" start="2026-12-09T15:15:29.382527" elapsed="0.003999"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.806644" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.387527" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.101")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.800637" elapsed="0.006007"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.565")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.382527" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.811643" level="INFO">${code} = TKT-9002-20261207</msg>
+<msg time="2026-12-09T15:15:29.391533" level="INFO">${code} = TKT-9001-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.806644" elapsed="0.004999"/>
+<status status="PASS" start="2026-12-09T15:15:29.387527" elapsed="0.004006"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.811643" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.392533" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.102")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.806644" elapsed="0.005999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.566")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.387527" elapsed="0.005006"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.817156" level="INFO">${code} = TKT-1008-20261206</msg>
+<msg time="2026-12-09T15:15:29.396534" level="INFO">${code} = TKT-1020-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.812643" elapsed="0.004513"/>
+<status status="PASS" start="2026-12-09T15:15:29.392533" elapsed="0.004001"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.817156" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.396534" elapsed="0.000999"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.103")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.812643" elapsed="0.004513"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.567")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.392533" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.822155" level="INFO">${code} = TKT-1020-20261207</msg>
+<msg time="2026-12-09T15:15:29.401533" level="INFO">${code} = TKT-1014-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.817156" elapsed="0.004999"/>
+<status status="PASS" start="2026-12-09T15:15:29.397533" elapsed="0.004000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.822155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.401533" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.104")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.817156" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.568")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.397533" elapsed="0.004000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.827155" level="INFO">${code} = TKT-1014-20261207</msg>
+<msg time="2026-12-09T15:15:29.407045" level="INFO">${code} = TKT-1018-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.822155" elapsed="0.005000"/>
+<status status="PASS" start="2026-12-09T15:15:29.402533" elapsed="0.004512"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.827155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.407045" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.105")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.822155" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.569")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.402533" elapsed="0.004512"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.832155" level="INFO">${code} = TKT-1018-20261206</msg>
+<msg time="2026-12-09T15:15:29.412043" level="INFO">${code} = TKT-1021-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.827155" elapsed="0.005000"/>
+<status status="PASS" start="2026-12-09T15:15:29.407045" elapsed="0.004998"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.832155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.412043" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.106")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.827155" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.570")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.407045" elapsed="0.004998"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.837155" level="INFO">${code} = TKT-1021-20261206</msg>
+<msg time="2026-12-09T15:15:29.417042" level="INFO">${code} = TKT-1017-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.832155" elapsed="0.005000"/>
+<status status="PASS" start="2026-12-09T15:15:29.413043" elapsed="0.003999"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.837155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.417042" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.107")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.832155" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.571")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.412043" elapsed="0.004999"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.842155" level="INFO">${code} = TKT-1003-20261207</msg>
+<msg time="2026-12-09T15:15:29.422044" level="INFO">${code} = TKT-1003-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.837155" elapsed="0.005000"/>
+<status status="PASS" start="2026-12-09T15:15:29.417042" elapsed="0.005002"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.842155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.422044" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.108")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.837155" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.572")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.417042" elapsed="0.005002"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.846154" level="INFO">${code} = TKT-1013-20261207</msg>
+<msg time="2026-12-09T15:15:29.427044" level="INFO">${code} = TKT-1013-20261207</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.842155" elapsed="0.003999"/>
+<status status="PASS" start="2026-12-09T15:15:29.422044" elapsed="0.005000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.847155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.427044" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.109")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.842155" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.573")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.422044" elapsed="0.005000"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.851154" level="INFO">${code} = TKT-1022-20261206</msg>
+<msg time="2026-12-09T15:15:29.432045" level="INFO">${code} = TKT-1022-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.847155" elapsed="0.003999"/>
+<status status="PASS" start="2026-12-09T15:15:29.427044" elapsed="0.005001"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.852155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.432045" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.110")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.847155" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.574")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.427044" elapsed="0.005001"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.857155" level="INFO">${code} = TKT-1009-20261206</msg>
+<msg time="2026-12-09T15:15:29.436043" level="INFO">${code} = TKT-1009-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.852155" elapsed="0.005000"/>
+<status status="PASS" start="2026-12-09T15:15:29.432045" elapsed="0.003998"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.857155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.437043" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.111")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.852155" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.575")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.432045" elapsed="0.004998"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.862156" level="INFO">${code} = TKT-1015-20261206</msg>
+<msg time="2026-12-09T15:15:29.441043" level="INFO">${code} = TKT-1015-20261206</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.857155" elapsed="0.005001"/>
+<status status="PASS" start="2026-12-09T15:15:29.437043" elapsed="0.004000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.862156" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.442045" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.112")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.857155" elapsed="0.005001"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.576")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.437043" elapsed="0.005002"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.867155" level="INFO">${code} = TKT-1011-20261205</msg>
+<msg time="2026-12-09T15:15:29.446045" level="INFO">${code} = TKT-1011-20261205</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.862156" elapsed="0.004999"/>
+<status status="PASS" start="2026-12-09T15:15:29.442045" elapsed="0.004000"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.867155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.446045" elapsed="0.000997"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.113")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.862156" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.577")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.442045" elapsed="0.004997"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.872154" level="INFO">${code} = TKT-1004-20261205</msg>
+<msg time="2026-12-09T15:15:29.452046" level="INFO">${code} = TKT-1004-20261205</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.868156" elapsed="0.003998"/>
+<status status="PASS" start="2026-12-09T15:15:29.447042" elapsed="0.005004"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.872154" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.452046" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.114")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.867155" elapsed="0.004999"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.578")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.447042" elapsed="0.005004"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.877155" level="INFO">${code} = TKT-1010-20261204</msg>
+<msg time="2026-12-09T15:15:29.458045" level="INFO">${code} = TKT-1010-20261204</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.873155" elapsed="0.004000"/>
+<status status="PASS" start="2026-12-09T15:15:29.452046" elapsed="0.005999"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.877155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.458045" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.115")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.872154" elapsed="0.005001"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.579")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.452046" elapsed="0.005999"/>
 </iter>
 <iter>
 <kw name="Get Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.882155" level="INFO">${code} = TKT-1006-20261205</msg>
+<msg time="2026-12-09T15:15:29.463043" level="INFO">${code} = TKT-1006-20261205</msg>
 <var>${code}</var>
 <arg>${element}</arg>
 <doc>Returns the text value of the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.878154" elapsed="0.004001"/>
+<status status="PASS" start="2026-12-09T15:15:29.458045" elapsed="0.004998"/>
 </kw>
 <kw name="Append To List" owner="Collections">
 <arg>${codes}</arg>
 <arg>${code}</arg>
 <doc>Adds `values` to the end of `list`.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.882155" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.463043" elapsed="0.000000"/>
 </kw>
-<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.116")&gt;</var>
-<status status="PASS" start="2026-12-09T14:43:12.877155" elapsed="0.005000"/>
+<var name="${element}">&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.580")&gt;</var>
+<status status="PASS" start="2026-12-09T15:15:29.458045" elapsed="0.004998"/>
 </iter>
 <var>${element}</var>
 <value>@{elements}</value>
-<status status="PASS" start="2026-12-09T14:43:12.767637" elapsed="0.114518"/>
+<status status="PASS" start="2026-12-09T15:15:29.350527" elapsed="0.112516"/>
 </for>
 <for flavor="IN">
 <iter>
 <kw name="Open Case By Code">
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-09T14:43:12.883154" level="INFO">${row} = xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]</msg>
+<msg time="2026-12-09T15:15:29.464044" level="INFO">${row} = xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1007-20261206"]]</msg>
 <var>${row}</var>
 <arg>xpath://tbody/tr[td[1]/div[normalize-space()="${code}"]]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.883154" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.464044" elapsed="0.000000"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${row}</arg>
 <arg>timeout=15s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.883154" elapsed="0.010001"/>
+<status status="PASS" start="2026-12-09T15:15:29.464044" elapsed="0.011001"/>
 </kw>
 <kw name="Page Should Contain Element" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.897156" level="INFO">Current page contains 1 element(s).</msg>
+<msg time="2026-12-09T15:15:29.479044" level="INFO">Current page contains 1 element(s).</msg>
 <arg>${row}</arg>
 <arg>limit=1</arg>
 <doc>Verifies that element ``locator`` is found on the current page.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.893155" elapsed="0.004001"/>
+<status status="PASS" start="2026-12-09T15:15:29.475045" elapsed="0.003999"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.898155" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1017-20261207"]]'.</msg>
+<msg time="2026-12-09T15:15:29.479044" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[normalize-space()="TKT-1007-20261206"]]'.</msg>
 <arg>${row}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.897156" elapsed="0.081152"/>
+<status status="PASS" start="2026-12-09T15:15:29.479044" elapsed="0.079414"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${CLOSE_DRAWER}</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.978308" elapsed="0.011996"/>
+<status status="PASS" start="2026-12-09T15:15:29.558458" elapsed="0.029297"/>
 </kw>
 <arg>${code}</arg>
-<status status="PASS" start="2026-12-09T14:43:12.883154" elapsed="0.107150"/>
+<status status="PASS" start="2026-12-09T15:15:29.464044" elapsed="0.124710"/>
 </kw>
 <kw name="Get WebElements" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:12.996303" level="INFO">${note_boxes} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="85ad852a5e83fb277e2778eceb3b2a2e", element="f.7E4402A55114E6D1FEE2FC2FF1D79151.d.F10A0E02AF3F698FB591AF51713831D1.e.120")&gt;]</msg>
+<msg time="2026-12-09T15:15:29.593756" level="INFO">${note_boxes} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="2c1de58519c5c7cba8ea11578fcdfec3", element="f.72B9212838F8660B7D2B59836A58D181.d.70EF8ECCFFFA156EF0DC91CDD7EF6940.e.582")&gt;]</msg>
 <var>${note_boxes}</var>
 <arg>${NOTE_BOX}</arg>
 <doc>Returns a list of WebElement objects matching the ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:12.990304" elapsed="0.005999"/>
+<status status="PASS" start="2026-12-09T15:15:29.588754" elapsed="0.005002"/>
 </kw>
 <if>
 <branch type="IF" condition="$note_boxes and $note_boxes[0].is_displayed() and $note_boxes[0].is_enabled()">
 <kw name="Set Test Variable" owner="BuiltIn">
-<msg time="2026-12-09T14:43:13.007310" level="INFO">${CASE_ID} = TKT-1017-20261207</msg>
+<msg time="2026-12-09T15:15:29.601755" level="INFO">${CASE_ID} = TKT-1007-20261206</msg>
 <arg>${CASE_ID}</arg>
 <arg>${code}</arg>
 <doc>Makes the variable available everywhere within the scope of the current test.</doc>
-<status status="PASS" start="2026-12-09T14:43:13.005310" elapsed="0.002000"/>
+<status status="PASS" start="2026-12-09T15:15:29.601755" elapsed="0.000000"/>
 </kw>
 <return>
-<status status="PASS" start="2026-12-09T14:43:13.007310" elapsed="0.000000"/>
+<status status="PASS" start="2026-12-09T15:15:29.601755" elapsed="0.000997"/>
 </return>
-<status status="PASS" start="2026-12-09T14:43:12.996303" elapsed="0.011007"/>
+<status status="PASS" start="2026-12-09T15:15:29.593756" elapsed="0.008996"/>
 </branch>
-<status status="PASS" start="2026-12-09T14:43:12.996303" elapsed="0.011007"/>
+<status status="PASS" start="2026-12-09T15:15:29.593756" elapsed="0.008996"/>
 </if>
 <kw name="Click Button" owner="SeleniumLibrary">
 <arg>${CLOSE_DRAWER}</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="NOT RUN" start="2026-12-09T14:43:13.007310" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-09T15:15:29.602752" elapsed="0.000000"/>
 </kw>
 <kw name="Wait Until Element Is Not Visible" owner="SeleniumLibrary">
 <arg>${CLOSE_DRAWER}</arg>
 <doc>Waits until the element ``locator`` is not visible.</doc>
-<status status="NOT RUN" start="2026-12-09T14:43:13.007310" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-09T15:15:29.602752" elapsed="0.000000"/>
 </kw>
-<var name="${code}">TKT-1017-20261207</var>
-<status status="PASS" start="2026-12-09T14:43:12.883154" elapsed="0.124156"/>
+<var name="${code}">TKT-1007-20261206</var>
+<status status="PASS" start="2026-12-09T15:15:29.464044" elapsed="0.138708"/>
 </iter>
 <var>${code}</var>
 <value>@{codes}</value>
-<status status="PASS" start="2026-12-09T14:43:12.882155" elapsed="0.125155"/>
+<status status="PASS" start="2026-12-09T15:15:29.463043" elapsed="0.139709"/>
 </for>
 <kw name="Fail" owner="BuiltIn">
 <arg>D05 setup: no TKT- ticket with an editable note field was found.</arg>
 <doc>Fails the test or task with the given message and optionally alters its tags.</doc>
-<status status="NOT RUN" start="2026-12-09T14:43:13.007310" elapsed="0.000000"/>
+<status status="NOT RUN" start="2026-12-09T15:15:29.603257" elapsed="0.000000"/>
 </kw>
-<status status="PASS" start="2026-12-09T14:43:09.601345" elapsed="3.405965"/>
+<status status="PASS" start="2026-12-09T15:15:26.739641" elapsed="2.863616"/>
 </kw>
 <kw name="Textfield Value Should Be" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:13.022823" level="INFO">Content of text field 'css:aside input[placeholder="Add a note or response"]' is ''.</msg>
+<msg time="2026-12-09T15:15:29.620264" level="INFO">Content of text field 'css:aside input[placeholder="Add a note or response"]' is ''.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>${EMPTY}</arg>
 <doc>Verifies text field ``locator`` has exactly text ``expected``.</doc>
-<status status="PASS" start="2026-12-09T14:43:13.008311" elapsed="0.015512"/>
+<status status="PASS" start="2026-12-09T15:15:29.603257" elapsed="0.017007"/>
 </kw>
 <kw name="Element Should Be Disabled" owner="SeleniumLibrary">
 <arg>${ADD_NOTE}</arg>
 <doc>Verifies that element identified by ``locator`` is disabled.</doc>
-<status status="PASS" start="2026-12-09T14:43:13.023823" elapsed="0.010000"/>
+<status status="PASS" start="2026-12-09T15:15:29.621267" elapsed="0.008995"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:13.034823" level="INFO">Typing text '   ' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
+<msg time="2026-12-09T15:15:29.631263" level="INFO">Typing text '   ' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>${SPACE}${SPACE}${SPACE}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:13.034823" elapsed="0.054000"/>
+<status status="PASS" start="2026-12-09T15:15:29.631263" elapsed="0.055001"/>
 </kw>
 <kw name="Element Should Be Disabled" owner="SeleniumLibrary">
 <arg>${ADD_NOTE}</arg>
 <doc>Verifies that element identified by ``locator`` is disabled.</doc>
-<status status="PASS" start="2026-12-09T14:43:13.089823" elapsed="0.009003"/>
+<status status="PASS" start="2026-12-09T15:15:29.686264" elapsed="0.009008"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-09T14:43:13.099823" level="INFO">Typing text 'QA validation' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
+<msg time="2026-12-09T15:15:29.696270" level="INFO">Typing text 'QA validation' into text field 'css:aside input[placeholder="Add a note or response"]'.</msg>
 <arg>${NOTE_BOX}</arg>
 <arg>QA validation</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-09T14:43:13.099823" elapsed="0.101049"/>
+<status status="PASS" start="2026-12-09T15:15:29.696270" elapsed="0.108901"/>
 </kw>
 <kw name="Element Should Be Enabled" owner="SeleniumLibrary">
 <arg>${ADD_NOTE}</arg>
 <doc>Verifies that element identified by ``locator`` is enabled.</doc>
-<status status="PASS" start="2026-12-09T14:43:13.201880" elapsed="0.013998"/>
+<status status="PASS" start="2026-12-09T15:15:29.805171" elapsed="0.015000"/>
 </kw>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-09T14:43:13.216384" elapsed="2.123464"/>
+<status status="PASS" start="2026-12-09T15:15:29.820171" elapsed="2.120993"/>
 </kw>
 <tag>D05</tag>
 <tag>negative</tag>
-<status status="PASS" start="2026-12-09T14:43:09.599333" elapsed="5.741567"/>
+<status status="PASS" start="2026-12-09T15:15:26.736667" elapsed="5.204497"/>
 </test>
-<status status="PASS" start="2026-12-09T14:42:55.614531" elapsed="19.728349"/>
+<status status="PASS" start="2026-12-09T15:15:12.996194" elapsed="18.945965"/>
 </suite>
 <statistics>
 <total>

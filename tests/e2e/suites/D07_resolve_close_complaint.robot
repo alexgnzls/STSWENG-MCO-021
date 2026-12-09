@@ -5,12 +5,7 @@ Test Teardown     Close All Browsers
 Test Tags         D07
 
 *** Variables ***
-${VALID_USER}       jwuckert
-${VALID_PASS}       TestPass123!
-${UNASSIGNED_CASE_ID}   TKT-1001-20261204
-${IN_REVIEW_CASE_ID}    TKT-1002-20261206
-${LIFECYCLE_CASE_ID}    TKT-1003-20261207
-${CLOSED_CASE_ID}       TKT-1012-20261203
+${CLOSE_DRAWER}  css:aside button[aria-label="Close case panel"]
 ${DRAWER}        css:aside:has(button[aria-label="Close case panel"])
 ${RESOLUTION}    css:aside textarea[placeholder="Describe how the issue was resolved"]
 ${ASSIGNEE}      xpath://aside//header//span[contains(normalize-space(), ', assigned to')]/following-sibling::button
@@ -18,8 +13,8 @@ ${ASSIGNEE}      xpath://aside//header//span[contains(normalize-space(), ', assi
 *** Test Cases ***
 TC-D07-01 Starting Review Assigns An Unassigned Case To The Admin
     [Tags]    positive
-    ${id}=    Set Variable    ${UNASSIGNED_CASE_ID}
-    Open QA Case    ${id}    Open
+    ${id}=    Open First QA Case    Open    [td[6][normalize-space()="Unassigned"]]
+    Set Suite Variable    \${REVIEW_CASE_ID}    ${id}
     Element Should Contain    ${ASSIGNEE}    Unassigned
     Click Button    xpath://aside//footer/button[normalize-space()="Start review"]
     Wait Until Case Status Is    In Review
@@ -30,7 +25,7 @@ TC-D07-01 Starting Review Assigns An Unassigned Case To The Admin
 
 TC-D07-02 A Case Cannot Be Resolved Without A Resolution
     [Tags]    negative
-    Open QA Case    ${IN_REVIEW_CASE_ID}    In Review
+    Open First QA Case    In Review    require_blank_resolution=${TRUE}
     ${button}=    Set Variable    xpath://aside//footer/button[normalize-space()="Resolve case"]
     Element Attribute Value Should Be    ${RESOLUTION}    value    ${EMPTY}
     Element Should Be Disabled    ${button}
@@ -41,10 +36,9 @@ TC-D07-02 A Case Cannot Be Resolved Without A Resolution
 
 TC-D07-03 A Case Can Be Resolved And Closed With A Documented Resolution
     [Tags]    positive
-    ${id}=    Set Variable    ${LIFECYCLE_CASE_ID}
-    Should Not Be Equal    ${id}    ${UNASSIGNED_CASE_ID}    msg=Use separate tickets for TC-D07-01 and TC-D07-03.
+    ${review_case}=    Get Variable Value    \${REVIEW_CASE_ID}    ${EMPTY}
+    ${id}=    Open First QA Case    Open    exclude=${review_case}
     ${text}=    Set Variable    QA D07 resolution recorded after verifying the complaint.
-    Open QA Case    ${id}    Open
     Click Button    xpath://aside//footer/button[normalize-space()="Start review"]
     Wait Until Case Status Is    In Review
     Input Text    ${RESOLUTION}    ${text}
@@ -61,7 +55,7 @@ TC-D07-03 A Case Can Be Resolved And Closed With A Documented Resolution
 
 TC-D07-04 A Closed Case Has No Editing Actions
     [Tags]    negative
-    Open QA Case    ${CLOSED_CASE_ID}    Closed
+    Open First QA Case    Closed
     Element Should Be Disabled    ${ASSIGNEE}
     Element Should Be Disabled    ${RESOLUTION}
     Page Should Not Contain Element    css:aside input[placeholder="Add a note or response"]
@@ -73,11 +67,31 @@ TC-D07-04 A Closed Case Has No Editing Actions
 *** Keywords ***
 Open Login Page And Sign In
     Open Login Page
-    Log In As Valid Admin
+    Log In As Valid Admin    ${QA_SUPPORT_USER}    ${QA_PASSWORD}
+
+Open First QA Case
+    [Arguments]    ${status}    ${row_filter}=${EMPTY}    ${exclude}=${EMPTY}    ${require_blank_resolution}=${FALSE}
+    Wait Until Element Is Visible    xpath://table[.//th[normalize-space()="Case"]]    timeout=15s
+    Wait Until Element Is Not Visible    xpath://td[normalize-space()="Loading support tickets..."]    timeout=15s
+    ${codes}=    Set Variable    xpath://tbody/tr[td[5]//span[normalize-space()="${status}"]]${row_filter}/td[1]/div[starts-with(normalize-space(), "TKT-") and normalize-space()!="${exclude}"]
+    @{matches}=    Get WebElements    ${codes}
+    @{ids}=    Evaluate    [element.text for element in $matches]
+    FOR    ${id}    IN    @{ids}
+        Open QA Case    ${id}    ${status}
+        IF    not $require_blank_resolution
+            RETURN    ${id}
+        END
+        ${value}=    Get Element Attribute    ${RESOLUTION}    value
+        IF    $value == ''
+            RETURN    ${id}
+        END
+        Click Button    ${CLOSE_DRAWER}
+        Wait Until Element Is Not Visible    ${DRAWER}
+    END
+    Fail    D07 setup: no eligible ${status} TKT- ticket found (filter=${row_filter}, excluded=${exclude}, blank resolution required=${require_blank_resolution}).
 
 Open QA Case
     [Arguments]    ${id}    ${status}
-    Should Match Regexp    ${id}    ^([0-9a-fA-F]{8}|TKT-[0-9]+-[0-9]{8})$    msg=Set the suite case variable to a unique displayed QA case ID.
     ${row}=    Set Variable    xpath://tbody/tr[td[1]/div[normalize-space()="${id}"]]
     Wait Until Element Is Visible    ${row}    timeout=15s
     Page Should Contain Element    ${row}    limit=1

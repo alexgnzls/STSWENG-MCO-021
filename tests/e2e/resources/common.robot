@@ -2,6 +2,9 @@
 Library    SeleniumLibrary
 
 *** Variables ***
+${QA_SUPPORT_USER}         jwuckert
+${QA_DISBURSEMENT_USER}    cmendoza
+${QA_PASSWORD}             TestPass123!
 ${BASE_URL}        http://localhost:5173
 ${BROWSER}         Chrome
 ${VALID_USER}      jarvis_wuckert
@@ -23,7 +26,8 @@ Log In With
     Click Button      css:button[type="submit"]
 
 Log In As Valid Admin
-    Log In With    ${VALID_USER}    ${VALID_PASS}
+    [Arguments]    ${username}=${VALID_USER}    ${password}=${VALID_PASS}
+    Log In With    ${username}    ${password}
     Wait Until Element Contains    css:header h1    Support cases    timeout=10s
 
 Login Should Be Refused
