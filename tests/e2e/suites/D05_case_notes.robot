@@ -24,7 +24,7 @@ TC-D05-01 Adding A Note Records It In Case History
     Textfield Value Should Be    ${NOTE_BOX}    ${EMPTY}
     Close All Browsers
     Open Login Page
-    Log In As Valid Admin    ${QA_SUPPORT_USER}    ${QA_PASSWORD}
+    Log In As Valid Admin
     Open Case By Code    ${CASE_ID}
     Wait Until Element Is Visible    xpath:${entry}    timeout=15s
     Page Should Contain Element    xpath:${entry}    limit=1
@@ -44,7 +44,7 @@ TC-D05-02 Empty And Spaces-Only Notes Cannot Be Added
 *** Keywords ***
 Open Editable QA Case
     Open Login Page
-    Log In As Valid Admin    ${QA_SUPPORT_USER}    ${QA_PASSWORD}
+    Log In As Valid Admin
     Wait Until Element Is Visible    xpath://table[.//th[normalize-space()="Case"]]    timeout=15s
     Wait Until Element Is Not Visible    xpath://td[normalize-space()="Loading support tickets..."]    timeout=15s
     @{elements}=    Get WebElements    ${EDITABLE_CASE_CODES}

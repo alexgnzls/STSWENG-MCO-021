@@ -102,7 +102,7 @@ Delete Test Draft If Present
 
 Open Payroll Periods
     Open Login Page
-    Log In As Valid Admin    ${QA_DISBURSEMENT_USER}    ${QA_PASSWORD}
+    Log In As Valid Admin
     Open Payroll Table
 
 Open Payroll Table

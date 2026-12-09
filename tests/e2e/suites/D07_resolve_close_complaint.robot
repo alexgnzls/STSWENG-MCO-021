@@ -67,7 +67,7 @@ TC-D07-04 A Closed Case Has No Editing Actions
 *** Keywords ***
 Open Login Page And Sign In
     Open Login Page
-    Log In As Valid Admin    ${QA_SUPPORT_USER}    ${QA_PASSWORD}
+    Log In As Valid Admin
 
 Open First QA Case
     [Arguments]    ${status}    ${row_filter}=${EMPTY}    ${exclude}=${EMPTY}    ${require_blank_resolution}=${FALSE}
