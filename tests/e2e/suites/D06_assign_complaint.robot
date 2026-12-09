@@ -7,9 +7,11 @@ Test Teardown     Close All Browsers
 Test Tags         D06
 
 *** Variables ***
-${CASE_ID}          %{D06_CASE_ID=}
-${START_ASSIGNEE}   %{D06_START_ASSIGNEE=}
-${TARGET_ASSIGNEE}  %{D06_TARGET_ASSIGNEE=}
+${VALID_USER}       jwuckert
+${VALID_PASS}       TestPass123!
+${CASE_ID}          TKT-1002-20261206
+${START_ASSIGNEE}   Jarvis Wuckert
+${TARGET_ASSIGNEE}  Patricia Gomez
 ${ASSIGNEE}         xpath://aside//header//span[contains(normalize-space(), ', assigned to')]/following-sibling::button
 ${SEARCH}           css:aside input[placeholder="Type employee name..."]
 ${OPTIONS}          xpath://aside//header//ul/li/button/span[1]
@@ -18,7 +20,7 @@ ${NO_MATCH}         xpath://aside//header//ul/li[normalize-space()="No matching 
 *** Test Cases ***
 TC-D06-01 Assign A Complaint To Another Staff Member
     [Tags]    positive
-    Should Not Be Empty    ${TARGET_ASSIGNEE}    Set D06_TARGET_ASSIGNEE to the other QA employee's display name.
+    Should Not Be Empty    ${TARGET_ASSIGNEE}    Set TARGET_ASSIGNEE to the other QA employee's display name.
     Should Not Be Equal    ${TARGET_ASSIGNEE}    ${START_ASSIGNEE}    ignore_case=True
     Open Employee Picker
     Wait Until Keyword Succeeds    15s    500ms    Find Employee Option    ${START_ASSIGNEE}
@@ -48,15 +50,15 @@ TC-D06-02 Unknown Employee Search Leaves Assignee Unchanged
 
 *** Keywords ***
 Open Assigned QA Complaint
-    Should Match Regexp    ${CASE_ID}    ^(TKT-[0-9]+-[0-9]{8}|[0-9a-fA-F]{8})$    msg=Set D06_CASE_ID to the unique displayed QA Case ID (for example, TKT-1007-20261122).
-    Should Not Be Empty    ${START_ASSIGNEE}    Set D06_START_ASSIGNEE to the starting QA employee's display name.
+    Should Match Regexp    ${CASE_ID}    ^(TKT-[0-9]+-[0-9]{8}|[0-9a-fA-F]{8})$    msg=Set CASE_ID to the unique displayed QA Case ID (for example, TKT-1007-20261122).
+    Should Not Be Empty    ${START_ASSIGNEE}    Set START_ASSIGNEE to the starting QA employee's display name.
     Open Login Page
     Log In As Valid Admin
     Open QA Complaint
     Assignee Should Be    ${START_ASSIGNEE}
 
 Open QA Complaint
-    ${row}=    Set Variable    xpath://tbody/tr[td[1][normalize-space()="${CASE_ID}"]]
+    ${row}=    Set Variable    xpath://tbody/tr[td[1]/div[normalize-space()="${CASE_ID}"]]
     Wait Until Element Is Visible    ${row}    timeout=15s
     Page Should Contain Element    ${row}    limit=1
     Click Element    ${row}

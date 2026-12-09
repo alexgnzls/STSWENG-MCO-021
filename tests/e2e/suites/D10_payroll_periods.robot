@@ -6,12 +6,14 @@ Test Teardown     Close All Browsers
 Test Tags         D10
 
 *** Variables ***
-${START}           %{D10_START_DATE=2026-11-16}
-${END}             %{D10_END_DATE=2026-11-30}
-${EXISTING_START}  %{D10_EXISTING_START_DATE=2026-10-16}
-${EXISTING_END}    %{D10_EXISTING_END_DATE=2026-10-31}
-${OVERLAP_START}   %{D10_OVERLAP_START_DATE=2026-10-20}
-${OVERLAP_END}     %{D10_OVERLAP_END_DATE=2026-10-25}
+${VALID_USER}       cmendoza
+${VALID_PASS}       TestPass123!
+${START}           2026-01-05
+${END}             2026-01-16
+${EXISTING_START}  2026-01-19
+${EXISTING_END}    2026-01-30
+${OVERLAP_START}   2026-01-21
+${OVERLAP_END}     2026-01-23
 ${TABLE}           //section[.//h2[normalize-space()='Payroll Runs']]//table
 ${ROWS}            xpath:${TABLE}/tbody/tr[td[5]]
 ${DIALOG}          xpath://div[@role='dialog' and @aria-label='Create payroll run...']
@@ -58,17 +60,27 @@ TC-D10-03 An Overlapping Payroll Period Is Refused
     ${before}=    Get Element Count    ${ROWS}
     Should Be True    $EXISTING_START < $OVERLAP_START < $OVERLAP_END < $EXISTING_END
     ${existing}=    Payroll Row For Dates    ${EXISTING_START}    ${EXISTING_END}
-    Page Should Contain Element    ${existing}    limit=1
+    Page Should Not Contain Element    ${existing}
     ${overlap}=    Payroll Row For Dates    ${OVERLAP_START}    ${OVERLAP_END}
     Page Should Not Contain Element    ${overlap}
-    Open Create Payroll Form    ${OVERLAP_START}    ${OVERLAP_END}
+    Open Create Payroll Form    ${EXISTING_START}    ${EXISTING_END}
     Click Button    ${SUBMIT}
-    Wait Until Element Contains    ${DIALOG}    Bound on date range overlaps with an existing active payroll.    timeout=15s
-    Click Button    ${CANCEL}
-    Reload Page
-    Open Payroll Table
-    Page Should Contain Element    ${ROWS}    limit=${before}
+    Wait Until Element Is Not Visible    ${DIALOG}    timeout=15s
+    Wait Until Element Is Visible    ${existing}    timeout=15s
+    TRY
+        Open Create Payroll Form    ${OVERLAP_START}    ${OVERLAP_END}
+        Click Button    ${SUBMIT}
+        Wait Until Element Contains    ${DIALOG}    Bound on date range overlaps with an existing active payroll.    timeout=15s
+    FINALLY
+        Reload Page
+        Open Payroll Table
+        Click Element    ${existing}
+        Wait Until Keyword Succeeds    15s    500ms    Element Should Be Enabled    xpath://button[normalize-space()='Delete draft']
+        Click Button    xpath://button[normalize-space()='Delete draft']
+        Wait Until Element Is Not Visible    ${existing}    timeout=15s
+    END
     Page Should Not Contain Element    ${overlap}
+    Page Should Contain Element    ${ROWS}    limit=${before}
 
 *** Keywords ***
 Open Payroll Periods
