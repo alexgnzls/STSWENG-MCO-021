@@ -278,6 +278,27 @@ jobs:
           --outputdir "$RUNNER_TEMP/robot-results/D07"
           tests/e2e/suites/D07_resolve_close_complaint.robot
 
+      - name: D13 Payroll eligibility
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D13"
+          tests/e2e/suites/D13_payroll_eligibility.robot
+
+      - name: D14 Review payroll totals
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D14"
+          tests/e2e/suites/D14_review_payroll_totals.robot
+
+      - name: D15 Payout validation
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D15"
+          tests/e2e/suites/D15_process_aide_payout.robot
+
       # A Robot exit code of zero can still include skipped tests.
       # Require the approved baseline to have actually executed and passed.
       - name: Verify live regression coverage
