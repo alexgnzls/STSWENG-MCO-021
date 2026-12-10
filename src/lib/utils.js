@@ -23,15 +23,17 @@ export const BADGE = {
     'In Review': 'bg-amber-100 text-amber-800',
     Resolved: 'bg-emerald-100 text-emerald-700',
     Closed: 'bg-slate-200 text-slate-600',
-    Draft: 'bg-slate-200 text-slate-600',
+    Draft: 'bg-ink/10 text-ink/70',
     Generated: 'bg-sky-100 text-sky-700',
     Reviewed: 'bg-amber-100 text-amber-800',
-    Processed: 'bg-emerald-100 text-emerald-700',
+    Processed: 'bg-emerald-100 text-emerald-800',
     Pending: 'bg-amber-100 text-amber-800',
     Implemented: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
     Resident: 'bg-sky-50 text-sky-700 border border-sky-200',
     Aide: 'bg-amber-50 text-amber-800 border border-amber-200',
     Urgent: 'bg-red-50 text-red-700 border border-red-200',
+    Approved: 'bg-sky-100 text-sky-800',
+    Rejected: 'bg-red-100 text-red-700',
 }
 
 /*
