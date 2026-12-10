@@ -29,7 +29,7 @@ Verify Filtered Tab Shows Only Status
         Page Should Contain    No ${lower_status} cases right now.
     ELSE
         FOR    ${index}    IN RANGE    1    ${row_count} + 1
-            ${row_status}=    Get Text    css:table tbody tr[tabindex="0"]:nth-child(${index}) td:nth-child(5)
+            ${row_status}=    Get Text    css:table tbody tr[tabindex="0"]:nth-child(${index}) td:nth-child(5) > div > span:first-child
             Should Be Equal As Strings    ${row_status.strip()}    ${expected_status}
         END
     END
@@ -42,7 +42,7 @@ TC-D03-01: Every support case displays a valid lifecycle status in the queue
     ${row_count}=    Get Element Count    css:table tbody tr[tabindex="0"]
     Should Be True   ${row_count} >= 1
     FOR    ${index}    IN RANGE    1    ${row_count} + 1
-        ${status}=    Get Text    css:table tbody tr[tabindex="0"]:nth-child(${index}) td:nth-child(5)
+        ${status}=    Get Text    css:table tbody tr[tabindex="0"]:nth-child(${index}) td:nth-child(5) > div > span:first-child
         List Should Contain Value    ${VALID_STATUSES}    ${status.strip()}
     END
 
@@ -61,7 +61,7 @@ TC-D03-03: Completed status tabs isolate Resolved and Closed cases
 TC-D03-04: Opening a case shows its matching status badge in the drawer header
     [Tags]    positive    D03
     Open Support Queue
-    ${table_status}=    Get Text    css:table tbody tr[tabindex="0"]:first-child td:nth-child(5)
+    ${table_status}=    Get Text    css:table tbody tr[tabindex="0"]:first-child td:nth-child(5) > div > span:first-child
     Click Element       css:table tbody tr[tabindex="0"]:first-child
     Wait Until Element Is Visible     ${CASE_DRAWER}    timeout=5s
     Element Should Contain            ${CASE_DRAWER}//header    ${table_status.strip()}
@@ -72,7 +72,7 @@ TC-D03-05: Starting review transitions an Open case to In Review
     Select Status Tab    Open
     ${open_count}=       Get Element Count    css:table tbody tr[tabindex="0"]
     Skip If              ${open_count} == 0   No Open cases available in test database to transition.
-    ${case_code}=        Get Text    css:table tbody tr[tabindex="0"]:first-child td:nth-child(1)
+    ${case_code}=        Get Text    css:table tbody tr[tabindex="0"]:first-child td:nth-child(1) > div:first-child
     Click Element        css:table tbody tr[tabindex="0"]:first-child
     Wait Until Element Is Visible     ${CASE_DRAWER}    timeout=5s
     Element Should Contain            ${CASE_DRAWER}//header    Open
@@ -81,7 +81,7 @@ TC-D03-05: Starting review transitions an Open case to In Review
     Click Button                      xpath://aside//button[@aria-label="Close case panel"]
     Wait Until Page Does Not Contain Element    ${CASE_DRAWER}    timeout=5s
     Select Status Tab                 In Review
-    Page Should Contain               ${case_code.strip()}
+    Wait Until Element Is Visible    xpath://tbody/tr[td[1]/div[normalize-space()="${case_code}"] and td[5]/div/span[1][normalize-space()="In Review"]]    timeout=10s
 
 TC-D03-06: Top status counters match the filtered row counts for each status
     [Tags]    positive    D03
