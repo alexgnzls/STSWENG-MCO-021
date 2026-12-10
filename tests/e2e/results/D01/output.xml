@@ -334,7 +334,7 @@
 <tag>negative</tag>
 <status status="PASS" start="2026-12-09T17:06:34.886001" elapsed="4.064824"/>
 </test>
-<test id="s1-t5" name="TC-D01-05: Empty username and password are refused" line="41">
+<test id="s1-t5" name="TC-D01-05: Empty username and password are refused" line="42">
 <kw name="Open Login Page" owner="common" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
 <msg time="2026-12-09T17:06:38.952821" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
@@ -392,7 +392,7 @@
 <tag>negative</tag>
 <status status="PASS" start="2026-12-09T17:06:38.951825" elapsed="3.583337"/>
 </test>
-<test id="s1-t6" name="TC-D01-06: Case Sensitivity" line="46">
+<test id="s1-t6" name="TC-D01-06: Case Sensitivity" line="48">
 <kw name="Open Login Page" owner="common" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
 <msg time="2026-12-09T17:06:42.542156" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
@@ -484,7 +484,7 @@
 <tag>negative</tag>
 <status status="PASS" start="2026-12-09T17:06:42.538152" elapsed="3.857157"/>
 </test>
-<test id="s1-t7" name="TC-D01-07: Leading And Trailing Spaces" line="54">
+<test id="s1-t7" name="TC-D01-07: Leading And Trailing Spaces" line="57">
 <kw name="Open Login Page" owner="common" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
 <msg time="2026-12-09T17:06:46.402314" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
@@ -569,7 +569,7 @@
 <tag>negative</tag>
 <status status="PASS" start="2026-12-09T17:06:46.397309" elapsed="3.843413"/>
 </test>
-<test id="s1-t8" name="TC-D01-08: Sign out returns to an empty login form" line="60">
+<test id="s1-t8" name="TC-D01-08: Sign out returns to an empty login form" line="64">
 <kw name="Open Login Page" owner="common" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
 <msg time="2026-12-09T17:06:50.245682" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
@@ -635,7 +635,7 @@
 <status status="PASS" start="2026-12-09T17:06:52.324431" elapsed="0.061621"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
-<arg>Enter an admin credential below.</arg>
+<arg>Enter your administrator credentials to continue.</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
 <status status="PASS" start="2026-12-09T17:06:52.387051" elapsed="0.446113"/>
@@ -662,7 +662,7 @@
 <tag>positive</tag>
 <status status="PASS" start="2026-12-09T17:06:50.242699" elapsed="4.765843"/>
 </test>
-<test id="s1-t9" name="TC-D01-09: Reloading after sign out stays on the login page" line="68">
+<test id="s1-t9" name="TC-D01-09: Reloading after sign out stays on the login page" line="72">
 <kw name="Open Login Page" owner="common" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
 <msg time="2026-12-09T17:06:55.016545" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
@@ -728,7 +728,7 @@
 <status status="PASS" start="2026-12-09T17:06:57.144661" elapsed="0.058999"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
-<arg>Enter an admin credential below.</arg>
+<arg>Enter your administrator credentials to continue.</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
 <status status="PASS" start="2026-12-09T17:06:57.203660" elapsed="0.434179"/>
@@ -758,7 +758,7 @@
 <tag>security</tag>
 <status status="PASS" start="2026-12-09T17:06:55.011539" elapsed="4.989746"/>
 </test>
-<test id="s1-t10" name="TC-D01-10: Wrong password is refused" line="77">
+<test id="s1-t10" name="TC-D01-10: Wrong password is refused" line="81">
 <kw name="Open Login Page" owner="common" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
 <msg time="2026-12-09T17:07:00.005286" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
@@ -837,7 +837,7 @@
 <tag>security</tag>
 <status status="PASS" start="2026-12-09T17:07:00.003287" elapsed="3.792483"/>
 </test>
-<test id="s1-t11" name="TC-D01-11: Browser Back cannot restore dashboard access after sign-out" line="82">
+<test id="s1-t11" name="TC-D01-11: Browser Back cannot restore dashboard access after sign-out" line="87">
 <kw name="Open Login Page" owner="common" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
 <msg time="2026-12-09T17:07:03.802768" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
@@ -922,7 +922,7 @@
 <status status="PASS" start="2026-12-09T17:07:06.323471" elapsed="0.051268"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
-<arg>Enter an admin credential below.</arg>
+<arg>Enter your administrator credentials to continue.</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
 <status status="PASS" start="2026-12-09T17:07:06.375738" elapsed="0.420110"/>
@@ -970,7 +970,7 @@
 <tag>negative</tag>
 <status status="PASS" start="2026-12-09T17:07:03.798768" elapsed="5.219208"/>
 </test>
-<test id="s1-t12" name="TC-D01-14: Signing out in one tab signs the admin out in another tab" line="95">
+<test id="s1-t12" name="TC-D01-14: Signing out in one tab signs the admin out in another tab" line="100">
 <kw name="Open Login Page" owner="common" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
 <msg time="2026-12-09T17:07:09.019986" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5173'.</msg>
@@ -1067,7 +1067,7 @@ Without any arguments.</msg>
 <status status="PASS" start="2026-12-09T17:07:11.303524" elapsed="0.117526"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
-<arg>Enter an admin credential below.</arg>
+<arg>Enter your administrator credentials to continue.</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
 <status status="PASS" start="2026-12-09T17:07:11.421050" elapsed="0.213722"/>
@@ -1078,7 +1078,7 @@ Without any arguments.</msg>
 <status status="PASS" start="2026-12-09T17:07:11.634772" elapsed="0.009003"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
-<arg>Enter an admin credential below.</arg>
+<arg>Enter your administrator credentials to continue.</arg>
 <arg>timeout=10s</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
 <status status="PASS" start="2026-12-09T17:07:11.643775" elapsed="0.009994"/>
