@@ -1,0 +1,1340 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.15.2 on darwin)" generated="2026-12-05T19:04:34.934075" rpa="false" schemaversion="5">
+<suite id="s1" name="D04 admin view" source="/Users/jphonrado/Documents/School/Term 1 A.Y. 26-27/STSWENG/STSWENG-MCO-021/tests/e2e/suites/D04_admin_view.robot">
+<test id="s1-t1" name="TC-D04-01: Opening a ticket shows all five linked record types" line="38">
+<kw name="Open Support Cases" type="SETUP">
+<kw name="Open Login Page" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:35.098573" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5173'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-05T19:04:35.098490" elapsed="0.860048"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-12-05T19:04:35.958881" elapsed="0.333292"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[type="submit"]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:36.292452" elapsed="0.014371"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:35.098224" elapsed="1.208738"/>
+</kw>
+<kw name="Log In As Valid Admin" owner="common">
+<kw name="Log In With" owner="common">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:36.307907" level="INFO">Typing text 'jarvis_wuckert' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:36.307687" elapsed="0.087405"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:36.395321" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-05T19:04:36.403076" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:36.395197" elapsed="0.036101"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:36.431508" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:36.431397" elapsed="0.019935"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<status status="PASS" start="2026-12-05T19:04:36.307454" elapsed="0.143930"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css:header h1</arg>
+<arg>Support cases</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-05T19:04:36.451444" elapsed="0.842177"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:36.307175" elapsed="0.986562"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${TICKET_ROWS}</arg>
+<arg>timeout=15s</arg>
+<arg>error=No support tickets loaded. Check the Supabase keys in .env.local and that tickets exist.</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:37.293874" elapsed="1.681994"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:35.098092" elapsed="3.877849"/>
+</kw>
+<kw name="Open Ticket At Row">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-05T19:04:38.976557" level="INFO">${cells} = (//tbody/tr[count(td)=7])[1]</msg>
+<var>${cells}</var>
+<arg>(//tbody/tr[count(td)=7])[${row}]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-05T19:04:38.976330" elapsed="0.000243"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:38.981997" level="INFO">${code} = TKT-1007-20261123</msg>
+<var>${code}</var>
+<arg>xpath:${cells}/td[1]/div[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:38.976626" elapsed="0.005398"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:38.987279" level="INFO">${category} = Booking Issue</msg>
+<var>${category}</var>
+<arg>xpath:${cells}/td[3]/div[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:38.982090" elapsed="0.005212"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:38.987559" level="INFO">Clicking element 'xpath:(//tbody/tr[count(td)=7])[1]'.</msg>
+<arg>xpath:${cells}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:38.987433" elapsed="0.037078"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${DRAWER}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:39.024641" elapsed="0.005575"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:39.039700" level="INFO">Element 'xpath://aside[.//button[@aria-label="Close case panel"]]//header' contains text 'Booking Issue'.</msg>
+<arg>${DRAWER}//header</arg>
+<arg>${category}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-05T19:04:39.030337" elapsed="0.009405"/>
+</kw>
+<return>
+<value>${code}</value>
+<status status="PASS" start="2026-12-05T19:04:39.039785" elapsed="0.000053"/>
+</return>
+<arg>1</arg>
+<doc>Clicks the ticket in the given table row (1 = first), checks the panel
+opened for that ticket (same category), and returns its case code.</doc>
+<status status="PASS" start="2026-12-05T19:04:38.976155" elapsed="0.063737"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:39.045110" level="INFO">Element 'xpath://aside[.//button[@aria-label="Close case panel"]]' contains text 'Linked records'.</msg>
+<arg>${DRAWER}</arg>
+<arg>Linked records</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-05T19:04:39.040011" elapsed="0.005140"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:39.048109" level="INFO">Current page contains element 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="Resident"]'.</msg>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]</arg>
+<arg>message=The "${label}" row is missing from Linked records</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:39.045364" elapsed="0.002781"/>
+</kw>
+<var name="${label}">Resident</var>
+<status status="PASS" start="2026-12-05T19:04:39.045310" elapsed="0.002864"/>
+</iter>
+<iter>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:39.050468" level="INFO">Current page contains element 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="Aide"]'.</msg>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]</arg>
+<arg>message=The "${label}" row is missing from Linked records</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:39.048286" elapsed="0.002203"/>
+</kw>
+<var name="${label}">Aide</var>
+<status status="PASS" start="2026-12-05T19:04:39.048237" elapsed="0.002269"/>
+</iter>
+<iter>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:39.052879" level="INFO">Current page contains element 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="Booking"]'.</msg>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]</arg>
+<arg>message=The "${label}" row is missing from Linked records</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:39.050576" elapsed="0.002322"/>
+</kw>
+<var name="${label}">Booking</var>
+<status status="PASS" start="2026-12-05T19:04:39.050540" elapsed="0.002389"/>
+</iter>
+<iter>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:39.121879" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-05T19:04:39.121964" level="FAIL">The "jarvisWUCKERT.supportroperty" row is missing from Linked records</msg>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]</arg>
+<arg>message=The "${label}" row is missing from Linked records</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="FAIL" start="2026-12-05T19:04:39.052994" elapsed="0.075706">The "jarvisWUCKERT.supportroperty" row is missing from Linked records</status>
+</kw>
+<var name="${label}">jarvisWUCKERT.supportroperty</var>
+<status status="FAIL" start="2026-12-05T19:04:39.052961" elapsed="0.075789">The "jarvisWUCKERT.supportroperty" row is missing from Linked records</status>
+</iter>
+<var>${label}</var>
+<value>@{LINK_LABELS}</value>
+<status status="FAIL" start="2026-12-05T19:04:39.045219" elapsed="0.083560">The "jarvisWUCKERT.supportroperty" row is missing from Linked records</status>
+</for>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-05T19:04:39.128928" elapsed="0.074079"/>
+</kw>
+<tag>D04</tag>
+<tag>positive</tag>
+<status status="FAIL" start="2026-12-05T19:04:35.097766" elapsed="4.105315">The "jarvisWUCKERT.supportroperty" row is missing from Linked records</status>
+</test>
+<test id="s1-t2" name="TC-D04-02: A known ticket shows its category, complaint and linked records" line="47">
+<kw name="Open Support Cases" type="SETUP">
+<kw name="Open Login Page" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:39.203702" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5173'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-05T19:04:39.203628" elapsed="0.519250"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-12-05T19:04:39.723270" elapsed="0.330814"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[type="submit"]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:40.054348" elapsed="0.012481"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:39.203506" elapsed="0.863453"/>
+</kw>
+<kw name="Log In As Valid Admin" owner="common">
+<kw name="Log In With" owner="common">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:40.067900" level="INFO">Typing text 'jarvis_wuckert' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:40.067694" elapsed="0.080233"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:40.148159" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-05T19:04:40.156555" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:40.148033" elapsed="0.036939"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:40.185163" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:40.185062" elapsed="0.018504"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<status status="PASS" start="2026-12-05T19:04:40.067468" elapsed="0.136151"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css:header h1</arg>
+<arg>Support cases</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-05T19:04:40.203675" elapsed="0.635939"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:40.067181" elapsed="0.772509"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${TICKET_ROWS}</arg>
+<arg>timeout=15s</arg>
+<arg>error=No support tickets loaded. Check the Supabase keys in .env.local and that tickets exist.</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:40.839789" elapsed="0.632374"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:39.203421" elapsed="2.268909"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-05T19:04:41.473246" level="INFO">${row} = xpath://tbody/tr[td[1]/div[1][normalize-space()="TKT-1012-20261122"]]</msg>
+<var>${row}</var>
+<arg>xpath://tbody/tr[td[1]/div[1][normalize-space()="${CASE_ID}"]]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.472707" elapsed="0.000566"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:41.478959" level="INFO">Current page contains element 'xpath://tbody/tr[td[1]/div[1][normalize-space()="TKT-1012-20261122"]]'.</msg>
+<arg>${row}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.473830" elapsed="0.005212"/>
+</kw>
+<msg time="2026-12-05T19:04:41.479166" level="INFO">${found} = True</msg>
+<var>${found}</var>
+<arg>Page Should Contain Element</arg>
+<arg>${row}</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.473422" elapsed="0.005761"/>
+</kw>
+<kw name="Skip If" owner="BuiltIn">
+<arg>not ${found}</arg>
+<arg>Ticket ${CASE_ID} is not in the list. If the database was re-seeded, set D04_CASE_ID (and the other D04_ values) to a ticket that exists.</arg>
+<doc>Conditionally stops the current test or task and sets its status to SKIP.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.479363" elapsed="0.000433"/>
+</kw>
+<kw name="Page Should Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:41.483873" level="INFO">Current page contains 1 element(s).</msg>
+<arg>${row}</arg>
+<arg>limit=1</arg>
+<arg>message=More than one row has the case code ${CASE_ID}</arg>
+<doc>Verifies that element ``locator`` is found on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.479922" elapsed="0.004017"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:41.484587" level="INFO">Clicking element 'xpath://tbody/tr[td[1]/div[1][normalize-space()="TKT-1012-20261122"]]'.</msg>
+<arg>${row}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.484183" elapsed="0.053025"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${DRAWER}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.537466" elapsed="0.009716"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:41.547470" level="INFO">Verifying element 'xpath://aside[.//button[@aria-label="Close case panel"]]//h2' contains exact text 'TKT-1012-20261122'.</msg>
+<arg>${DRAWER}//h2</arg>
+<arg>${CASE_ID}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.547330" elapsed="0.004531"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-05T19:04:41.552311" level="INFO">&amp;{expected} = { Resident= | Aide=Ryan Nathan Paguila III. | Booking= | Property= | Transaction= }</msg>
+<var>&amp;{expected}</var>
+<arg>Resident=${EXPECTED_RESIDENT}</arg>
+<arg>Aide=${EXPECTED_AIDE}</arg>
+<arg>Booking=${EXPECTED_BOOKING}</arg>
+<arg>Property=${EXPECTED_PROPERTY}</arg>
+<arg>Transaction=${EXPECTED_TRANSACTION}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.552003" elapsed="0.000321"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Linked Record">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:41.557457" level="INFO">${value} = Maria Santos</msg>
+<var>${value}</var>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]/following-sibling::dd</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.552787" elapsed="0.004688"/>
+</kw>
+<return>
+<value>${value}</value>
+<status status="PASS" start="2026-12-05T19:04:41.557512" elapsed="0.000036"/>
+</return>
+<msg time="2026-12-05T19:04:41.557599" level="INFO">${actual} = Maria Santos</msg>
+<var>${actual}</var>
+<arg>${label}</arg>
+<status status="PASS" start="2026-12-05T19:04:41.552671" elapsed="0.004936"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-05T19:04:41.557804" level="INFO">TKT-1012-20261122 Resident: Maria Santos</msg>
+<arg>${CASE_ID} ${label}: ${actual}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.557683" elapsed="0.000136"/>
+</kw>
+<if>
+<branch type="IF" condition="$expected[$label]">
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<arg>Should Be Equal</arg>
+<arg>${actual}</arg>
+<arg>${expected}[${label}]</arg>
+<arg>msg=${label} shows "${actual}", expected "${expected}[${label}]"</arg>
+<arg>values=False</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="NOT RUN" start="2026-12-05T19:04:41.557998" elapsed="0.000009"/>
+</kw>
+<status status="NOT RUN" start="2026-12-05T19:04:41.557860" elapsed="0.000164"/>
+</branch>
+<status status="PASS" start="2026-12-05T19:04:41.557847" elapsed="0.000190"/>
+</if>
+<var name="${label}">Resident</var>
+<status status="PASS" start="2026-12-05T19:04:41.552588" elapsed="0.005457"/>
+</iter>
+<iter>
+<kw name="Get Linked Record">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:41.562459" level="INFO">${value} = Ryan Nathan Paguila III.</msg>
+<var>${value}</var>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]/following-sibling::dd</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.558220" elapsed="0.004259"/>
+</kw>
+<return>
+<value>${value}</value>
+<status status="PASS" start="2026-12-05T19:04:41.562518" elapsed="0.000033"/>
+</return>
+<msg time="2026-12-05T19:04:41.562626" level="INFO">${actual} = Ryan Nathan Paguila III.</msg>
+<var>${actual}</var>
+<arg>${label}</arg>
+<status status="PASS" start="2026-12-05T19:04:41.558138" elapsed="0.004499"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-05T19:04:41.562885" level="INFO">TKT-1012-20261122 Aide: Ryan Nathan Paguila III.</msg>
+<arg>${CASE_ID} ${label}: ${actual}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.562716" elapsed="0.000194"/>
+</kw>
+<if>
+<branch type="IF" condition="$expected[$label]">
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${actual}</arg>
+<arg>${expected}[${label}]</arg>
+<arg>msg=${label} shows "${actual}", expected "${expected}[${label}]"</arg>
+<arg>values=False</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.563199" elapsed="0.000137"/>
+</kw>
+<arg>Should Be Equal</arg>
+<arg>${actual}</arg>
+<arg>${expected}[${label}]</arg>
+<arg>msg=${label} shows "${actual}", expected "${expected}[${label}]"</arg>
+<arg>values=False</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.563064" elapsed="0.000296"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:41.562952" elapsed="0.000425"/>
+</branch>
+<status status="PASS" start="2026-12-05T19:04:41.562941" elapsed="0.000452"/>
+</if>
+<var name="${label}">Aide</var>
+<status status="PASS" start="2026-12-05T19:04:41.558098" elapsed="0.005303"/>
+</iter>
+<iter>
+<kw name="Get Linked Record">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:41.567955" level="INFO">${value} = BK-1002-20261122</msg>
+<var>${value}</var>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]/following-sibling::dd</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.563579" elapsed="0.004390"/>
+</kw>
+<return>
+<value>${value}</value>
+<status status="PASS" start="2026-12-05T19:04:41.567996" elapsed="0.000018"/>
+</return>
+<msg time="2026-12-05T19:04:41.568056" level="INFO">${actual} = BK-1002-20261122</msg>
+<var>${actual}</var>
+<arg>${label}</arg>
+<status status="PASS" start="2026-12-05T19:04:41.563493" elapsed="0.004570"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-12-05T19:04:41.568220" level="INFO">TKT-1012-20261122 Booking: BK-1002-20261122</msg>
+<arg>${CASE_ID} ${label}: ${actual}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.568125" elapsed="0.000114"/>
+</kw>
+<if>
+<branch type="IF" condition="$expected[$label]">
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<arg>Should Be Equal</arg>
+<arg>${actual}</arg>
+<arg>${expected}[${label}]</arg>
+<arg>msg=${label} shows "${actual}", expected "${expected}[${label}]"</arg>
+<arg>values=False</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="NOT RUN" start="2026-12-05T19:04:41.568358" elapsed="0.000008"/>
+</kw>
+<status status="NOT RUN" start="2026-12-05T19:04:41.568264" elapsed="0.000121"/>
+</branch>
+<status status="PASS" start="2026-12-05T19:04:41.568258" elapsed="0.000138"/>
+</if>
+<var name="${label}">Booking</var>
+<status status="PASS" start="2026-12-05T19:04:41.563452" elapsed="0.004951"/>
+</iter>
+<iter>
+<kw name="Get Linked Record">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:41.635884" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-05T19:04:41.635958" level="FAIL">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</msg>
+<var>${value}</var>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]/following-sibling::dd</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="FAIL" start="2026-12-05T19:04:41.568555" elapsed="0.068306">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</kw>
+<return>
+<value>${value}</value>
+<status status="NOT RUN" start="2026-12-05T19:04:41.636906" elapsed="0.000013"/>
+</return>
+<var>${actual}</var>
+<arg>${label}</arg>
+<status status="FAIL" start="2026-12-05T19:04:41.568482" elapsed="0.068480">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>${CASE_ID} ${label}: ${actual}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-12-05T19:04:41.637036" elapsed="0.000010"/>
+</kw>
+<if>
+<branch type="IF" condition="$expected[$label]">
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<arg>Should Be Equal</arg>
+<arg>${actual}</arg>
+<arg>${expected}[${label}]</arg>
+<arg>msg=${label} shows "${actual}", expected "${expected}[${label}]"</arg>
+<arg>values=False</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="NOT RUN" start="2026-12-05T19:04:41.637120" elapsed="0.000007"/>
+</kw>
+<status status="NOT RUN" start="2026-12-05T19:04:41.637082" elapsed="0.000058"/>
+</branch>
+<status status="NOT RUN" start="2026-12-05T19:04:41.637075" elapsed="0.000075"/>
+</if>
+<var name="${label}">jarvisWUCKERT.supportroperty</var>
+<status status="FAIL" start="2026-12-05T19:04:41.568446" elapsed="0.068716">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</iter>
+<var>${label}</var>
+<value>@{LINK_LABELS}</value>
+<status status="FAIL" start="2026-12-05T19:04:41.552404" elapsed="0.084779">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</for>
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<arg>Element Should Contain</arg>
+<arg>${DRAWER}//header</arg>
+<arg>${EXPECTED_CATEGORY}</arg>
+<arg>message=The panel header does not show the category "${EXPECTED_CATEGORY}"</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="NOT RUN" start="2026-12-05T19:04:41.637250" elapsed="0.000008"/>
+</kw>
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<arg>Element Should Contain</arg>
+<arg>${DRAWER}</arg>
+<arg>${EXPECTED_COMPLAINT}</arg>
+<arg>message=The complaint does not contain "${EXPECTED_COMPLAINT}"</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="NOT RUN" start="2026-12-05T19:04:41.637425" elapsed="0.000016"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.637566" elapsed="0.074548"/>
+</kw>
+<tag>D04</tag>
+<tag>positive</tag>
+<status status="FAIL" start="2026-12-05T19:04:39.203238" elapsed="2.508949">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</test>
+<test id="s1-t3" name="TC-D04-03: No ticket shows a missing or raw-ID linked record" line="72">
+<kw name="Open Support Cases" type="SETUP">
+<kw name="Open Login Page" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:41.712955" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5173'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-05T19:04:41.712885" elapsed="0.511207"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-12-05T19:04:42.224469" elapsed="0.339983"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[type="submit"]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:42.564821" elapsed="0.013149"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:41.712762" elapsed="0.865378"/>
+</kw>
+<kw name="Log In As Valid Admin" owner="common">
+<kw name="Log In With" owner="common">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:42.579042" level="INFO">Typing text 'jarvis_wuckert' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:42.578869" elapsed="0.083952"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:42.663051" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-05T19:04:42.670924" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:42.662921" elapsed="0.035359"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:42.698474" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:42.698374" elapsed="0.018465"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<status status="PASS" start="2026-12-05T19:04:42.578672" elapsed="0.138229"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css:header h1</arg>
+<arg>Support cases</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-05T19:04:42.716971" elapsed="0.419297"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:42.578411" elapsed="0.557977"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${TICKET_ROWS}</arg>
+<arg>timeout=15s</arg>
+<arg>error=No support tickets loaded. Check the Supabase keys in .env.local and that tickets exist.</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.136499" elapsed="0.208183"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:41.712673" elapsed="1.632089"/>
+</kw>
+<kw name="Get Element Count" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.348248" level="INFO">${rows} = 40</msg>
+<var>${rows}</var>
+<arg>${TICKET_ROWS}</arg>
+<doc>Returns the number of elements matching ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.344927" elapsed="0.003351"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-05T19:04:43.348708" level="INFO">${end} = 41</msg>
+<var>${end}</var>
+<arg>${rows} + 1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.348409" elapsed="0.000314"/>
+</kw>
+<for flavor="IN RANGE">
+<iter>
+<kw name="Open Ticket At Row">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-05T19:04:43.349321" level="INFO">${cells} = (//tbody/tr[count(td)=7])[1]</msg>
+<var>${cells}</var>
+<arg>(//tbody/tr[count(td)=7])[${row}]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.349178" elapsed="0.000164"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.355543" level="INFO">${code} = TKT-1007-20261123</msg>
+<var>${code}</var>
+<arg>xpath:${cells}/td[1]/div[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.349400" elapsed="0.006168"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.360869" level="INFO">${category} = Booking Issue</msg>
+<var>${category}</var>
+<arg>xpath:${cells}/td[3]/div[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.355701" elapsed="0.005188"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.361083" level="INFO">Clicking element 'xpath:(//tbody/tr[count(td)=7])[1]'.</msg>
+<arg>xpath:${cells}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.360979" elapsed="0.032420"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${DRAWER}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.393501" elapsed="0.006081"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.414361" level="INFO">Element 'xpath://aside[.//button[@aria-label="Close case panel"]]//header' contains text 'Booking Issue'.</msg>
+<arg>${DRAWER}//header</arg>
+<arg>${category}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.399690" elapsed="0.014711"/>
+</kw>
+<return>
+<value>${code}</value>
+<status status="PASS" start="2026-12-05T19:04:43.414436" elapsed="0.000031"/>
+</return>
+<msg time="2026-12-05T19:04:43.414525" level="INFO">${code} = TKT-1007-20261123</msg>
+<var>${code}</var>
+<arg>${i}</arg>
+<doc>Clicks the ticket in the given table row (1 = first), checks the panel
+opened for that ticket (same category), and returns its case code.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.349041" elapsed="0.065492"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Get Linked Record">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.418891" level="INFO">${value} = Maria Santos</msg>
+<var>${value}</var>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]/following-sibling::dd</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.414753" elapsed="0.004150"/>
+</kw>
+<return>
+<value>${value}</value>
+<status status="PASS" start="2026-12-05T19:04:43.418930" elapsed="0.000014"/>
+</return>
+<msg time="2026-12-05T19:04:43.418981" level="INFO">${value} = Maria Santos</msg>
+<var>${value}</var>
+<arg>${label}</arg>
+<status status="PASS" start="2026-12-05T19:04:43.414665" elapsed="0.004323"/>
+</kw>
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<kw name="Linked Record Should Be Readable">
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-05T19:04:43.419435" level="INFO">Length is 12.</msg>
+<arg>${value}</arg>
+<arg>msg=${code}: ${label} is empty</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.419266" elapsed="0.000183"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>N/A</arg>
+<arg>msg=${code}: ${label} shows N/A</arg>
+<arg>values=False</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.419492" elapsed="0.000106"/>
+</kw>
+<kw name="Should Not Match Regexp" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>${UUID_PATTERN}</arg>
+<arg>msg=${code}: ${label} shows a raw ID (${value})</arg>
+<arg>values=False</arg>
+<doc>Fails if the `string` matches the regular expression `pattern`.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.419632" elapsed="0.000153"/>
+</kw>
+<arg>${code}</arg>
+<arg>${label}</arg>
+<arg>${value}</arg>
+<status status="PASS" start="2026-12-05T19:04:43.419178" elapsed="0.000667"/>
+</kw>
+<arg>Linked Record Should Be Readable</arg>
+<arg>${code}</arg>
+<arg>${label}</arg>
+<arg>${value}</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.419039" elapsed="0.000836"/>
+</kw>
+<var name="${label}">Resident</var>
+<status status="PASS" start="2026-12-05T19:04:43.414612" elapsed="0.005279"/>
+</iter>
+<iter>
+<kw name="Get Linked Record">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.423917" level="INFO">${value} = Ryan Nathan Paguila III.</msg>
+<var>${value}</var>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]/following-sibling::dd</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.420070" elapsed="0.003858"/>
+</kw>
+<return>
+<value>${value}</value>
+<status status="PASS" start="2026-12-05T19:04:43.423948" elapsed="0.000014"/>
+</return>
+<msg time="2026-12-05T19:04:43.423995" level="INFO">${value} = Ryan Nathan Paguila III.</msg>
+<var>${value}</var>
+<arg>${label}</arg>
+<status status="PASS" start="2026-12-05T19:04:43.419991" elapsed="0.004011"/>
+</kw>
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<kw name="Linked Record Should Be Readable">
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-05T19:04:43.424307" level="INFO">Length is 24.</msg>
+<arg>${value}</arg>
+<arg>msg=${code}: ${label} is empty</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.424221" elapsed="0.000100"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>N/A</arg>
+<arg>msg=${code}: ${label} shows N/A</arg>
+<arg>values=False</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.424357" elapsed="0.000100"/>
+</kw>
+<kw name="Should Not Match Regexp" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>${UUID_PATTERN}</arg>
+<arg>msg=${code}: ${label} shows a raw ID (${value})</arg>
+<arg>values=False</arg>
+<doc>Fails if the `string` matches the regular expression `pattern`.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.424488" elapsed="0.000105"/>
+</kw>
+<arg>${code}</arg>
+<arg>${label}</arg>
+<arg>${value}</arg>
+<status status="PASS" start="2026-12-05T19:04:43.424144" elapsed="0.000475"/>
+</kw>
+<arg>Linked Record Should Be Readable</arg>
+<arg>${code}</arg>
+<arg>${label}</arg>
+<arg>${value}</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.424040" elapsed="0.000593"/>
+</kw>
+<var name="${label}">Aide</var>
+<status status="PASS" start="2026-12-05T19:04:43.419942" elapsed="0.004705"/>
+</iter>
+<iter>
+<kw name="Get Linked Record">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.428535" level="INFO">${value} = BK-1001-20261122</msg>
+<var>${value}</var>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]/following-sibling::dd</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.424770" elapsed="0.003776"/>
+</kw>
+<return>
+<value>${value}</value>
+<status status="PASS" start="2026-12-05T19:04:43.428565" elapsed="0.000013"/>
+</return>
+<msg time="2026-12-05T19:04:43.428641" level="INFO">${value} = BK-1001-20261122</msg>
+<var>${value}</var>
+<arg>${label}</arg>
+<status status="PASS" start="2026-12-05T19:04:43.424708" elapsed="0.003942"/>
+</kw>
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<kw name="Linked Record Should Be Readable">
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-05T19:04:43.428951" level="INFO">Length is 16.</msg>
+<arg>${value}</arg>
+<arg>msg=${code}: ${label} is empty</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.428864" elapsed="0.000102"/>
+</kw>
+<kw name="Should Not Be Equal" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>N/A</arg>
+<arg>msg=${code}: ${label} shows N/A</arg>
+<arg>values=False</arg>
+<doc>Fails if the given objects are equal.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.429007" elapsed="0.000095"/>
+</kw>
+<kw name="Should Not Match Regexp" owner="BuiltIn">
+<arg>${value}</arg>
+<arg>${UUID_PATTERN}</arg>
+<arg>msg=${code}: ${label} shows a raw ID (${value})</arg>
+<arg>values=False</arg>
+<doc>Fails if the `string` matches the regular expression `pattern`.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.429132" elapsed="0.000089"/>
+</kw>
+<arg>${code}</arg>
+<arg>${label}</arg>
+<arg>${value}</arg>
+<status status="PASS" start="2026-12-05T19:04:43.428788" elapsed="0.000452"/>
+</kw>
+<arg>Linked Record Should Be Readable</arg>
+<arg>${code}</arg>
+<arg>${label}</arg>
+<arg>${value}</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.428691" elapsed="0.000563"/>
+</kw>
+<var name="${label}">Booking</var>
+<status status="PASS" start="2026-12-05T19:04:43.424676" elapsed="0.004589"/>
+</iter>
+<iter>
+<kw name="Get Linked Record">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.498086" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-05T19:04:43.498185" level="FAIL">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</msg>
+<var>${value}</var>
+<arg>${DRAWER}//dt[normalize-space()="${label}"]/following-sibling::dd</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="FAIL" start="2026-12-05T19:04:43.429393" elapsed="0.069204">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</kw>
+<return>
+<value>${value}</value>
+<status status="NOT RUN" start="2026-12-05T19:04:43.498639" elapsed="0.000013"/>
+</return>
+<var>${value}</var>
+<arg>${label}</arg>
+<status status="FAIL" start="2026-12-05T19:04:43.429331" elapsed="0.069362">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</kw>
+<kw name="Run Keyword And Continue On Failure" owner="BuiltIn">
+<arg>Linked Record Should Be Readable</arg>
+<arg>${code}</arg>
+<arg>${label}</arg>
+<arg>${value}</arg>
+<doc>Runs the keyword and continues execution even if a failure occurs.</doc>
+<status status="NOT RUN" start="2026-12-05T19:04:43.498755" elapsed="0.000011"/>
+</kw>
+<var name="${label}">jarvisWUCKERT.supportroperty</var>
+<status status="FAIL" start="2026-12-05T19:04:43.429299" elapsed="0.069483">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</iter>
+<var>${label}</var>
+<value>@{LINK_LABELS}</value>
+<status status="FAIL" start="2026-12-05T19:04:43.414562" elapsed="0.084242">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</for>
+<kw name="Close Case Drawer">
+<status status="NOT RUN" start="2026-12-05T19:04:43.498865" elapsed="0.000010"/>
+</kw>
+<var name="${i}">1</var>
+<status status="FAIL" start="2026-12-05T19:04:43.348922" elapsed="0.149966">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</iter>
+<var>${i}</var>
+<value>1</value>
+<value>${end}</value>
+<status status="FAIL" start="2026-12-05T19:04:43.348786" elapsed="0.150124">Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</for>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.499069" elapsed="0.071562"/>
+</kw>
+<doc>Opens every ticket and checks that all five linked records show a
+readable value, not an empty field, "N/A", or a raw UUID. Lists every
+problem it finds, not just the first.
+Known bug (5 Dec 2026): some seed tickets still lack a linked resident,
+booking or condo address (TKT-1021-20261123 showed Property = N/A, and the
+legacy TKT-1000-202611xx tickets have no links). Remove the known-bug and
+robot:skip-on-failure tags once every ticket shows all five records.</doc>
+<tag>D04</tag>
+<tag>known-bug</tag>
+<tag>negative</tag>
+<tag>robot:skip-on-failure</tag>
+<status status="SKIP" start="2026-12-05T19:04:41.712353" elapsed="1.858342">Failed test skipped using 'robot:skip-on-failure' tag.
+
+Original failure:
+Element with locator 'xpath://aside[.//button[@aria-label="Close case panel"]]//dt[normalize-space()="jarvisWUCKERT.supportroperty"]/following-sibling::dd' not found.</status>
+</test>
+<test id="s1-t4" name="TC-D04-04: The complaint text is shown and the panel can be closed" line="92">
+<kw name="Open Support Cases" type="SETUP">
+<kw name="Open Login Page" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:43.571280" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5173'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-05T19:04:43.571211" elapsed="0.507626"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-12-05T19:04:44.079327" elapsed="0.338882"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[type="submit"]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:44.418652" elapsed="0.012994"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:43.571084" elapsed="0.860712"/>
+</kw>
+<kw name="Log In As Valid Admin" owner="common">
+<kw name="Log In With" owner="common">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:44.432747" level="INFO">Typing text 'jarvis_wuckert' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:44.432554" elapsed="0.086087"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:44.518864" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-05T19:04:44.526779" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:44.518747" elapsed="0.035778"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:44.554722" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:44.554620" elapsed="0.018767"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<status status="PASS" start="2026-12-05T19:04:44.432344" elapsed="0.141093"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css:header h1</arg>
+<arg>Support cases</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-05T19:04:44.573499" elapsed="0.422281"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:44.432056" elapsed="0.563791"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${TICKET_ROWS}</arg>
+<arg>timeout=15s</arg>
+<arg>error=No support tickets loaded. Check the Supabase keys in .env.local and that tickets exist.</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:44.995931" elapsed="0.423202"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:43.570996" elapsed="1.848271"/>
+</kw>
+<kw name="Open Ticket At Row">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-05T19:04:45.420261" level="INFO">${cells} = (//tbody/tr[count(td)=7])[1]</msg>
+<var>${cells}</var>
+<arg>(//tbody/tr[count(td)=7])[${row}]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.419897" elapsed="0.000389"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:45.438471" level="INFO">${code} = TKT-1007-20261123</msg>
+<var>${code}</var>
+<arg>xpath:${cells}/td[1]/div[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.420365" elapsed="0.018140"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:45.445438" level="INFO">${category} = Booking Issue</msg>
+<var>${category}</var>
+<arg>xpath:${cells}/td[3]/div[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.438634" elapsed="0.006826"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:45.445714" level="INFO">Clicking element 'xpath:(//tbody/tr[count(td)=7])[1]'.</msg>
+<arg>xpath:${cells}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.445591" elapsed="0.036468"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${DRAWER}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.482148" elapsed="0.010162"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:45.497503" level="INFO">Element 'xpath://aside[.//button[@aria-label="Close case panel"]]//header' contains text 'Booking Issue'.</msg>
+<arg>${DRAWER}//header</arg>
+<arg>${category}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.492403" elapsed="0.005131"/>
+</kw>
+<return>
+<value>${code}</value>
+<status status="PASS" start="2026-12-05T19:04:45.497569" elapsed="0.000032"/>
+</return>
+<arg>1</arg>
+<doc>Clicks the ticket in the given table row (1 = first), checks the panel
+opened for that ticket (same category), and returns its case code.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.419607" elapsed="0.078040"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:45.501801" level="INFO">${complaint} = Promo voucher code was rejected at checkout despite meeting the minimum spend requirement.</msg>
+<var>${complaint}</var>
+<arg>${DRAWER}//h3[normalize-space()="Complaint"]/following-sibling::p</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.497726" elapsed="0.004091"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-05T19:04:45.502034" level="INFO">Length is 90.</msg>
+<arg>${complaint}</arg>
+<arg>msg=The complaint description is empty</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.501898" elapsed="0.000151"/>
+</kw>
+<kw name="Close Case Drawer">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:45.502256" level="INFO">Clicking button 'xpath://button[@aria-label="Close case panel"]'.</msg>
+<arg>${CLOSE_DRAWER}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.502199" elapsed="0.031611"/>
+</kw>
+<kw name="Wait Until Page Does Not Contain Element" owner="SeleniumLibrary">
+<arg>${DRAWER}</arg>
+<arg>timeout=5s</arg>
+<doc>Waits until the element ``locator`` disappears from the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.533906" elapsed="0.001732"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:45.502122" elapsed="0.033546"/>
+</kw>
+<kw name="Page Should Not Contain Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:45.537230" level="INFO">Current page does not contain element 'xpath://aside[.//button[@aria-label="Close case panel"]]'.</msg>
+<arg>${DRAWER}</arg>
+<doc>Verifies that element ``locator`` is not found on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.535740" elapsed="0.001509"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.537338" elapsed="0.070643"/>
+</kw>
+<tag>D04</tag>
+<tag>positive</tag>
+<status status="PASS" start="2026-12-05T19:04:43.570832" elapsed="2.037222"/>
+</test>
+<test id="s1-t5" name="TC-D04-05: A ticket can be opened with the keyboard" line="100">
+<kw name="Open Support Cases" type="SETUP">
+<kw name="Open Login Page" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:45.608820" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5173'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-05T19:04:45.608741" elapsed="0.511988"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-12-05T19:04:46.121303" elapsed="0.337902"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[type="submit"]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:46.459598" elapsed="0.012837"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:45.608596" elapsed="0.863968"/>
+</kw>
+<kw name="Log In As Valid Admin" owner="common">
+<kw name="Log In With" owner="common">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:46.473506" level="INFO">Typing text 'jarvis_wuckert' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:46.473318" elapsed="0.077230"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:46.550771" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-05T19:04:46.558734" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:46.550646" elapsed="0.035727"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:46.586560" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:46.586464" elapsed="0.021019"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<status status="PASS" start="2026-12-05T19:04:46.473109" elapsed="0.134426"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css:header h1</arg>
+<arg>Support cases</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-05T19:04:46.607589" elapsed="0.633274"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:46.472824" elapsed="0.768124"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${TICKET_ROWS}</arg>
+<arg>timeout=15s</arg>
+<arg>error=No support tickets loaded. Check the Supabase keys in .env.local and that tickets exist.</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:47.241061" elapsed="0.208948"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:45.608478" elapsed="1.841624"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:47.456679" level="INFO">${code} = TKT-1007-20261123</msg>
+<var>${code}</var>
+<arg>xpath:(//tbody/tr[count(td)=7])[1]/td[1]/div[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:47.450277" elapsed="0.006429"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:47.457024" level="INFO">Sending key(s) ('RETURN',) to xpath:(//tbody/tr[count(td)=7])[1] element.</msg>
+<msg time="2026-12-05T19:04:47.763737" level="INFO">Pressing special key RETURN to element.</msg>
+<msg time="2026-12-05T19:04:47.763816" level="INFO">Releasing special key RETURN.</msg>
+<arg>xpath:(//tbody/tr[count(td)=7])[1]</arg>
+<arg>RETURN</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-12-05T19:04:47.456870" elapsed="0.326639"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${DRAWER}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:47.783658" elapsed="0.004999"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:47.788850" level="INFO">Verifying element 'xpath://aside[.//button[@aria-label="Close case panel"]]//h2' contains exact text 'TKT-1007-20261123'.</msg>
+<arg>${DRAWER}//h2</arg>
+<arg>${code}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-05T19:04:47.788743" elapsed="0.004980"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-05T19:04:47.793900" elapsed="0.073100"/>
+</kw>
+<tag>accessibility</tag>
+<tag>D04</tag>
+<tag>positive</tag>
+<status status="PASS" start="2026-12-05T19:04:45.608224" elapsed="2.258843"/>
+</test>
+<test id="s1-t6" name="TC-D04-06: The panel shows the same case code as the table" line="107">
+<kw name="Open Support Cases" type="SETUP">
+<kw name="Open Login Page" owner="common">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:47.867698" level="INFO">Opening browser 'Chrome' to base url 'http://localhost:5173'.</msg>
+<arg>${BASE_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-05T19:04:47.867631" elapsed="0.524539"/>
+</kw>
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1280</arg>
+<arg>900</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2026-12-05T19:04:48.392539" elapsed="0.340224"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>css:button[type="submit"]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:48.733249" elapsed="0.012618"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:47.867504" elapsed="0.878512"/>
+</kw>
+<kw name="Log In As Valid Admin" owner="common">
+<kw name="Log In With" owner="common">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:48.747141" level="INFO">Typing text 'jarvis_wuckert' into text field 'id:username'.</msg>
+<arg>id:username</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:48.746870" elapsed="0.084207"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:48.831295" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2026-12-05T19:04:48.839124" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>id:password</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:48.831182" elapsed="0.037151"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:48.868533" level="INFO">Clicking button 'css:button[type="submit"]'.</msg>
+<arg>css:button[type="submit"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:48.868432" elapsed="0.018236"/>
+</kw>
+<arg>${VALID_USER}</arg>
+<arg>${VALID_PASS}</arg>
+<status status="PASS" start="2026-12-05T19:04:48.746604" elapsed="0.140118"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>css:header h1</arg>
+<arg>Support cases</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-12-05T19:04:48.886777" elapsed="0.422048"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:48.746281" elapsed="0.562639"/>
+</kw>
+<kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
+<arg>${TICKET_ROWS}</arg>
+<arg>timeout=15s</arg>
+<arg>error=No support tickets loaded. Check the Supabase keys in .env.local and that tickets exist.</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.309027" elapsed="0.215153"/>
+</kw>
+<status status="PASS" start="2026-12-05T19:04:47.867420" elapsed="1.656828"/>
+</kw>
+<kw name="Open Ticket At Row">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-05T19:04:49.524820" level="INFO">${cells} = (//tbody/tr[count(td)=7])[1]</msg>
+<var>${cells}</var>
+<arg>(//tbody/tr[count(td)=7])[${row}]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.524607" elapsed="0.000228"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:49.530190" level="INFO">${code} = TKT-1007-20261123</msg>
+<var>${code}</var>
+<arg>xpath:${cells}/td[1]/div[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.524889" elapsed="0.005317"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:49.538611" level="INFO">${category} = Booking Issue</msg>
+<var>${category}</var>
+<arg>xpath:${cells}/td[3]/div[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.530262" elapsed="0.008371"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:49.538830" level="INFO">Clicking element 'xpath:(//tbody/tr[count(td)=7])[1]'.</msg>
+<arg>xpath:${cells}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.538721" elapsed="0.031499"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${DRAWER}</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.570334" elapsed="0.006490"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:49.588496" level="INFO">Element 'xpath://aside[.//button[@aria-label="Close case panel"]]//header' contains text 'Booking Issue'.</msg>
+<arg>${DRAWER}//header</arg>
+<arg>${category}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.576916" elapsed="0.011617"/>
+</kw>
+<return>
+<value>${code}</value>
+<status status="PASS" start="2026-12-05T19:04:49.588568" elapsed="0.000038"/>
+</return>
+<msg time="2026-12-05T19:04:49.588678" level="INFO">${code} = TKT-1007-20261123</msg>
+<var>${code}</var>
+<arg>1</arg>
+<doc>Clicks the ticket in the given table row (1 = first), checks the panel
+opened for that ticket (same category), and returns its case code.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.524444" elapsed="0.064243"/>
+</kw>
+<kw name="Element Text Should Be" owner="SeleniumLibrary">
+<msg time="2026-12-05T19:04:49.588869" level="INFO">Verifying element 'xpath://aside[.//button[@aria-label="Close case panel"]]//h2' contains exact text 'TKT-1007-20261123'.</msg>
+<arg>${DRAWER}//h2</arg>
+<arg>${code}</arg>
+<doc>Verifies that element ``locator`` contains exact the text ``expected``.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.588776" elapsed="0.004388"/>
+</kw>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-12-05T19:04:49.593280" elapsed="0.071417"/>
+</kw>
+<doc>Fixed on dev-web (5 Dec 2026): the panel header now shows the ticket
+code. This test now guards against that bug coming back.</doc>
+<tag>D04</tag>
+<tag>positive</tag>
+<status status="PASS" start="2026-12-05T19:04:47.867215" elapsed="1.797550"/>
+</test>
+<doc>D04 - As a support administrator, I want to view the resident, aide,
+booking, property, and transaction related to a complaint so that
+I can understand the issue.
+
+Written for the dev-web support table, where the Case cell holds the
+ticket code plus a Resident/Aide badge, and the Category cell can hold an
+action label under the category.
+
+TC-D04-02 checks one known ticket. Its expected values come from
+environment variables (D04_CASE_ID, D04_AIDE, ...) so DevOps can change
+them in CI without editing this file. Any D04_ value left empty is not
+checked; the actual values are always written to the log.</doc>
+<status status="FAIL" start="2026-12-05T19:04:34.934603" elapsed="14.730363"/>
+</suite>
+<statistics>
+<total>
+<stat pass="3" fail="2" skip="1">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">accessibility</stat>
+<stat pass="3" fail="2" skip="1">D04</stat>
+<stat pass="0" fail="0" skip="1">known-bug</stat>
+<stat pass="0" fail="0" skip="1">negative</stat>
+<stat pass="3" fail="2" skip="0">positive</stat>
+</tag>
+<suite>
+<stat name="D04 admin view" id="s1" pass="3" fail="2" skip="1">D04 admin view</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
