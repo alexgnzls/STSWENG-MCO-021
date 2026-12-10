@@ -62,6 +62,14 @@ Select Payroll
         Wait For Payroll Details
     END
 
+Payroll Code For Period
+    [Documentation]    The code of the payroll whose Pay Period reads, for example, "Feb 2, 2027 - Feb 6, 2027".
+    [Arguments]    ${period}
+    ${row}=    Set Variable    xpath:${RUN_ROWS}\[td[2][normalize-space()='${period}']]
+    Wait Until Page Contains Element    ${row}    timeout=15s    error=No payroll covers ${period}. Create an empty Draft for those dates first.
+    ${code}=    Get Text    ${row}/td[1]
+    RETURN    ${code}
+
 Wait For Payroll Details
     Wait Until Page Does Not Contain    Loading disbursements...    timeout=15s
     Wait Until Page Does Not Contain    Checking excluded bookings for this period...    timeout=15s

@@ -7,7 +7,7 @@
 | Layer | File | Runs where |
 | --- | --- | --- |
 | Unit (Vitest) | `src/lib/payrollApi.test.js` | `npm test`, so every CI push |
-| UI (Robot + Selenium) | `tests/e2e/suites/D13_payroll_eligibility.robot`, `D14_review_payroll_totals.robot`, `D15_process_aide_payout.robot` | Locally against the QA backend |
+| UI (Robot + Selenium) | `tests/e2e/suites/D13_payroll_eligibility.robot`, `D14_review_payroll_totals.robot`, `D15_process_aide_payout.robot` | Locally against the QA backend. CI only dry-runs them. |
 | Manual | MT-D15-01 below | By hand, once |
 
 The UI suites log in with the admin from `tests/e2e/resources/common.robot`. Shared payroll keywords live in `tests/e2e/resources/payroll.robot`.
@@ -25,7 +25,8 @@ These come from the Supabase functions (`adm_get_payroll_exclusions`, `adm_revie
 
 - **Payable:** a booking is **Completed**, has a Manong, and has a **paid** (or partially refunded) payment.
 - **Held out:** a booking stays out of payroll while it has a ticket that is **Open or In Review**, a resolved ticket whose money action (refund and deduct, charge and pay, pay aide) is **not carried out yet**, or a refund that is **pending or approved**.
-- **Exclusion reasons** shown under "Excluded from this run" include `Booking cancelled` / `Booking declined`, `Not completed (<Status>)`, `Open dispute (TKT-…)`, `Unimplemented ticket action (TKT-…)`, `Pending refund (…)` and `Unassigned (eligible for draft)`.
+- **Exclusion reasons** shown under "Excluded from this run" include `Booking cancelled` / `Booking declined`, `Not completed (<Status>)`, `Open dispute (TKT-…)`, `Unimplemented ticket action (TKT-…)`, `Pending refund (…)`, `Unassigned (eligible for draft)`, and `Assigned to <payroll>` / `Already paid in <payroll>`.
+- **Settled late:** a booking that becomes payable after its period's payroll was processed shows `Unassigned (eligible for draft)` until the next payroll is created with "Auto-assign eligible disbursements" ticked. That payroll picks it up, and the old payroll then shows `Assigned to <payroll>`, or `Already paid in <payroll>` once the new one is processed.
 - **Review:** only a Draft with at least one booking and no disputed booking can be marked Reviewed. "Return to draft" works only while nothing has been paid.
 - **Payout:** only a Reviewed payroll can pay out. Paying the last pending Manong makes the payroll Processed. A Processed payroll cannot be edited, reopened or deleted.
 
@@ -35,7 +36,8 @@ These come from the Supabase functions (`adm_get_payroll_exclusions`, `adm_revie
 | --- | --- | --- |
 | PR-1005-20261208 | Processed, Dec 4–7 2026: 5 paid bookings, 13 excluded | All D13 cases, TC-D14-01, TC-D14-04, TC-D15-01 |
 | PR-1011-20261208 | Reviewed, Sep 3–Dec 3 2026: 3 Manongs, nothing paid | TC-D14-01, TC-D14-02, TC-D15-02, TC-D15-03, MT-D15-01 |
-| PR-1004-20261208 | Draft, empty | TC-D14-03 |
+| The next payroll after PR-1005 (PR-1016-20261210, Dec 8–10 2026) | Holds BK-1017. TC-D13-07 reads its code from PR-1005, so the code doesn't need to be in the file. PR-1014-20261210 held it first, until it was deleted on the evening of 10 Dec. If no payroll holds BK-1017, create one for Dec 8–10, 2026 with "Auto-assign eligible disbursements" ticked. | TC-D13-07 |
+| Empty Draft for Feb 2–6, 2027 (PR-1017-20261210) | Draft with no bookings. TC-D14-03 finds it by its dates, so a re-created one with a new code still works. It replaces PR-1004, which was deleted on 10 Dec. If it is missing, create it in the app with "Auto-assign eligible disbursements" unticked. | TC-D14-03 |
 
 D13's expected bookings in PR-1005:
 
@@ -47,9 +49,9 @@ D13's expected bookings in PR-1005:
 | Open dispute | BK-1018-20261206, BK-1002-20261205 |
 | Unsettled ticket action | BK-1022-20261206, BK-1011-20261205 |
 
-**BK-1017-20261207** was an open dispute on 8 Dec. Its complaint was closed after that, and because PR-1005 is already Processed, no payroll can pay it now. TC-D13-07 fails on it until issue 1 (bookings that can never be paid) is fixed. That failure is the app bug, not the test.
+**BK-1017-20261207** was an open dispute on 8 Dec. Its complaint was settled after PR-1005 was processed, so it waited as `Unassigned (eligible for draft)` until the next payroll, PR-1014 (Dec 8–10), was created on 10 Dec and picked it up. PR-1014 was deleted later that evening, which sent BK-1017 back to waiting, and PR-1016 (also Dec 8–10) picked it up again. TC-D13-07 reads from PR-1005 which payroll took BK-1017 and checks that payroll lists it. It fails while BK-1017 is waiting.
 
-**Shared QA data.** The support-case suites (D05–D07) work on the first Open tickets they find, and D07 resolves and closes one each run. If that ticket belongs to a booking in PR-1005's period, D13's lists go out of date: check the booking's reason on the page and move it to the right list.
+**Shared QA data.** The support-case suites (D05–D07) work on the first Open tickets they find, and a full local run of D07 resolves and closes one (CI only runs D07's validation cases). If that ticket belongs to a booking in PR-1005's period, D13's lists go out of date: check the booking's reason on the page and move it to the right list.
 
 The **Data** column below says what a case does to the QA data: **Read-only** only reads; **Reversible** changes something and puts it back.
 
@@ -63,7 +65,7 @@ The **Data** column below says what a case does to the QA data: **Read-only** on
 | TC-D13-04 | Negative | Read-only | Bookings with an Open or In Review ticket are excluded as `Open dispute (TKT-…)`. |
 | TC-D13-05 | Negative | Read-only | Bookings with an unsettled ticket action or refund are excluded as `Unimplemented ticket action (TKT-…)` or `Pending refund (…)`. |
 | TC-D13-06 | Edge | Read-only | Nothing is both paid and excluded or listed twice, every excluded booking has a reason, and the "N excluded" badge matches the list. |
-| TC-D13-07 | Edge | Read-only | No booking is excluded as `Unassigned (eligible for draft)`. On a Processed payroll that reason would mean a payable booking can no longer be paid. |
+| TC-D13-07 | Edge | Read-only | BK-1017 was held out of PR-1005 by a complaint that was settled after PR-1005 was processed. In PR-1005 it shows `Assigned to <payroll>` (or `Already paid in <payroll>` once that payroll is processed), and that payroll lists it under its Manong. |
 
 ## D14 — Review totals before processing
 
@@ -71,7 +73,7 @@ The **Data** column below says what a case does to the QA data: **Read-only** on
 | --- | --- | --- | --- |
 | TC-D14-01 | Positive | Read-only | On PR-1011 and PR-1005, Gross + Commission + Adjustments = Net payout. The Manong rows add up to each card, each Manong's bookings add up to their Final Payout, and the "N bookings" hint matches. |
 | TC-D14-02 | Positive | Reversible | Return PR-1011 to Draft: "Reviewed by" disappears and the totals stay the same. While it is a Draft, "Mark as reviewed" is disabled until "I checked the totals" is ticked, there is no "Process payroll", and no "Mark processed" can be used. Tick the box and mark it reviewed: the status is Reviewed again, "Reviewed by <admin>" shows, and the totals are unchanged. If the test stops halfway, its cleanup marks PR-1011 Reviewed again. |
-| TC-D14-03 | Negative | Read-only | On the empty Draft PR-1004, the checkbox and "Mark as reviewed" are disabled ("Add eligible disbursements before reviewing"). |
+| TC-D14-03 | Negative | Read-only | Find the empty Draft for Feb 2–6, 2027 by its dates. Its checkbox and "Mark as reviewed" are disabled ("Add eligible disbursements before reviewing"). |
 | TC-D14-04 | Negative | Read-only | Processed PR-1005 shows "Finalized & locked" and has no "Mark as reviewed", "Return to draft" or "Delete draft". |
 
 ## D15 — Mark a Manong's payout processed
@@ -118,6 +120,7 @@ Unit tests: `npx vitest run src/lib/payrollApi.test.js`.
 
 ## Reading a failure
 
-- **A D13 case fails on some bookings:** every booking in the list is checked, so the message lists all the ones that are wrong. Check whether those bookings or their tickets changed since 10 Dec. If it did, update its list in the D13 file. If it didn't, the rule broke.
-- **TC-D13-07 fails:** a payable booking was cleared after its period's payroll was reviewed, so no payroll can pay it. This is a gap in the current design, not a broken test.
+- **A D13 case fails on some bookings:** every booking in the list is checked, so the message lists all the ones that are wrong. Check whether those bookings or their tickets changed since 10 Dec. If they did, move each one to the right list in the D13 file. If they didn't, the rule broke.
+- **TC-D13-07 fails with "has not moved to a later payroll":** no payroll holds BK-1017 right now, for example because the one that held it was deleted. Create a payroll for Dec 8–10, 2026 with "Auto-assign eligible disbursements" ticked. If it fails with "is not listed in", PR-1005 and the other payroll disagree, which would be a real bug.
+- **TC-D14-03 fails with "No payroll covers Feb 2, 2027 - Feb 6, 2027":** the empty Draft is missing. Create it in the app with "Auto-assign eligible disbursements" unticked.
 - **TC-D14-02 fails at its first step:** PR-1011 is not Reviewed. Its cleanup marks it Reviewed again, so the next run should pass. If PR-1011 is Processed (after MT-D15-01), point `${REVIEWED_PAYROLL}` at another Reviewed payroll.
