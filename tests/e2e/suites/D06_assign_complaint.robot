@@ -7,11 +7,8 @@ Test Teardown     Close All Browsers
 Test Tags         D06
 
 *** Variables ***
-${VALID_USER}       jwuckert
-${VALID_PASS}       TestPass123!
-${CASE_ID}          TKT-1002-20261206
-${START_ASSIGNEE}   Jarvis Wuckert
-${TARGET_ASSIGNEE}  Patricia Gomez
+${ASSIGNED_CASE_CODES}    xpath://tbody/tr[td[5]//span[normalize-space()="Open" or normalize-space()="In Review" or normalize-space()="Resolved"]][td[6][normalize-space()!="" and normalize-space()!="Unassigned"]]/td[1]/div[starts-with(normalize-space(), "TKT-")]
+${CLOSE_DRAWER}     css:aside button[aria-label="Close case panel"]
 ${ASSIGNEE}         xpath://aside//header//span[contains(normalize-space(), ', assigned to')]/following-sibling::button
 ${SEARCH}           css:aside input[placeholder="Type employee name..."]
 ${OPTIONS}          xpath://aside//header//ul/li/button/span[1]
@@ -20,10 +17,10 @@ ${NO_MATCH}         xpath://aside//header//ul/li[normalize-space()="No matching 
 *** Test Cases ***
 TC-D06-01 Assign A Complaint To Another Staff Member
     [Tags]    positive
-    Should Not Be Empty    ${TARGET_ASSIGNEE}    Set TARGET_ASSIGNEE to the other QA employee's display name.
-    Should Not Be Equal    ${TARGET_ASSIGNEE}    ${START_ASSIGNEE}    ignore_case=True
     Open Employee Picker
     Wait Until Keyword Succeeds    15s    500ms    Find Employee Option    ${START_ASSIGNEE}
+    ${name}=    Wait Until Keyword Succeeds    15s    500ms    Find Other Employee Name
+    Set Test Variable    ${TARGET_ASSIGNEE}    ${name}
     ${target}=    Search For Employee    ${TARGET_ASSIGNEE}
     TRY
         Click Element    ${target}
@@ -50,12 +47,41 @@ TC-D06-02 Unknown Employee Search Leaves Assignee Unchanged
 
 *** Keywords ***
 Open Assigned QA Complaint
-    Should Match Regexp    ${CASE_ID}    ^(TKT-[0-9]+-[0-9]{8}|[0-9a-fA-F]{8})$    msg=Set CASE_ID to the unique displayed QA Case ID (for example, TKT-1007-20261122).
-    Should Not Be Empty    ${START_ASSIGNEE}    Set START_ASSIGNEE to the starting QA employee's display name.
     Open Login Page
     Log In As Valid Admin
-    Open QA Complaint
-    Assignee Should Be    ${START_ASSIGNEE}
+    Wait Until Element Is Visible    xpath://table[.//th[normalize-space()="Case"]]    timeout=15s
+    Wait Until Element Is Not Visible    xpath://td[normalize-space()="Loading support tickets..."]    timeout=15s
+    @{elements}=    Get WebElements    ${ASSIGNED_CASE_CODES}
+    @{codes}=    Create List
+    FOR    ${element}    IN    @{elements}
+        ${code}=    Get Text    ${element}
+        Append To List    ${codes}    ${code}
+    END
+    FOR    ${code}    IN    @{codes}
+        Set Test Variable    ${CASE_ID}    ${code}
+        Open QA Complaint
+        ${disabled}=    Get Element Attribute    ${ASSIGNEE}    disabled
+        IF    $disabled is None
+            ${original}=    Get Text    xpath://tbody/tr[td[1]/div[normalize-space()="${code}"]]/td[6]
+            Set Test Variable    ${START_ASSIGNEE}    ${original}
+            Assignee Should Be    ${START_ASSIGNEE}
+            RETURN
+        END
+        Click Button    ${CLOSE_DRAWER}
+        Wait Until Element Is Not Visible    ${CLOSE_DRAWER}
+    END
+    Fail    D06 setup: no assigned TKT- ticket with an enabled assignment picker was found.
+
+Find Other Employee Name
+    @{options}=    Get WebElements    ${OPTIONS}
+    FOR    ${option}    IN    @{options}
+        ${name}=    Get Text    ${option}
+        IF    $name and $name != $START_ASSIGNEE
+            RETURN    ${name}
+        END
+    END
+    Fail    D06 setup: the assignment picker needs another eligible employee.
+
 
 Open QA Complaint
     ${row}=    Set Variable    xpath://tbody/tr[td[1]/div[normalize-space()="${CASE_ID}"]]
