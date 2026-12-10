@@ -28,5 +28,6 @@ Log In As Valid Admin
 
 Login Should Be Refused
     Page Should Contain                Sign in
-    Page Should Contain                Enter an admin credential below.
+    Page Should Contain                Enter your administrator credentials to continue.
+    Page Should Contain Element        css:button[type="submit"]
     Page Should Not Contain Element    css:header h1
