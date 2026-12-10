@@ -1,0 +1,53 @@
+name: Render Smoke Check
+
+on:
+  workflow_dispatch: # Run manually after Render finishes deploying.
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Render login screen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      RENDER_URL: https://manong-adminside.onrender.com/
+
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install browser test dependencies
+        run: python -m pip install robotframework robotframework-seleniumlibrary
+
+      - name: Verify that the deployed login screen renders
+        shell: bash
+        run: |
+          # Write a one-test Robot suite to the runner's temporary directory.
+          cat > "$RUNNER_TEMP/render-smoke.robot" <<'ROBOT'
+          *** Settings ***
+          Library    SeleniumLibrary
+          Test Teardown    Close All Browsers
+
+          *** Test Cases ***
+          Render Login Screen Loads
+              Open Browser    %{RENDER_URL}    headlesschrome
+              Wait Until Element Is Visible    id:username    30s
+              Wait Until Element Is Visible    id:password    30s
+              Wait Until Element Is Visible    css:form button[type=submit]    30s
+          ROBOT
+
+          # Run the test and write its reports to a separate folder.
+          python -m robot --outputdir "$RUNNER_TEMP/render-smoke" "$RUNNER_TEMP/render-smoke.robot"
+
+      - name: Upload smoke-test diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: render-smoke-results
+          path: ${{ runner.temp }}/render-smoke/
+          if-no-files-found: ignore
+          retention-days: 7
