@@ -37,37 +37,111 @@ const NAV = [
   { group: 'Disbursement', id: 'payroll', label: 'Payroll periods', title: 'Payroll', icon: <Icons.Payroll /> },
 ];
 
+function formatLastLogin(isoString) {
+  if (!isoString) return 'Just now';
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) return 'Just now';
+
+  const now = new Date();
+  const timeStr = date.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
+  const isSameDay = (a, b) =>
+      a.getFullYear() === b.getFullYear() &&
+      a.getMonth() === b.getMonth() &&
+      a.getDate() === b.getDate();
+
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+
+  if (isSameDay(date, now)) return `Today, ${timeStr}`;
+  if (isSameDay(date, yesterday)) return `Yesterday, ${timeStr}`;
+
+  const dateStr = date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+  return `${dateStr}, ${timeStr}`;
+}
+
 export default function App() {
   const [session, setSession] = useState(null);
   const [userMetadata, setUserMetadata] = useState(null);
+  const [lastLogin, setLastLogin] = useState(null);
   const [route, setRoute] = useState('support');
   const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  const syncEmployeeSession = async (activeSession, event = null) => {
+    setSession(activeSession);
+    setUserMetadata(activeSession?.user?.user_metadata ?? null);
+
+    if (!activeSession?.user) {
+      setLastLogin(null);
+      return;
+    }
+
+    const userId = activeSession.user.id;
+    const authSignInAt = activeSession.user.last_sign_in_at;
+
+    if (event === 'SIGNED_IN') {
+      const nowIso = new Date().toISOString();
+      setLastLogin(nowIso);
+      await supabase
+          .from('adm_employees')
+          .update({ last_login_date: nowIso })
+          .eq('employee_id', userId);
+      return;
+    }
+
+    const { data } = await supabase
+        .from('adm_employees')
+        .select('last_login_date')
+        .eq('employee_id', userId)
+        .maybeSingle();
+
+    setLastLogin(data?.last_login_date || authSignInAt || null);
+  };
+
   const SessionLogin = () => {
     supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      setUserMetadata(session?.user?.user_metadata);
+      syncEmployeeSession(session);
     });
   };
+
   const SessionLogout = async () => {
+    const userId = session?.user?.id;
+    if (userId) {
+      await supabase
+          .from('adm_employees')
+          .update({ last_logout_date: new Date().toISOString() })
+          .eq('employee_id', userId);
+    }
+
     const { error } = await supabase.auth.signOut();
     if (error) return;
     setSession(null);
     setUserMetadata(null);
+    setLastLogin(null);
   };
+
   useEffect(() => {
     SessionLogin();
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((e, session) => {
-      setSession(session);
-      setUserMetadata(session?.user?.user_metadata);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, currentSession) => {
+      syncEmployeeSession(currentSession, event);
     });
     return () => subscription.unsubscribe();
   }, []);
-  
+
   if (!session) {
     return <LoginPage onLogin={SessionLogin} />;
   }
 
   const page = NAV.find((n) => n.id === route);
+  const displayName = userMetadata?.employee_name || 'Admin';
+
   return (
       <div className="flex min-h-screen bg-gray-100">
         {/* Sidebar */}
@@ -75,9 +149,9 @@ export default function App() {
             <aside className="sticky top-0 flex h-screen w-72 shrink-0 flex-col bg-ink text-cream border-r border-ink/10 transition-all duration-300">
 
               {/* Logo Area */}
-              <div className="flex h-[72px] shrink-0 items-center px-0 border-b border-cream/10">
-                <div className="flex items-left gap-3 justify-start">
-                  <img src={logo} alt="Logo" className="h-48 w-48" />
+              <div className="flex h-[72px] shrink-0 items-center px-2 border-b border-cream/10">
+                <div className="flex items-left gap-8 justify-start">
+                  <img src={logo} alt="Logo" className="h-38 w-38" />
                 </div>
               </div>
 
@@ -108,9 +182,10 @@ export default function App() {
               {/* Sidebar Footer: User Info & Logout */}
               <div className="border-t border-cream/10 p-4">
                 <div className="mb-4 px-2">
-                  <p className="text-sm font-medium text-cream">{userMetadata.employee_name}</p>
-                  {/* Placeholder for time of logged in */}
-                  <p className="mt-0.5 text-xs text-cream/40">Last login: Today, 08:30 AM</p>
+                  <p className="text-sm font-medium text-cream">{displayName}</p>
+                  <p className="mt-0.5 text-xs text-cream/40">
+                    Last login: {formatLastLogin(lastLogin)}
+                  </p>
                 </div>
                 <button
                     onClick={SessionLogout}
@@ -145,10 +220,10 @@ export default function App() {
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-3 border-l border-ink/20 pl-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/40 text-ink font-bold ring-1 ring-ink/10">
-                  {userMetadata.employee_name.charAt(0).toUpperCase()}
+                  {displayName.charAt(0).toUpperCase()}
                 </div>
                 <div className="hidden flex-col md:flex">
-                  <span className="text-sm font-semibold text-ink">{userMetadata.employee_name}</span>
+                  <span className="text-sm font-semibold text-ink">{displayName}</span>
                   <span className="text-xs font-medium text-ink/70">Administrator</span>
                 </div>
                 <button
