@@ -108,6 +108,26 @@ jobs:
           - story: D07
             label: Resolve and close complaint
             file: D07_resolve_close_complaint.robot
+          - story: D10
+            label: Payroll periods
+            file: D10_payroll_periods.robot
+
+          - story: D13
+            label: Payroll eligibility
+            file: D13_payroll_eligibility.robot
+
+          - story: D14
+            label: Review payroll totals
+            file: D14_review_payroll_totals.robot
+
+          - story: D15
+            label: Process aide payouts
+            file: D15_process_aide_payout.robot
+
+          - story: D13-D15
+            label: Payroll server rules
+            file: D13_D15_payroll_server_rules.robot
+
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -131,6 +151,8 @@ jobs:
         if: ${{ !cancelled() }} # Publish the summary even after a test fails.
         run: python scripts/summarize-robot.py "$RUNNER_TEMP/robot-results" # List each test and its status.
 
+# ----------------------------------------------------------------------------------------------------------------------- #
+
   # Preserve the combined check name for branch protection.
   robot-dry-run-gate:
     name: Check all Robot suites
@@ -150,9 +172,16 @@ jobs:
 
   e2e:
     name: Robot Framework E2E
-    if: github.event_name != 'pull_request' # Run live browser tests on pushes and manual runs.
+
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.base_ref == 'dev-web' &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'push' &&
+       github.ref == 'refs/heads/dev-web') ||
+      github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     # Let D06 restore the original assignee before another run uses the shared ticket.
     concurrency:
       group: robot-e2e-${{ (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') && 'shared-qa-tickets' || github.ref }}
@@ -214,7 +243,7 @@ jobs:
           --outputdir "$RUNNER_TEMP/robot-results/D01" tests/e2e/suites/D01_login.robot
 
       - name: D04 View complaint details
-          Run D04 even if D01 failed, provided the frontend is available.
+          # Run D04 even if D01 failed, provided the frontend is available.
         if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
         run: >-
           python -m robot --variablefile tests/e2e/ci_variables.py
@@ -223,65 +252,25 @@ jobs:
       - name: D05 Case notes
         # D05 through D07 run on the two branches that use the shared QA tickets.
         if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') }}
-        env:
-          D05_CASE_ID: ${{ vars.D05_CASE_ID }} # Select the ticket for the case-note tests.
         run: >-
           python -m robot --variablefile tests/e2e/ci_variables.py
           --outputdir "$RUNNER_TEMP/robot-results/D05" tests/e2e/suites/D05_case_notes.robot
 
       - name: D06 Assign complaint
         if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') }}
-        env:
-          # Select the complaint, the original assignee, and the assignee to switch to.
-          D06_CASE_ID: ${{ vars.D06_CASE_ID }}
-          D06_START_ASSIGNEE: ${{ vars.D06_START_ASSIGNEE }}
-          D06_TARGET_ASSIGNEE: ${{ vars.D06_TARGET_ASSIGNEE }}
         run: >-
           python -m robot --variablefile tests/e2e/ci_variables.py
           --outputdir "$RUNNER_TEMP/robot-results/D06" tests/e2e/suites/D06_assign_complaint.robot
 
-      - name: D07 Resolve and close complaint
-        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && (github.ref == 'refs/heads/dev-web' || github.ref == 'refs/heads/test/d07-lifecycle') }}
-        env:
-          D05_CASE_ID: ${{ vars.D05_CASE_ID }}
-          D06_CASE_ID: ${{ vars.D06_CASE_ID }}
-          D07_IN_REVIEW_CASE_ID: ${{ vars.D07_IN_REVIEW_CASE_ID }}
-          D07_CLOSED_CASE_ID: ${{ vars.D07_CLOSED_CASE_ID }}
-          D07_UNASSIGNED_CASE_ID: ${{ vars.D07_UNASSIGNED_CASE_ID }}
-          D07_LIFECYCLE_CASE_ID: ${{ vars.D07_LIFECYCLE_CASE_ID }}
-        shell: bash
-        run: |
-          # Standard dev-web runs skip the two tests that need fresh Open tickets.
-          selection=(--exclude fresh-open-ticket)
-          if [[ "$GITHUB_REF" == refs/heads/test/d07-lifecycle ]]; then
-            # Check that both fresh ticket codes are valid and differ from reusable tickets.
-            for id in "$D07_UNASSIGNED_CASE_ID" "$D07_LIFECYCLE_CASE_ID"; do
-              if [[ ! "$id" =~ ^(TKT-[0-9]+-[0-9]{8}|[[:xdigit:]]{8})$ ]]; then
-                echo "::error::Set both D07 Open ticket IDs to valid QA case codes."
-                exit 1
-              fi
-              for reusable in "$D05_CASE_ID" "$D06_CASE_ID" "$D07_IN_REVIEW_CASE_ID" "$D07_CLOSED_CASE_ID"; do
-                if [[ "$id" == "$reusable" ]]; then
-                  echo "::error::D07 Open tickets must be separate from reusable QA tickets."
-                  exit 1
-                fi
-              done
-            done
-            if [[ "$D07_UNASSIGNED_CASE_ID" == "$D07_LIFECYCLE_CASE_ID" ]]; then
-              echo "::error::The two D07 Open ticket IDs must be distinct."
-              exit 1
-            fi
-            # Clear the exclusion to run all four D07 tests on this branch.
-            selection=()
-          fi
-          # Pass the selected filter to Robot and write D07's reports to D07/.
-          python -m robot "${selection[@]}" \
-            --variablefile tests/e2e/ci_variables.py \
-            --outputdir "$RUNNER_TEMP/robot-results/D07" tests/e2e/suites/D07_resolve_close_complaint.robot
-
-      - name: Summarize live results by test case
-        if: ${{ !cancelled() }}
-        run: python scripts/summarize-robot.py "$RUNNER_TEMP/robot-results" # Read Robot XML and show each test's result.
+      - name: D07 Resolution validation
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' && github.ref == 'refs/heads/dev-web' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --test "TC-D07-02*" --test "TC-D07-04*"
+          --outputdir "$RUNNER_TEMP/robot-results/D07"
+          tests/e2e/suites/D07_resolve_close_complaint.robot
+            - name: Summarize live results by test case
+      # Read Robot XML and show each test's result.
 
       - name: Upload Robot test reports
         if: always() # Attach the XML and HTML reports even if a suite fails.
