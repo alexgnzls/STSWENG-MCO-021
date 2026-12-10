@@ -35,8 +35,7 @@ TC-D10-01 A Valid Payroll Period Is Created As Draft
     Element Text Should Be    ${row}/td[3]    Draft
     Element Text Should Be    ${row}/td[4]    0
     Element Text Should Be    ${row}/td[5]    ₱0.00
-    Click Button    xpath://button[normalize-space()='Delete draft']
-    Wait Until Element Is Not Visible    ${row}    timeout=15s
+    Delete Test Draft If Present    ${row}
     Wait Until Keyword Succeeds    15s    500ms    Page Should Contain Element    ${ROWS}    limit=${before}
 
 TC-D10-02 An End Date Before The Start Date Is Refused
