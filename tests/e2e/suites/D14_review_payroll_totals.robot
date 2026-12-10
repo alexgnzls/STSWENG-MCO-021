@@ -2,7 +2,8 @@
 Documentation     D14: the admin reviews the payroll totals before marking a payroll Reviewed.
 ...               Uses three payrolls that already exist on the QA backend:
 ...               PR-1011-20261208 is Reviewed with 3 Manongs and nothing paid, PR-1005-20261208 is
-...               Processed, and PR-1004-20261208 is an empty Draft.
+...               Processed, and an empty Draft covers Feb 2-6 2027. TC-D14-03 finds that Draft by its dates;
+...               if it is missing, create it in the app with "Auto-assign eligible disbursements" unticked.
 ...               Only TC-D14-02 changes anything: it returns PR-1011 to Draft and marks it Reviewed
 ...               again before it ends.
 Resource          ../resources/payroll.robot
@@ -14,7 +15,7 @@ Test Tags         D14
 *** Variables ***
 ${REVIEWED_PAYROLL}     PR-1011-20261208
 ${PROCESSED_PAYROLL}    PR-1005-20261208
-${EMPTY_PAYROLL}        PR-1004-20261208
+${EMPTY_DRAFT_PERIOD}    Feb 2, 2027 - Feb 6, 2027
 
 *** Test Cases ***
 TC-D14-01 Payroll Totals Add Up
@@ -54,8 +55,9 @@ TC-D14-02 Reviewing Requires Checking The Totals And Can Be Undone
 
 TC-D14-03 An Empty Draft Cannot Be Reviewed
     [Tags]    negative    readonly
-    Select Payroll    ${EMPTY_PAYROLL}
-    Payroll Status Should Be    ${EMPTY_PAYROLL}    Draft
+    ${empty_draft}=    Payroll Code For Period    ${EMPTY_DRAFT_PERIOD}
+    Select Payroll    ${empty_draft}
+    Payroll Status Should Be    ${empty_draft}    Draft
     Page Should Contain    No disbursements linked to this payroll.
     Element Should Be Disabled    xpath:${TOTALS_CHECKBOX}
     Element Should Be Disabled    xpath:${REVIEW_BUTTON}

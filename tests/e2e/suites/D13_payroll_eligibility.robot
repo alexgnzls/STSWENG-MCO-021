@@ -1,7 +1,8 @@
 *** Settings ***
 Documentation     D13: only completed, payable bookings appear in a payroll. Cancelled and unresolved
 ...               bookings are left out and listed under "Excluded from this run" with the reason.
-...               Checks PR-1005-20261208 on the QA backend (Processed, Dec 4-7 2026). Only reads.
+...               Checks PR-1005-20261208 on the QA backend (Processed, Dec 4-7 2026), and TC-D13-07 also
+...               opens the later payroll that took BK-1017. Only reads.
 ...               The booking lists below are what that payroll held on 10 Dec 2026. If a booking or
 ...               its ticket in that period changes, update the list it belongs to.
 Resource          ../resources/payroll.robot
@@ -22,7 +23,8 @@ ${CANCELLED_REASON}              ^Booking (cancelled|declined)$
 ${NOT_COMPLETED_REASON}          ^Not completed \\(.+\\)$
 ${DISPUTE_REASON}                ^Open dispute \\(TKT-[^)]+\\)$
 ${UNSETTLED_REASON}              ^(Unimplemented ticket action \\(TKT-[^)]+\\)|Pending refund \\([^)]+\\))$
-${STRANDED_REASON}               Unassigned (eligible for draft)
+# BK-1017's complaint was settled after PR-1005 was processed, so it moves to the next payroll created.
+${LATE_SETTLED_BOOKING}          BK-1017-20261207
 
 *** Test Cases ***
 TC-D13-01 Completed Paid Bookings Are In The Payroll
@@ -77,15 +79,22 @@ TC-D13-06 The Excluded List Is Consistent
     ${blank}=    Evaluate    sorted(code for code, reason in $excluded.items() if not reason.strip())
     Should Be Empty    ${blank}    msg=These excluded bookings show no reason: ${blank}
 
-TC-D13-07 No Payable Booking Is Stranded
-    [Documentation]    "Unassigned (eligible for draft)" on a Processed payroll means a payable booking in its
-    ...                period is in no payroll, and no payroll can take it in anymore.
+TC-D13-07 A Booking Settled After Its Payroll Closed Moves To The Next Payroll
+    [Documentation]    BK-1017 was held out of PR-1005 by a complaint that was settled after PR-1005 was processed.
+    ...                It is not lost: PR-1005 shows which later payroll took it, and that payroll pays it.
+    ...                Until a later payroll is created with "Auto-assign eligible disbursements" ticked, BK-1017
+    ...                waits as "Unassigned (eligible for draft)" and this case fails.
     [Tags]    edge
     Select Payroll    ${PAYROLL}
     ${excluded}=    Read Excluded Bookings
-    ${stranded}=    Evaluate    sorted(code for code, reason in $excluded.items() if reason == '${STRANDED_REASON}')
-    Should Be Empty    ${stranded}
-    ...    msg=These payable bookings fall in ${PAYROLL}'s period but no payroll can pay them anymore: ${stranded}
+    ${reason}=    Get From Dictionary    ${excluded}    ${LATE_SETTLED_BOOKING}    default=not under "Excluded from this run"
+    ${moved_to}=    Get Regexp Matches    ${reason}    ^(?:Assigned to|Already paid in) (PR-[^ ]+)$    1
+    Should Not Be Empty    ${moved_to}
+    ...    msg=${LATE_SETTLED_BOOKING} has not moved to a later payroll; ${PAYROLL} shows "${reason}". Create the next payroll with "Auto-assign eligible disbursements" ticked.
+    Select Payroll    ${moved_to}[0]
+    ${paid}=    Read Paid Booking Codes
+    List Should Contain Value    ${paid}    ${LATE_SETTLED_BOOKING}
+    ...    msg=${LATE_SETTLED_BOOKING} is not listed in ${moved_to}[0], the payroll that ${PAYROLL} says took it.
 
 *** Keywords ***
 Bookings Should Be Excluded
