@@ -22,9 +22,7 @@ ${PROCESS_BUTTON}     //button[normalize-space()='Process payroll']
 ${DELETE_BUTTON}      //button[normalize-space()='Delete draft']
 ${MARK_BUTTONS}       ${AIDE_ROWS}/td[8]/button[normalize-space()='Mark processed']
 ${PROCESS_DIALOG}     //form[.//label[contains(normalize-space(), 'Payout Reference Number')]]
-${ACTION_ERROR}       //p[@role='alert']
 ${LOCKED_LABEL}       //span[normalize-space()='Finalized & locked']
-${CREATE_DIALOG}      //div[@role='dialog' and @aria-label='Create payroll run...']
 
 *** Keywords ***
 Open Payroll Page
@@ -43,27 +41,26 @@ Reset Payroll Page
     Reload Page
     Go To Payroll Runs
 
+Click Below Header
+    [Documentation]    Scrolls the element to the middle of the window before clicking it. Otherwise the
+    ...                page's sticky header can cover an element near the top, and Chrome refuses the click.
+    [Arguments]    ${locator}
+    ${element}=    Get WebElement    ${locator}
+    Execute Javascript    arguments[0].scrollIntoView({block: 'center'});    ARGUMENTS    ${element}
+    Click Element    ${element}
+
 Select Payroll
     [Arguments]    ${code}
-    Should Not Be Empty    ${code}    msg=No payroll code was given for this case.
     ${row}=    Set Variable    xpath:${RUN_ROWS}\[td[1][normalize-space()='${code}']]
     Wait Until Page Contains Element    ${row}    timeout=15s    error=Payroll ${code} is not in the Payroll Runs table.
     ${shown}=    Get Element Count    xpath://h2[normalize-space()='${code}']
     IF    ${shown} == 0
-        Click Element    ${row}
+        Click Below Header    ${row}
         Wait Until Element Is Visible    xpath://h2[normalize-space()='${code}']    timeout=15s
         Wait For Details Refresh
     ELSE
         Wait For Payroll Details
     END
-
-Select Another Payroll Than
-    [Arguments]    ${code}
-    ${other}=    Set Variable    xpath:(${RUN_ROWS}\[not(td[1][normalize-space()='${code}'])])[1]
-    ${count}=    Get Element Count    ${other}
-    Skip If    ${count} == 0    Only one payroll exists, so there is nothing to switch to.
-    ${other_code}=    Get Text    ${other}/td[1]
-    Select Payroll    ${other_code}
 
 Wait For Payroll Details
     Wait Until Page Does Not Contain    Loading disbursements...    timeout=15s
@@ -78,6 +75,12 @@ Wait For Details Refresh
     END
     Wait For Payroll Details
 
+Payroll Status
+    [Documentation]    The status badge next to the selected payroll's code: Draft, Reviewed or Processed.
+    [Arguments]    ${code}
+    ${status}=    Get Text    xpath://h2[normalize-space()='${code}']/following-sibling::span[1]
+    RETURN    ${status}
+
 Payroll Status Should Be
     [Arguments]    ${code}    ${status}
     Element Text Should Be    xpath://h2[normalize-space()='${code}']/following-sibling::span[1]    ${status}
@@ -91,12 +94,12 @@ Mark Payroll As Reviewed
     [Arguments]    ${code}
     Payroll Status Should Be    ${code}    Draft
     Select Checkbox    xpath:${TOTALS_CHECKBOX}
-    Click Button    xpath:${REVIEW_BUTTON}
+    Click Below Header    xpath:${REVIEW_BUTTON}
     Wait Until Payroll Status Is    ${code}    Reviewed
 
 Return Payroll To Draft
     [Arguments]    ${code}
-    Click Button    xpath:${REOPEN_BUTTON}
+    Click Below Header    xpath:${REOPEN_BUTTON}
     Wait Until Payroll Status Is    ${code}    Draft
 
 Money Value
@@ -161,13 +164,13 @@ Booking Rows Of
 Expand Aide Row
     [Arguments]    ${row}
     ${expanded}=    Get Element Attribute    xpath:${row}/td[2]/button    aria-expanded
-    IF    '${expanded}' != 'true'    Click Button    xpath:${row}/td[2]/button
+    IF    '${expanded}' != 'true'    Click Below Header    xpath:${row}/td[2]/button
     Wait Until Element Is Visible    xpath:${row}/following-sibling::tr[1]/td/table    timeout=5s
 
 Collapse Aide Row
     [Arguments]    ${row}
     ${expanded}=    Get Element Attribute    xpath:${row}/td[2]/button    aria-expanded
-    IF    '${expanded}' == 'true'    Click Button    xpath:${row}/td[2]/button
+    IF    '${expanded}' == 'true'    Click Below Header    xpath:${row}/td[2]/button
 
 Read Paid Booking Codes
     [Documentation]    Booking codes listed under every Manong in the selected payroll.
@@ -204,74 +207,13 @@ Read Excluded Bookings
 
 Open Process Dialog For Row
     [Arguments]    ${row}
-    Click Button    xpath:${row}/td[8]/button[normalize-space()='Mark processed']
+    Click Below Header    xpath:${row}/td[8]/button[normalize-space()='Mark processed']
     Wait Until Element Is Visible    xpath:${PROCESS_DIALOG}    timeout=5s
 
 Dialog Amount
-    [Documentation]    The peso amount quoted in the open "Confirm Processed" dialog.
+    [Documentation]    The peso amount quoted in the open "Mark processed" dialog.
     ${text}=    Get Text    xpath:${PROCESS_DIALOG}//p
     ${matches}=    Get Regexp Matches    ${text}    \\((₱[0-9,]+\\.[0-9]{2})\\)    1
     Should Not Be Empty    ${matches}    msg=No amount found in the dialog text: ${text}
     ${amount}=    Money Value    ${matches}[0]
     RETURN    ${amount}
-
-Confirm Processing With Reference
-    [Arguments]    ${reference}
-    Input Text    xpath:${PROCESS_DIALOG}//input[@type='text']    ${reference}
-    Click Button    xpath:${PROCESS_DIALOG}//button[@type='submit']
-    FOR    ${_}    IN RANGE    50
-        ${refused}=    Get Element Count    xpath:${ACTION_ERROR}
-        IF    ${refused} > 0
-            ${message}=    Get Text    xpath:${ACTION_ERROR}
-            Fail    Processing was refused: ${message}
-        END
-        ${open}=    Get Element Count    xpath:${PROCESS_DIALOG}
-        IF    ${open} == 0    BREAK
-        Sleep    300ms
-    END
-    Page Should Not Contain Element    xpath:${PROCESS_DIALOG}    message=The confirm dialog did not close.
-    Wait For Details Refresh
-
-Set Date Field
-    [Arguments]    ${locator}    ${date}
-    ${input}=    Get WebElement    ${locator}
-    Execute Javascript
-    ...    const [input, date] = arguments;
-    ...    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, date);
-    ...    input.dispatchEvent(new Event('input', { bubbles: true }));
-    ...    input.dispatchEvent(new Event('change', { bubbles: true }));
-    ...    ARGUMENTS    ${input}    ${date}
-    Element Attribute Value Should Be    ${locator}    value    ${date}
-
-Open Create Payroll Form
-    [Arguments]    ${start}    ${end}    ${auto_assign}=${FALSE}
-    Click Button    xpath://button[normalize-space()='+ New Payroll']
-    Wait Until Element Is Visible    xpath:${CREATE_DIALOG}
-    Set Date Field    xpath:${CREATE_DIALOG}//input[@type='date'][preceding-sibling::label[normalize-space()='Start Date']]    ${start}
-    Set Date Field    xpath:${CREATE_DIALOG}//input[@type='date'][preceding-sibling::label[normalize-space()='End Date']]    ${end}
-    IF    ${auto_assign}
-        Select Checkbox    xpath:${CREATE_DIALOG}//input[@type='checkbox']
-    ELSE
-        Unselect Checkbox    xpath:${CREATE_DIALOG}//input[@type='checkbox']
-    END
-
-Payroll Row For Dates
-    [Arguments]    ${start}    ${end}
-    ${range}=    Execute Javascript
-    ...    const formatter = new Intl.DateTimeFormat('en-PH', { month: 'short', day: 'numeric', year: 'numeric' });
-    ...    return Array.from(arguments, date => formatter.format(new Date(date + 'T00:00:00'))).join(' - ');
-    ...    ARGUMENTS    ${start}    ${end}
-    RETURN    xpath:${RUN_ROWS}\[td[2][normalize-space()='${range}']]
-
-Delete Empty Draft For Dates
-    [Documentation]    Cleanup: removes the empty draft a test created for these dates, if it is still there.
-    [Arguments]    ${start}    ${end}
-    Reset Payroll Page
-    ${row}=    Payroll Row For Dates    ${start}    ${end}
-    ${exists}=    Get Element Count    ${row}
-    IF    ${exists} > 0
-        ${code}=    Get Text    ${row}/td[1]
-        Select Payroll    ${code}
-        Click Button    xpath:${DELETE_BUTTON}
-        Wait Until Page Does Not Contain Element    ${row}    timeout=15s
-    END
