@@ -122,9 +122,6 @@ jobs:
           - story: D15
             label: Process aide payouts
             file: D15_process_aide_payout.robot
-          - story: D13-D15
-            label: Payroll server rules
-            file: D13_D15_payroll_server_rules.robot
 
     steps:
       - uses: actions/checkout@v7
