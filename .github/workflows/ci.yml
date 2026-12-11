@@ -98,6 +98,12 @@ jobs:
           - story: D01
             label: Admin login
             file: D01_login.robot
+          - story: D02
+            label: View support requests
+            file: D02_support_requests.robot
+          - story: D03
+            label: View case status
+            file: D03_case_status.robot
           - story: D04
             label: View complaint details
             file: D04_admin_view.robot
@@ -113,6 +119,12 @@ jobs:
           - story: D10
             label: Payroll periods
             file: D10_payroll_periods.robot
+          - story: D11
+            label: Generate payroll report
+            file: D11_generate_payroll_report.robot
+          - story: D12
+            label: Aide payout breakdown
+            file: D12_aide_payout_breakdown.robot
           - story: D13
             label: Payroll eligibility
             file: D13_payroll_eligibility.robot
@@ -165,8 +177,8 @@ jobs:
             exit 1
           fi
 
-  # Required live regression baseline. Mutating and fixture-dependent cases
-  # remain in the dry-run matrix until dedicated QA data is available.
+  # Required live regression baseline. Defer unsafe lifecycle cases until
+  # dedicated fixtures are available. Application failures must fail CI.
   e2e:
     name: Robot Framework E2E
     if: >-
@@ -177,7 +189,7 @@ jobs:
        github.ref == 'refs/heads/dev-web') ||
       github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     concurrency:
       group: shared-qa-database
       cancel-in-progress: false
@@ -244,6 +256,23 @@ jobs:
           --outputdir "$RUNNER_TEMP/robot-results/D01"
           tests/e2e/suites/D01_login.robot
 
+      - name: D02 Support requests
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D02"
+          tests/e2e/suites/D02_support_requests.robot
+
+      # D03-05 consumes an Open complaint without resetting it.
+      - name: D03 Case status
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --test "TC-D03-01*" --test "TC-D03-02*"
+          --test "TC-D03-03*" --test "TC-D03-04*" --test "TC-D03-06*"
+          --outputdir "$RUNNER_TEMP/robot-results/D03"
+          tests/e2e/suites/D03_case_status.robot
+
       - name: D04 View complaint details
         if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
         run: >-
@@ -278,6 +307,64 @@ jobs:
           --outputdir "$RUNNER_TEMP/robot-results/D07"
           tests/e2e/suites/D07_resolve_close_complaint.robot
 
+      # D10-01 and D10-03 create/delete drafts with fixed dates.
+      - name: D10 Payroll date validation
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --test "TC-D10-02*"
+          --outputdir "$RUNNER_TEMP/robot-results/D10"
+          tests/e2e/suites/D10_payroll_periods.robot
+
+      # D11-01 creates an auto-assigned draft and deletes it; defer to controlled QA.
+
+      # D12 explicitly tests the disbursement-admin role. Do not use the
+      # hardcoded credentials in common.robot for this live CI step.
+      - name: D12 Aide payout breakdown
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        env:
+          QA_DISBURSEMENT_USERNAME: ${{ secrets.QA_DISBURSEMENT_USERNAME }}
+          QA_DISBURSEMENT_PASSWORD: ${{ secrets.QA_DISBURSEMENT_PASSWORD }}
+        shell: bash
+        run: |
+          for name in QA_DISBURSEMENT_USERNAME QA_DISBURSEMENT_PASSWORD; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing D12 QA configuration: $name"
+              exit 1
+            fi
+          done
+          cat > "$RUNNER_TEMP/d12_variables.py" <<'PYTHON'
+          import os
+          QA_DISBURSEMENT_USER = os.environ['QA_DISBURSEMENT_USERNAME']
+          QA_PASSWORD = os.environ['QA_DISBURSEMENT_PASSWORD']
+          PYTHON
+          python -m robot --variablefile tests/e2e/ci_variables.py \
+            --variablefile "$RUNNER_TEMP/d12_variables.py" \
+            --outputdir "$RUNNER_TEMP/robot-results/D12" \
+            tests/e2e/suites/D12_aide_payout_breakdown.robot
+
+      - name: D13 Payroll eligibility
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D13"
+          tests/e2e/suites/D13_payroll_eligibility.robot
+
+      # D14-02 is reversible and must use the designated QA review fixture.
+      - name: D14 Review payroll totals
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D14"
+          tests/e2e/suites/D14_review_payroll_totals.robot
+
+      - name: D15 Payout validation
+        if: ${{ !cancelled() && steps.frontend.outcome == 'success' }}
+        run: >-
+          python -m robot --variablefile tests/e2e/ci_variables.py
+          --outputdir "$RUNNER_TEMP/robot-results/D15"
+          tests/e2e/suites/D15_process_aide_payout.robot
+
       # A Robot exit code of zero can still include skipped tests.
       # Require the approved baseline to have actually executed and passed.
       - name: Verify live regression coverage
@@ -289,7 +376,20 @@ jobs:
           from xml.etree import ElementTree
 
           root = Path(os.environ['RUNNER_TEMP']) / 'robot-results'
-          minimum = {'D01': 12, 'D04': 6, 'D05': 1, 'D06': 1, 'D07': 2}
+          minimum = {
+              'D01': 12,
+              'D02': 4,
+              'D03': 5,
+              'D04': 6,
+              'D05': 1,
+              'D06': 1,
+              'D07': 2,
+              'D10': 1,
+              'D12': 5,
+              'D13': 7,
+              'D14': 4,
+              'D15': 3,
+          }
           problems = []
           for story, expected in minimum.items():
               report = root / story / 'output.xml'
@@ -312,7 +412,24 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           summary="$RUNNER_TEMP/robot-summary.md"
-          printf '## Live regression scope\n\nD01, D04, D05-02, D06-02, D07-02 and D07-04.\n\nDeferred from live CI: D05-01, D06-01, D07-01, D07-03 and all payroll suites. They remain in the PR dry-run matrix.\n\n' > "$summary"
+          cat > "$summary" <<'EOF'
+          ## Live regression scope (51 planned cases)
+
+          D01, D02, D03-01/02/03/04/06, D04, D05-02, D06-02,
+          D07-02/04, D10-02, D12, D13, D14 and D15.
+
+          ## Deferred from routine live CI
+
+          - D03-05: consumes an Open complaint.
+          - D05-01: adds a persistent complaint note.
+          - D06-01: reassigns a shared complaint.
+          - D07-01 and D07-03: consume Open complaints.
+          - D10-01 and D10-03: create/delete payroll drafts with fixed dates.
+          - D11-01: creates/deletes an auto-assigned payroll draft.
+
+          All 13 suites remain in the PR dry-run matrix. Manual payout confirmation
+          (MT-D15-01) is outside routine CI. Application failures are not suppressed.
+          EOF
           GITHUB_STEP_SUMMARY="$summary" python scripts/summarize-robot.py "$RUNNER_TEMP/robot-results"
           cat "$summary" >> "$GITHUB_STEP_SUMMARY"
 
